@@ -1,38 +1,1580 @@
-async function uploadImage(file) {
-  if (!file) return null;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
 
-  const extension =
-    file.name.split(".").pop().toLowerCase();
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-  if (!["jpg", "jpeg", "png"].includes(extension)) {
-    throw new Error(
-      "Only JPG/JPEG/PNG images are allowed."
-    );
+  <title>KASTUREE Admin Panel</title>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7f2;
+      color: #222;
+    }
+
+    header {
+      background: #173d20;
+      color: white;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .login-box,
+    .panel {
+      max-width: 900px;
+      margin: 35px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .btn {
+      background: #1f7a35;
+      color: white;
+    }
+
+    .danger {
+      background: #c62828;
+      color: white;
+    }
+
+    .secondary {
+      background: #777;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .product {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .product img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #eee;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h3 {
+      margin: 0 0 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: #eef6ee;
+    }
+
+    .preview {
+      margin: 10px 0 15px;
+    }
+
+    .preview img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #f3f3f3;
+    }
+
+    .no-image {
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eee;
+      border-radius: 10px;
+      color: #777;
+    }
+
+    @media(max-width:600px) {
+
+      .product {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .product img {
+        width: 140px;
+        height: 140px;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .actions button {
+        flex: 1;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<header>
+
+  <h1>🌿 KASTUREE Admin Panel</h1>
+
+  <button
+    id="logoutBtn"
+    class="danger hidden"
+  >
+    Logout
+  </button>
+
+</header>
+
+
+
+<!-- ==========================================
+     LOGIN
+========================================== -->
+
+<div
+  id="loginBox"
+  class="login-box"
+>
+
+  <h2>Admin Login</h2>
+
+  <label>
+    Email
+  </label>
+
+  <input
+    id="email"
+    type="email"
+    placeholder="Admin email"
+  >
+
+
+  <label>
+    Password
+  </label>
+
+  <input
+    id="password"
+    type="password"
+    placeholder="Password"
+  >
+
+
+  <button
+    id="loginBtn"
+    class="btn"
+  >
+    Login
+  </button>
+
+
+  <p id="loginMessage"></p>
+
+</div>
+
+
+
+<!-- ==========================================
+     ADMIN PANEL
+========================================== -->
+
+<div
+  id="adminPanel"
+  class="panel hidden"
+>
+
+  <h2>
+    Add / Edit Product
+  </h2>
+
+
+  <!-- Hidden product ID -->
+
+  <input
+    id="productId"
+    type="hidden"
+  >
+
+
+  <!-- PRODUCT NAME -->
+
+  <label>
+    Product Name
+  </label>
+
+  <input
+    id="productName"
+    type="text"
+    placeholder="Example: KASTUREE Raw Peanuts 500g"
+  >
+
+
+  <!-- PRICE -->
+
+  <label>
+    Price
+  </label>
+
+  <input
+    id="productPrice"
+    type="number"
+    step="0.01"
+    min="0"
+    placeholder="Example: 152"
+  >
+
+
+  <!-- IMAGE -->
+
+  <label>
+    Product JPG / PNG Image
+  </label>
+
+  <input
+    id="productImage"
+    type="file"
+    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+  >
+
+
+  <!-- IMAGE PREVIEW -->
+
+  <div
+    id="imagePreview"
+    class="preview"
+  >
+  </div>
+
+
+  <!-- BUTTONS -->
+
+  <button
+    id="saveBtn"
+    class="btn"
+  >
+    Add Product
+  </button>
+
+
+  <button
+    id="cancelBtn"
+    class="secondary hidden"
+  >
+    Cancel Edit
+  </button>
+
+
+  <!-- MESSAGE -->
+
+  <div
+    id="message"
+    class="status"
+  >
+    Ready.
+  </div>
+
+
+  <hr>
+
+
+  <!-- PRODUCTS -->
+
+  <h2>
+    Products
+  </h2>
+
+
+  <div id="products">
+    Loading products...
+  </div>
+
+</div>
+
+
+
+<script>
+
+
+/* ==========================================
+   SUPABASE SETTINGS
+========================================== */
+
+const SUPABASE_URL =
+  "https://ldujlkwbffupogjjebaw.supabase.co";
+
+
+const SUPABASE_KEY =
+  "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
+
+
+const client =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+
+
+/* ==========================================
+   ELEMENTS
+========================================== */
+
+const loginBox =
+  document.getElementById("loginBox");
+
+
+const adminPanel =
+  document.getElementById("adminPanel");
+
+
+const logoutBtn =
+  document.getElementById("logoutBtn");
+
+
+const emailInput =
+  document.getElementById("email");
+
+
+const passwordInput =
+  document.getElementById("password");
+
+
+const loginBtn =
+  document.getElementById("loginBtn");
+
+
+const loginMessage =
+  document.getElementById("loginMessage");
+
+
+const productId =
+  document.getElementById("productId");
+
+
+const productName =
+  document.getElementById("productName");
+
+
+const productPrice =
+  document.getElementById("productPrice");
+
+
+const productImage =
+  document.getElementById("productImage");
+
+
+const imagePreview =
+  document.getElementById("imagePreview");
+
+
+const saveBtn =
+  document.getElementById("saveBtn");
+
+
+const cancelBtn =
+  document.getElementById("cancelBtn");
+
+
+const message =
+  document.getElementById("message");
+
+
+const productsDiv =
+  document.getElementById("products");
+
+
+
+/* ==========================================
+   EDITING VARIABLE
+========================================== */
+
+let editingProduct = null;
+
+
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+function showMessage(text) {
+
+  message.textContent = text;
+
+}
+
+
+
+/* ==========================================
+   LOGIN CHECK
+========================================== */
+
+async function checkLogin() {
+
+  const {
+    data,
+    error
+  } =
+    await client.auth.getSession();
+
+
+  if (error) {
+
+    console.error(error);
+
+    showLogin();
+
+    return;
   }
+
+
+  if (data.session) {
+
+    showAdmin();
+
+  } else {
+
+    showLogin();
+
+  }
+
+}
+
+
+
+/* ==========================================
+   SHOW LOGIN
+========================================== */
+
+function showLogin() {
+
+  loginBox.classList.remove("hidden");
+
+  adminPanel.classList.add("hidden");
+
+  logoutBtn.classList.add("hidden");
+
+}
+
+
+
+/* ==========================================
+   SHOW ADMIN
+========================================== */
+
+function showAdmin() {
+
+  loginBox.classList.add("hidden");
+
+  adminPanel.classList.remove("hidden");
+
+  logoutBtn.classList.remove("hidden");
+
+  loadProducts();
+
+}
+
+
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+loginBtn.addEventListener(
+  "click",
+  async () => {
+
+    const email =
+      emailInput.value.trim();
+
+
+    const password =
+      passwordInput.value;
+
+
+    if (!email || !password) {
+
+      loginMessage.textContent =
+        "Email aur password dono enter karo.";
+
+      return;
+    }
+
+
+    loginMessage.textContent =
+      "Logging in...";
+
+
+    const {
+      error
+    } =
+      await client.auth.signInWithPassword({
+
+        email: email,
+
+        password: password
+
+      });
+
+
+    if (error) {
+
+      loginMessage.textContent =
+        error.message;
+
+      return;
+    }
+
+
+    loginMessage.textContent = "";
+
+    showAdmin();
+
+  }
+);
+
+
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+logoutBtn.addEventListener(
+  "click",
+  async () => {
+
+    await client.auth.signOut();
+
+    showLogin();
+
+  }
+);
+
+
+
+/* ==========================================
+   IMAGE PREVIEW
+========================================== */
+
+productImage.addEventListener(
+  "change",
+  () => {
+
+    const file =
+      productImage.files[0];
+
+
+    imagePreview.innerHTML = "";
+
+
+    if (!file) {
+
+      return;
+
+    }
+
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png"
+    ];
+
+
+    if (!allowedTypes.includes(file.type)) {
+
+      showMessage(
+        "❌ Sirf JPG, JPEG ya PNG image allowed hai."
+      );
+
+      productImage.value = "";
+
+      return;
+    }
+
+
+    const img =
+      document.createElement("img");
+
+
+    img.src =
+      URL.createObjectURL(file);
+
+
+    img.onload = () => {
+
+      URL.revokeObjectURL(img.src);
+
+    };
+
+
+    imagePreview.appendChild(img);
+
+  }
+);
+
+
+
+/* ==========================================
+   LOAD PRODUCTS
+========================================== */
+
+async function loadProducts() {
+
+  productsDiv.innerHTML =
+    "Loading products...";
+
+
+  const {
+    data,
+    error
+  } =
+    await client
+
+      .from("kastuee")
+
+      .select("*")
+
+      .order(
+        "id",
+        {
+          ascending: false
+        }
+      );
+
+
+  if (error) {
+
+    productsDiv.innerHTML =
+      "❌ Error: " +
+      escapeHtml(error.message);
+
+    return;
+  }
+
+
+  if (!data || data.length === 0) {
+
+    productsDiv.innerHTML =
+      "<p>No products yet.</p>";
+
+    return;
+  }
+
+
+  productsDiv.innerHTML = "";
+
+
+  data.forEach(
+    product => {
+
+      const div =
+        document.createElement("div");
+
+
+      div.className =
+        "product";
+
+
+      const imageHTML =
+        product.image_url
+
+          ? `
+            <img
+              src="${escapeAttribute(product.image_url)}"
+              alt="${escapeAttribute(product.name)}"
+              onerror="this.style.display='none'"
+            >
+          `
+
+          : `
+            <div class="no-image">
+              No Image
+            </div>
+          `;
+
+
+      div.innerHTML = `
+
+        ${imageHTML}
+
+        <div class="product-info">
+
+          <h3>
+            ${escapeHtml(product.name)}
+          </h3>
+
+          <p>
+            <b>
+              ₹${Number(product.price).toFixed(2)}
+            </b>
+          </p>
+
+          <p>
+            Status:
+            ${
+              product.active
+                ? "🟢 Active"
+                : "🔴 Inactive"
+            }
+          </p>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            class="btn"
+            onclick="editProduct(${product.id})"
+          >
+            Edit
+          </button>
+
+
+          <button
+            class="secondary"
+            onclick="toggleProduct(
+              ${product.id},
+              ${product.active}
+            )"
+          >
+            ${
+              product.active
+                ? "Deactivate"
+                : "Activate"
+            }
+          </button>
+
+
+          <button
+            class="danger"
+            onclick="deleteProduct(${product.id})"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      `;
+
+
+      productsDiv.appendChild(div);
+
+    }
+  );
+
+}
+
+
+
+/* ==========================================
+   UPLOAD IMAGE
+========================================== */
+
+async function uploadImage(file) {
+
+  if (!file) {
+
+    return null;
+
+  }
+
+
+  /* CHECK FILE TYPE */
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png"
+  ];
+
+
+  if (!allowedTypes.includes(file.type)) {
+
+    throw new Error(
+      "Only JPG, JPEG and PNG images are allowed."
+    );
+
+  }
+
+
+  /* CHECK FILE SIZE
+     Maximum 5 MB
+  */
+
+  if (file.size > 5 * 1024 * 1024) {
+
+    throw new Error(
+      "Image size 5 MB se kam honi chahiye."
+    );
+
+  }
+
+
+  /* FILE EXTENSION */
+
+  let extension =
+    file.name
+      .split(".")
+      .pop()
+      .toLowerCase();
+
+
+  if (extension === "jpeg") {
+
+    extension = "jpg";
+
+  }
+
+
+  /* UNIQUE FILE NAME */
 
   const fileName =
     Date.now() +
     "-" +
-    Math.random().toString(36).substring(2) +
+    Math.random()
+      .toString(36)
+      .substring(2) +
     "." +
     extension;
 
-  const filePath = fileName;
 
-  const { error } = await client.storage
-    .from("product-images")
-    .upload(filePath, file, {
-      upsert: false
-    });
+  const filePath =
+    fileName;
 
-  if (error) {
-    throw error;
+
+  /* UPLOAD */
+
+  const {
+    error: uploadError
+  } =
+    await client.storage
+
+      .from("product-images")
+
+      .upload(
+        filePath,
+        file,
+        {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type
+        }
+      );
+
+
+  if (uploadError) {
+
+    throw uploadError;
+
   }
+
+
+  /* PUBLIC URL */
 
   const imageUrl =
     SUPABASE_URL +
     "/storage/v1/object/public/product-images/" +
-    filePath;
+    encodeURIComponent(filePath);
+
 
   return imageUrl;
+
 }
+
+
+
+/* ==========================================
+   SAVE PRODUCT
+========================================== */
+
+saveBtn.addEventListener(
+  "click",
+  async () => {
+
+    const name =
+      productName.value.trim();
+
+
+    const price =
+      productPrice.value.trim();
+
+
+    const file =
+      productImage.files[0];
+
+
+    if (!name) {
+
+      showMessage(
+        "❌ Product name enter karo."
+      );
+
+      return;
+    }
+
+
+    if (!price) {
+
+      showMessage(
+        "❌ Product price enter karo."
+      );
+
+      return;
+    }
+
+
+    if (Number(price) < 0) {
+
+      showMessage(
+        "❌ Price negative nahi ho sakta."
+      );
+
+      return;
+    }
+
+
+    saveBtn.disabled = true;
+
+
+    try {
+
+      showMessage(
+        "⏳ Saving..."
+      );
+
+
+      /* =====================================
+         EDIT PRODUCT
+      ===================================== */
+
+      if (editingProduct) {
+
+        let imageUrl =
+          editingProduct.image_url || null;
+
+
+        /* NEW IMAGE */
+
+        if (file) {
+
+          imageUrl =
+            await uploadImage(file);
+
+        }
+
+
+        const {
+          error
+        } =
+          await client
+
+            .from("kastuee")
+
+            .update({
+
+              name: name,
+
+              price: Number(price),
+
+              image_url: imageUrl
+
+            })
+
+            .eq(
+              "id",
+              editingProduct.id
+            );
+
+
+        if (error) {
+
+          throw error;
+
+        }
+
+
+        showMessage(
+          "✅ Product updated successfully."
+        );
+
+      }
+
+
+      /* =====================================
+         ADD NEW PRODUCT
+      ===================================== */
+
+      else {
+
+        let imageUrl = null;
+
+
+        /* IMAGE UPLOAD */
+
+        if (file) {
+
+          imageUrl =
+            await uploadImage(file);
+
+        }
+
+
+        const {
+          error
+        } =
+          await client
+
+            .from("kastuee")
+
+            .insert({
+
+              name: name,
+
+              price: Number(price),
+
+              image_url: imageUrl,
+
+              active: true
+
+            });
+
+
+        if (error) {
+
+          throw error;
+
+        }
+
+
+        showMessage(
+          "✅ Product added successfully."
+        );
+
+      }
+
+
+      resetForm();
+
+      await loadProducts();
+
+    }
+
+    catch (error) {
+
+      console.error(error);
+
+
+      showMessage(
+        "❌ " +
+        error.message
+      );
+
+    }
+
+    finally {
+
+      saveBtn.disabled = false;
+
+    }
+
+  }
+);
+
+
+
+/* ==========================================
+   EDIT PRODUCT
+========================================== */
+
+async function editProduct(id) {
+
+  const {
+    data,
+    error
+  } =
+    await client
+
+      .from("kastuee")
+
+      .select("*")
+
+      .eq(
+        "id",
+        id
+      )
+
+      .single();
+
+
+  if (error) {
+
+    showMessage(
+      "❌ " +
+      error.message
+    );
+
+    return;
+  }
+
+
+  editingProduct =
+    data;
+
+
+  productId.value =
+    data.id;
+
+
+  productName.value =
+    data.name || "";
+
+
+  productPrice.value =
+    data.price ?? "";
+
+
+  productImage.value =
+    "";
+
+
+  imagePreview.innerHTML = "";
+
+
+  if (data.image_url) {
+
+    const img =
+      document.createElement("img");
+
+
+    img.src =
+      data.image_url;
+
+
+    img.alt =
+      "Current Product Image";
+
+
+    imagePreview.appendChild(img);
+
+  }
+
+
+  saveBtn.textContent =
+    "Update Product";
+
+
+  cancelBtn.classList.remove(
+    "hidden"
+  );
+
+
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: "smooth"
+
+  });
+
+}
+
+
+
+/* ==========================================
+   ACTIVATE / DEACTIVATE
+========================================== */
+
+async function toggleProduct(
+  id,
+  currentStatus
+) {
+
+  const {
+    error
+  } =
+    await client
+
+      .from("kastuee")
+
+      .update({
+
+        active:
+          !currentStatus
+
+      })
+
+      .eq(
+        "id",
+        id
+      );
+
+
+  if (error) {
+
+    showMessage(
+      "❌ " +
+      error.message
+    );
+
+    return;
+  }
+
+
+  showMessage(
+    "✅ Product status updated."
+  );
+
+
+  await loadProducts();
+
+}
+
+
+
+/* ==========================================
+   DELETE PRODUCT
+========================================== */
+
+async function deleteProduct(id) {
+
+  const confirmDelete =
+    confirm(
+      "Kya aap ye product delete karna chahte ho?"
+    );
+
+
+  if (!confirmDelete) {
+
+    return;
+
+  }
+
+
+  /* GET PRODUCT */
+
+  const {
+    data: product,
+    error: getError
+  } =
+    await client
+
+      .from("kastuee")
+
+      .select("image_url")
+
+      .eq(
+        "id",
+        id
+      )
+
+      .single();
+
+
+  if (getError) {
+
+    showMessage(
+      "❌ " +
+      getError.message
+    );
+
+    return;
+  }
+
+
+  /* DELETE DATABASE ROW */
+
+  const {
+    error
+  } =
+    await client
+
+      .from("kastuee")
+
+      .delete()
+
+      .eq(
+        "id",
+        id
+      );
+
+
+  if (error) {
+
+    showMessage(
+      "❌ " +
+      error.message
+    );
+
+    return;
+  }
+
+
+  /* DELETE IMAGE FROM STORAGE */
+
+  if (
+    product &&
+    product.image_url
+  ) {
+
+    try {
+
+      const marker =
+        "/product-images/";
+
+
+      const position =
+        product.image_url.indexOf(
+          marker
+        );
+
+
+      if (position !== -1) {
+
+        const filePath =
+          decodeURIComponent(
+            product.image_url.substring(
+              position +
+              marker.length
+            )
+          );
+
+
+        await client.storage
+
+          .from("product-images")
+
+          .remove([
+            filePath
+          ]);
+
+      }
+
+    }
+
+    catch (storageError) {
+
+      console.error(
+        "Image delete error:",
+        storageError
+      );
+
+    }
+
+  }
+
+
+  showMessage(
+    "✅ Product deleted."
+  );
+
+
+  await loadProducts();
+
+}
+
+
+
+/* ==========================================
+   CANCEL EDIT
+========================================== */
+
+cancelBtn.addEventListener(
+  "click",
+  () => {
+
+    resetForm();
+
+  }
+);
+
+
+
+/* ==========================================
+   RESET FORM
+========================================== */
+
+function resetForm() {
+
+  editingProduct =
+    null;
+
+
+  productId.value =
+    "";
+
+
+  productName.value =
+    "";
+
+
+  productPrice.value =
+    "";
+
+
+  productImage.value =
+    "";
+
+
+  imagePreview.innerHTML =
+    "";
+
+
+  saveBtn.textContent =
+    "Add Product";
+
+
+  cancelBtn.classList.add(
+    "hidden"
+  );
+
+}
+
+
+
+/* ==========================================
+   ESCAPE HTML
+========================================== */
+
+function escapeHtml(text) {
+
+  return String(text || "")
+
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+
+    .replace(
+      /</g,
+      "&lt;"
+    )
+
+    .replace(
+      />/g,
+      "&gt;"
+    )
+
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /'/g,
+      "&#039;"
+    );
+
+}
+
+
+
+/* ==========================================
+   ESCAPE ATTRIBUTE
+========================================== */
+
+function escapeAttribute(text) {
+
+  return String(text || "")
+
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /</g,
+      "&lt;"
+    )
+
+    .replace(
+      />/g,
+      "&gt;"
+    );
+
+}
+
+
+
+/* ==========================================
+   START
+========================================== */
+
+checkLogin();
+
+</script>
+
+</body>
+</html>
