@@ -13,18 +13,108 @@
       box-sizing: border-box;
     }
 
+    /* ==============================
+       TIME BASED BACKGROUND
+    ============================== */
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f5f7f2;
+      color: #222;
+
+      min-height: 100vh;
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      transition:
+        background 1s ease,
+        background-color 1s ease;
+    }
+
+    /* Morning: 6 AM - 12 PM */
+    body.morning {
+      background:
+        linear-gradient(
+          rgba(255,255,255,0.72),
+          rgba(244,249,237,0.82)
+        ),
+        linear-gradient(
+          135deg,
+          #dff5d8,
+          #fff4c7
+        );
+    }
+
+    /* Day: 12 PM - 5 PM */
+    body.day {
+      background:
+        linear-gradient(
+          rgba(255,255,255,0.68),
+          rgba(238,248,235,0.78)
+        ),
+        linear-gradient(
+          135deg,
+          #d5f0d2,
+          #eaf7ff
+        );
+    }
+
+    /* Evening: 5 PM - 8 PM */
+    body.evening {
+      background:
+        linear-gradient(
+          rgba(255,255,255,0.70),
+          rgba(250,235,205,0.82)
+        ),
+        linear-gradient(
+          135deg,
+          #ffe0b2,
+          #f7d9c4
+        );
+    }
+
+    /* Night: 8 PM - 6 AM */
+    body.night {
+      background:
+        linear-gradient(
+          rgba(15,35,25,0.72),
+          rgba(20,30,45,0.78)
+        ),
+        linear-gradient(
+          135deg,
+          #183d2a,
+          #17243d
+        );
+
+      color: #fff;
+    }
+
+    /* Keep cards readable at night */
+
+    body.night .product,
+    body.night .customer-box {
+      background: rgba(255,255,255,0.96);
       color: #222;
     }
 
+    body.night .cart {
+      background: #eef6ee;
+      color: #222;
+    }
+
+    body.night h2 {
+      color: #fff;
+    }
+
     header {
-      background: #173d20;
+      background: rgba(23,61,32,0.95);
       color: white;
       padding: 22px 18px;
       text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
     header h1 {
@@ -34,6 +124,12 @@
 
     header p {
       margin: 7px 0 0;
+      opacity: 0.9;
+    }
+
+    .time-message {
+      margin-top: 8px;
+      font-size: 14px;
       opacity: 0.9;
     }
 
@@ -54,9 +150,10 @@
 
     .product {
       background: white;
+      color: #222;
       border-radius: 15px;
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,.08);
+      box-shadow: 0 4px 15px rgba(0,0,0,.10);
       padding-bottom: 15px;
     }
 
@@ -128,10 +225,11 @@
 
     .customer-box {
       background: white;
+      color: #222;
       margin-top: 30px;
       padding: 20px;
       border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,.08);
+      box-shadow: 0 4px 15px rgba(0,0,0,.10);
     }
 
     .customer-box h2 {
@@ -149,6 +247,7 @@
 
     .cart {
       background: #eef6ee;
+      color: #222;
       padding: 15px;
       border-radius: 10px;
       margin-bottom: 20px;
@@ -232,6 +331,8 @@
 <header>
   <h1>🌿 KASTUREE</h1>
   <p>Product Catalogue</p>
+
+  <div id="timeMessage" class="time-message"></div>
 </header>
 
 
@@ -240,22 +341,15 @@
   <h2>Our Products</h2>
 
   <div id="products" class="products">
-
     <div class="message">
       Loading products...
     </div>
-
   </div>
 
-
-  <!-- CUSTOMER DETAILS -->
 
   <div class="customer-box">
 
     <h2>Customer Details</h2>
-
-
-    <!-- CART -->
 
     <div class="cart">
 
@@ -315,12 +409,99 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
 
-
 const client =
   window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
   );
+
+
+/* ==========================================
+   TIME BASED BACKGROUND
+========================================== */
+
+function updateTimeBackground() {
+
+  const hour = new Date().getHours();
+
+  document.body.classList.remove(
+    "morning",
+    "day",
+    "evening",
+    "night"
+  );
+
+
+  let period;
+  let message;
+
+
+  if (hour >= 6 && hour < 12) {
+
+    period = "morning";
+
+    message = "🌅 Good Morning";
+
+  }
+
+  else if (hour >= 12 && hour < 17) {
+
+    period = "day";
+
+    message = "☀️ Good Afternoon";
+
+  }
+
+  else if (hour >= 17 && hour < 20) {
+
+    period = "evening";
+
+    message = "🌇 Good Evening";
+
+  }
+
+  else {
+
+    period = "night";
+
+    message = "🌙 Good Night";
+
+  }
+
+
+  document.body.classList.add(period);
+
+
+  const timeMessage =
+    document.getElementById("timeMessage");
+
+
+  if (timeMessage) {
+
+    timeMessage.textContent =
+      message + " • Welcome to KASTUREE";
+
+  }
+
+}
+
+
+/* Run immediately */
+
+updateTimeBackground();
+
+
+/*
+  Check every minute so the background
+  automatically changes even if the customer
+  keeps the website open.
+*/
+
+setInterval(
+  updateTimeBackground,
+  60 * 1000
+);
+
 
 
 /* ==========================================
@@ -359,14 +540,20 @@ async function loadProducts() {
     '<div class="message">Loading products...</div>';
 
 
-  const { data, error } =
+  const {
+    data,
+    error
+  } =
     await client
       .from("kastuee")
       .select("*")
       .eq("active", true)
-      .order("id", {
-        ascending: false
-      });
+      .order(
+        "id",
+        {
+          ascending: false
+        }
+      );
 
 
   if (error) {
@@ -445,20 +632,15 @@ function displayProducts() {
         onerror="this.style.display='none'"
       >
 
-
       <div class="product-content">
 
         <h3>
           ${escapeHtml(product.name)}
         </h3>
 
-
         <div class="price">
           ₹${Number(product.price).toFixed(2)}
         </div>
-
-
-        <!-- QUANTITY -->
 
         <div class="quantity-area">
 
@@ -469,14 +651,12 @@ function displayProducts() {
             −
           </button>
 
-
           <span
             class="quantity-number"
             id="qty-${product.id}"
           >
             ${quantity}
           </span>
-
 
           <button
             class="quantity-btn"
@@ -487,20 +667,14 @@ function displayProducts() {
 
         </div>
 
-
-        <!-- ADD -->
-
         <button
           class="add-btn ${isAdded ? 'added' : ''}"
           onclick="addProduct(${product.id})"
         >
-
           ${isAdded ? '✓ Added' : 'ADD'}
-
         </button>
 
       </div>
-
     `;
 
 
@@ -536,7 +710,6 @@ function changeQuantity(
     }
 
   }
-
 
   else {
 
@@ -818,10 +991,6 @@ whatsappBtn.addEventListener(
       "💰 GRAND TOTAL: ₹" +
       total.toFixed(2);
 
-
-    /* =====================================
-       KASTUREE WHATSAPP NUMBER
-    ===================================== */
 
     const whatsappNumber =
       "917208353780";
