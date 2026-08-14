@@ -45,7 +45,10 @@
 
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+      );
       gap: 18px;
     }
 
@@ -62,6 +65,7 @@
       height: 220px;
       object-fit: contain;
       background: #f3f3f3;
+      display: block;
     }
 
     .product-content {
@@ -74,23 +78,51 @@
     }
 
     .price {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: bold;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
 
-    .select-btn {
-      width: 100%;
-      padding: 11px;
+    .quantity-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+
+    .quantity-btn {
+      width: 42px;
+      height: 42px;
       border: 0;
       border-radius: 8px;
-      background: #1f7a35;
+      background: #173d20;
       color: white;
+      font-size: 23px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    .select-btn.selected {
+    .quantity-number {
+      min-width: 30px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #1f7a35;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-btn.added {
       background: #173d20;
     }
 
@@ -115,11 +147,37 @@
       font-size: 16px;
     }
 
-    .selected-box {
+    .cart {
       background: #eef6ee;
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid #d5dfd5;
+      padding: 10px 0;
+    }
+
+    .cart-item:last-child {
+      border-bottom: 0;
+    }
+
+    .cart-name {
+      font-weight: bold;
+    }
+
+    .cart-details {
+      margin-top: 4px;
+      color: #444;
+    }
+
+    .grand-total {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 2px solid #173d20;
+      font-size: 21px;
+      font-weight: bold;
     }
 
     .whatsapp {
@@ -153,16 +211,17 @@
     }
 
     @media(max-width:600px) {
+
       header h1 {
         font-size: 23px;
       }
 
-      .product img {
-        height: 200px;
-      }
-
       .container {
         padding: 12px;
+      }
+
+      .product img {
+        height: 200px;
       }
     }
   </style>
@@ -175,24 +234,43 @@
   <p>Product Catalogue</p>
 </header>
 
+
 <div class="container">
 
   <h2>Our Products</h2>
 
   <div id="products" class="products">
+
     <div class="message">
       Loading products...
     </div>
+
   </div>
+
+
+  <!-- CUSTOMER DETAILS -->
 
   <div class="customer-box">
 
     <h2>Customer Details</h2>
 
-    <div class="selected-box">
-      Selected Products:
-      <strong id="selectedCount">0</strong>
+
+    <!-- CART -->
+
+    <div class="cart">
+
+      <h3>🛒 Selected Products</h3>
+
+      <div id="cartItems">
+        No products selected.
+      </div>
+
+      <div class="grand-total">
+        Total: ₹<span id="grandTotal">0</span>
+      </div>
+
     </div>
+
 
     <label>Your Name</label>
 
@@ -202,6 +280,7 @@
       placeholder="Enter your name"
     >
 
+
     <label>Company / Shop Name</label>
 
     <input
@@ -210,29 +289,32 @@
       placeholder="Enter company or shop name"
     >
 
+
     <button
       id="whatsappBtn"
       class="whatsapp"
       disabled
     >
-      Send Order on WhatsApp
+      📲 Send on WhatsApp
     </button>
 
   </div>
 
 </div>
 
+
 <script>
 
-/* =========================
-   SUPABASE CONNECTION
-========================= */
+/* ==========================================
+   SUPABASE
+========================================== */
 
 const SUPABASE_URL =
   "https://ldujlkwbffupogjjebaw.supabase.co";
 
 const SUPABASE_KEY =
   "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
+
 
 const client =
   window.supabase.createClient(
@@ -241,42 +323,50 @@ const client =
   );
 
 
-/* =========================
+/* ==========================================
    VARIABLES
-========================= */
+========================================== */
 
 let products = [];
-let selectedProducts = [];
+
+let cart = [];
 
 
-/* =========================
+/* ==========================================
    ELEMENTS
-========================= */
+========================================== */
 
 const productsDiv =
   document.getElementById("products");
 
-const selectedCount =
-  document.getElementById("selectedCount");
+const cartItems =
+  document.getElementById("cartItems");
+
+const grandTotal =
+  document.getElementById("grandTotal");
 
 const whatsappBtn =
   document.getElementById("whatsappBtn");
 
 
-/* =========================
+/* ==========================================
    LOAD PRODUCTS
-========================= */
+========================================== */
 
 async function loadProducts() {
 
   productsDiv.innerHTML =
     '<div class="message">Loading products...</div>';
 
-  const { data, error } = await client
-    .from("kastuee")
-    .select("*")
-    .eq("active", true)
-    .order("id", { ascending: false });
+
+  const { data, error } =
+    await client
+      .from("kastuee")
+      .select("*")
+      .eq("active", true)
+      .order("id", {
+        ascending: false
+      });
 
 
   if (error) {
@@ -311,9 +401,9 @@ async function loadProducts() {
 }
 
 
-/* =========================
+/* ==========================================
    DISPLAY PRODUCTS
-========================= */
+========================================== */
 
 function displayProducts() {
 
@@ -322,14 +412,27 @@ function displayProducts() {
 
   products.forEach(product => {
 
-    const isSelected =
-      selectedProducts.some(
+    const cartProduct =
+      cart.find(
         item => item.id === product.id
       );
 
 
+    const quantity =
+      cartProduct
+        ? cartProduct.quantity
+        : 1;
+
+
+    const isAdded =
+      cartProduct
+        ? true
+        : false;
+
+
     const div =
       document.createElement("div");
+
 
     div.className = "product";
 
@@ -339,7 +442,9 @@ function displayProducts() {
       <img
         src="${product.image_url || ''}"
         alt="${escapeHtml(product.name)}"
+        onerror="this.style.display='none'"
       >
+
 
       <div class="product-content">
 
@@ -347,15 +452,51 @@ function displayProducts() {
           ${escapeHtml(product.name)}
         </h3>
 
+
         <div class="price">
-          ₹${product.price}
+          ₹${Number(product.price).toFixed(2)}
         </div>
 
+
+        <!-- QUANTITY -->
+
+        <div class="quantity-area">
+
+          <button
+            class="quantity-btn"
+            onclick="changeQuantity(${product.id}, -1)"
+          >
+            −
+          </button>
+
+
+          <span
+            class="quantity-number"
+            id="qty-${product.id}"
+          >
+            ${quantity}
+          </span>
+
+
+          <button
+            class="quantity-btn"
+            onclick="changeQuantity(${product.id}, 1)"
+          >
+            +
+          </button>
+
+        </div>
+
+
+        <!-- ADD -->
+
         <button
-          class="select-btn ${isSelected ? "selected" : ""}"
-          onclick="toggleProduct(${product.id})"
+          class="add-btn ${isAdded ? 'added' : ''}"
+          onclick="addProduct(${product.id})"
         >
-          ${isSelected ? "✓ Selected" : "Select Product"}
+
+          ${isAdded ? '✓ Added' : 'ADD'}
+
         </button>
 
       </div>
@@ -370,61 +511,198 @@ function displayProducts() {
 }
 
 
-/* =========================
-   SELECT / UNSELECT PRODUCT
-========================= */
+/* ==========================================
+   CHANGE QUANTITY
+========================================== */
 
-function toggleProduct(id) {
+function changeQuantity(
+  productId,
+  change
+) {
+
+  const existing =
+    cart.find(
+      item => item.id === productId
+    );
+
+
+  if (existing) {
+
+    existing.quantity += change;
+
+
+    if (existing.quantity < 1) {
+      existing.quantity = 1;
+    }
+
+  }
+
+
+  else {
+
+    if (change > 0) {
+
+      const product =
+        products.find(
+          item => item.id === productId
+        );
+
+
+      if (product) {
+
+        cart.push({
+
+          id: product.id,
+
+          name: product.name,
+
+          price: Number(product.price),
+
+          image_url: product.image_url,
+
+          quantity: 2
+
+        });
+
+      }
+
+    }
+
+  }
+
+
+  displayProducts();
+
+  updateCart();
+
+}
+
+
+/* ==========================================
+   ADD PRODUCT
+========================================== */
+
+function addProduct(productId) {
 
   const product =
     products.find(
-      item => item.id === id
+      item => item.id === productId
     );
 
 
   if (!product) return;
 
 
-  const index =
-    selectedProducts.findIndex(
-      item => item.id === id
+  const existing =
+    cart.find(
+      item => item.id === productId
     );
 
 
-  if (index >= 0) {
+  if (!existing) {
 
-    selectedProducts.splice(index, 1);
+    cart.push({
 
-  } else {
+      id: product.id,
 
-    selectedProducts.push(product);
+      name: product.name,
+
+      price: Number(product.price),
+
+      image_url: product.image_url,
+
+      quantity: 1
+
+    });
 
   }
 
 
-  updateSelectedCount();
-
   displayProducts();
+
+  updateCart();
+
 }
 
 
-/* =========================
-   SELECTED COUNT
-========================= */
+/* ==========================================
+   UPDATE CART
+========================================== */
 
-function updateSelectedCount() {
+function updateCart() {
 
-  selectedCount.textContent =
-    selectedProducts.length;
+  if (cart.length === 0) {
 
-  whatsappBtn.disabled =
-    selectedProducts.length === 0;
+    cartItems.innerHTML =
+      "No products selected.";
+
+    grandTotal.textContent = "0";
+
+    whatsappBtn.disabled = true;
+
+    return;
+  }
+
+
+  cartItems.innerHTML = "";
+
+
+  let total = 0;
+
+
+  cart.forEach(item => {
+
+    const itemTotal =
+      item.price * item.quantity;
+
+
+    total += itemTotal;
+
+
+    const div =
+      document.createElement("div");
+
+
+    div.className =
+      "cart-item";
+
+
+    div.innerHTML = `
+
+      <div class="cart-name">
+        ${escapeHtml(item.name)}
+      </div>
+
+      <div class="cart-details">
+        ₹${item.price.toFixed(2)}
+        ×
+        ${item.quantity}
+        =
+        <strong>
+          ₹${itemTotal.toFixed(2)}
+        </strong>
+      </div>
+
+    `;
+
+
+    cartItems.appendChild(div);
+
+  });
+
+
+  grandTotal.textContent =
+    total.toFixed(2);
+
+
+  whatsappBtn.disabled = false;
+
 }
 
 
-/* =========================
+/* ==========================================
    WHATSAPP
-========================= */
+========================================== */
 
 whatsappBtn.addEventListener(
   "click",
@@ -446,7 +724,9 @@ whatsappBtn.addEventListener(
 
     if (!customerName) {
 
-      alert("Please enter your name.");
+      alert(
+        "Please enter your name."
+      );
 
       return;
     }
@@ -462,54 +742,86 @@ whatsappBtn.addEventListener(
     }
 
 
-    if (selectedProducts.length === 0) {
+    if (cart.length === 0) {
 
       alert(
-        "Please select at least one product."
+        "Please add at least one product."
       );
 
       return;
     }
 
 
-    let text =
+    let message =
       "🌿 KASTUREE PRODUCT ENQUIRY\n\n";
 
 
-    text +=
+    message +=
       "👤 Name: " +
       customerName +
       "\n";
 
 
-    text +=
+    message +=
       "🏪 Company/Shop: " +
       shopName +
       "\n\n";
 
 
-    text +=
-      "📦 Selected Products:\n";
+    message +=
+      "📦 Products:\n\n";
 
 
-    selectedProducts.forEach(
-      (product, index) => {
+    let total = 0;
 
-        text +=
+
+    cart.forEach(
+      (item, index) => {
+
+        const itemTotal =
+          item.price *
+          item.quantity;
+
+
+        total += itemTotal;
+
+
+        message +=
           (index + 1) +
           ". " +
-          product.name +
-          " - ₹" +
-          product.price +
+          item.name +
           "\n";
+
+
+        message +=
+          "   Quantity: " +
+          item.quantity +
+          "\n";
+
+
+        message +=
+          "   Price: ₹" +
+          item.price.toFixed(2) +
+          "\n";
+
+
+        message +=
+          "   Total: ₹" +
+          itemTotal.toFixed(2) +
+          "\n\n";
 
       }
     );
 
 
-    /* =========================
-       YOUR WHATSAPP NUMBER
-       ========================= */
+    message +=
+      "💰 GRAND TOTAL: ₹" +
+      total.toFixed(2);
+
+
+    /* =====================================
+       KASTUREE WHATSAPP NUMBER
+    ===================================== */
 
     const whatsappNumber =
       "917208353780";
@@ -519,7 +831,7 @@ whatsappBtn.addEventListener(
       "https://wa.me/" +
       whatsappNumber +
       "?text=" +
-      encodeURIComponent(text);
+      encodeURIComponent(message);
 
 
     window.open(
@@ -531,25 +843,45 @@ whatsappBtn.addEventListener(
 );
 
 
-/* =========================
-   SECURITY / HTML ESCAPE
-========================= */
+/* ==========================================
+   ESCAPE HTML
+========================================== */
 
 function escapeHtml(text) {
 
   return String(text || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+
+    .replace(
+      /</g,
+      "&lt;"
+    )
+
+    .replace(
+      />/g,
+      "&gt;"
+    )
+
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /'/g,
+      "&#039;"
+    );
 
 }
 
 
-/* =========================
+/* ==========================================
    START
-========================= */
+========================================== */
 
 loadProducts();
 
