@@ -1,77 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>KASTUREE Wholesale Catalogue</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+
   <style>
+
     * {
       box-sizing: border-box;
     }
 
+
+    /* =====================================
+       BODY
+    ===================================== */
+
     body {
+
       margin: 0;
-      font-family: Arial, sans-serif;
+
+      font-family:
+        Arial,
+        sans-serif;
+
       color: #222;
+
       min-height: 100vh;
+
       background-size: cover;
+
       background-position: center;
+
       background-attachment: fixed;
-      transition: background 1s ease, background-color 1s ease;
+
+      transition:
+        background 1s ease,
+        background-color 1s ease;
+
     }
 
-    /* ==============================
-       TIME BASED BACKGROUND
-    ============================== */
+
+    /* =====================================
+       TIME BACKGROUNDS
+    ===================================== */
 
     body.morning {
+
       background:
         linear-gradient(
-          rgba(255,255,255,0.72),
-          rgba(244,249,237,0.82)
+          rgba(255,255,255,.72),
+          rgba(244,249,237,.82)
         ),
         linear-gradient(
           135deg,
           #dff5d8,
           #fff4c7
         );
+
     }
 
+
     body.day {
+
       background:
         linear-gradient(
-          rgba(255,255,255,0.68),
-          rgba(238,248,235,0.78)
+          rgba(255,255,255,.68),
+          rgba(238,248,235,.78)
         ),
         linear-gradient(
           135deg,
           #d5f0d2,
           #eaf7ff
         );
+
     }
 
+
     body.evening {
+
       background:
         linear-gradient(
-          rgba(255,255,255,0.70),
-          rgba(250,235,205,0.82)
+          rgba(255,255,255,.70),
+          rgba(250,235,205,.82)
         ),
         linear-gradient(
           135deg,
           #ffe0b2,
           #f7d9c4
         );
+
     }
 
+
     body.night {
+
       background:
         linear-gradient(
-          rgba(15,35,25,0.72),
-          rgba(20,30,45,0.78)
+          rgba(15,35,25,.72),
+          rgba(20,30,45,.78)
         ),
         linear-gradient(
           135deg,
@@ -79,385 +116,591 @@
           #17243d
         );
 
-      color: #fff;
+      color: white;
+
     }
+
 
     body.night .product,
     body.night .customer-box {
-      background: rgba(255,255,255,0.96);
+
+      background:
+        rgba(255,255,255,.96);
+
       color: #222;
+
     }
+
 
     body.night .cart {
+
       background: #eef6ee;
+
       color: #222;
+
     }
+
 
     body.night h2 {
-      color: #fff;
+
+      color: white;
+
     }
 
-    /* ==============================
+
+    /* =====================================
        HEADER
-    ============================== */
+    ===================================== */
 
     header {
-      background: rgba(23,61,32,0.95);
+
+      background:
+        rgba(23,61,32,.95);
+
       color: white;
+
       padding: 22px 18px;
+
       text-align: center;
+
+      position: relative;
+
+      z-index: 2;
+
     }
+
 
     header h1 {
+
       margin: 0;
+
       font-size: 28px;
+
     }
+
 
     header p {
+
       margin: 7px 0 0;
-      opacity: 0.9;
+
+      opacity: .9;
+
     }
+
 
     .time-message {
+
       margin-top: 8px;
+
       font-size: 14px;
-      opacity: 0.9;
+
+      opacity: .9;
+
     }
 
-    .wholesale-badge {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 7px 14px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.15);
-      font-weight: bold;
-    }
 
-    /* ==============================
+    /* =====================================
        CONTAINER
-    ============================== */
+    ===================================== */
 
     .container {
+
       max-width: 1100px;
+
       margin: auto;
+
       padding: 20px;
+
     }
 
-    .section-title {
-      margin-bottom: 18px;
-    }
 
-    /* ==============================
-       PRODUCTS
-    ============================== */
+    /* =====================================
+       PRODUCTS GRID
+    ===================================== */
 
     .products {
+
       display: grid;
-      grid-template-columns: repeat(
-        auto-fit,
-        minmax(250px, 1fr)
-      );
+
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(220px,1fr)
+        );
+
       gap: 18px;
+
     }
+
+
+    /* =====================================
+       PRODUCT CARD
+    ===================================== */
 
     .product {
+
       background: white;
+
       color: #222;
+
       border-radius: 15px;
+
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,.10);
+
+      box-shadow:
+        0 4px 15px
+        rgba(0,0,0,.10);
+
       padding-bottom: 15px;
+
     }
+
 
     .product img {
+
       width: 100%;
+
       height: 220px;
+
       object-fit: contain;
+
       background: #f3f3f3;
+
       display: block;
+
     }
+
 
     .product-content {
+
       padding: 15px;
+
     }
+
 
     .product h3 {
-      margin: 0 0 10px;
-      font-size: 19px;
+
+      margin:
+        0 0 12px;
+
+      font-size: 18px;
+
     }
 
-    /* ==============================
+
+    /* =====================================
        BAG SIZE
-    ============================== */
+    ===================================== */
 
-    .label {
+    .bag-label {
+
+      font-size: 14px;
+
       font-weight: bold;
+
       margin-bottom: 8px;
-      display: block;
+
     }
+
 
     .bag-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
+
+      display: flex;
+
+      gap: 8px;
+
+      flex-wrap: wrap;
+
+      margin-bottom: 15px;
+
     }
+
 
     .bag-option {
-      padding: 10px 5px;
-      border: 2px solid #d4ddd4;
+
+      flex: 1;
+
+      min-width: 75px;
+
+      padding: 10px 7px;
+
+      border:
+        2px solid #d5dfd5;
+
+      border-radius: 9px;
+
       background: white;
+
       color: #222;
-      border-radius: 8px;
+
       cursor: pointer;
+
+      text-align: center;
+
       font-weight: bold;
-      font-size: 14px;
+
     }
+
 
     .bag-option.selected {
-      background: #1f7a35;
-      border-color: #1f7a35;
+
+      background: #173d20;
+
+      border-color: #173d20;
+
       color: white;
+
     }
 
-    .bag-price {
-      font-size: 21px;
-      font-weight: bold;
-      margin: 8px 0 4px;
-    }
 
-    .price-label {
+    .bag-option .bag-price {
+
+      display: block;
+
+      margin-top: 4px;
+
       font-size: 13px;
+
+      font-weight: normal;
+
+    }
+
+
+    /* =====================================
+       GST
+    ===================================== */
+
+    .gst-info {
+
+      font-size: 13px;
+
       color: #666;
-      margin-bottom: 5px;
+
+      margin-bottom: 12px;
+
     }
 
-    .gst-text {
-      font-size: 14px;
-      color: #555;
-      margin-bottom: 14px;
-    }
 
-    /* ==============================
+    /* =====================================
        QUANTITY
-    ============================== */
-
-    .quantity-title {
-      font-weight: bold;
-      margin-bottom: 7px;
-    }
+    ===================================== */
 
     .quantity-area {
+
       display: flex;
+
       justify-content: center;
+
       align-items: center;
+
       gap: 15px;
+
       margin-bottom: 14px;
+
     }
+
 
     .quantity-btn {
+
       width: 42px;
+
       height: 42px;
+
       border: 0;
+
       border-radius: 8px;
+
       background: #173d20;
+
       color: white;
+
       font-size: 23px;
+
       font-weight: bold;
+
       cursor: pointer;
+
     }
+
 
     .quantity-number {
-      min-width: 45px;
+
+      min-width: 30px;
+
       text-align: center;
+
       font-size: 20px;
+
       font-weight: bold;
+
     }
+
+
+    /* =====================================
+       ADD BUTTON
+    ===================================== */
 
     .add-btn {
+
       width: 100%;
+
       padding: 12px;
+
       border: 0;
+
       border-radius: 8px;
+
       background: #1f7a35;
+
       color: white;
+
       font-size: 16px;
+
       font-weight: bold;
+
       cursor: pointer;
+
     }
+
 
     .add-btn.added {
+
       background: #173d20;
+
     }
 
-    /* ==============================
+
+    /* =====================================
        CUSTOMER BOX
-    ============================== */
+    ===================================== */
 
     .customer-box {
+
       background: white;
+
       color: #222;
+
       margin-top: 30px;
+
       padding: 20px;
+
       border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,.10);
+
+      box-shadow:
+        0 4px 15px
+        rgba(0,0,0,.10);
+
     }
+
 
     .customer-box h2 {
+
       margin-top: 0;
+
     }
+
 
     input {
+
       width: 100%;
+
       padding: 12px;
-      margin: 7px 0 15px;
-      border: 1px solid #ccc;
+
+      margin:
+        7px 0 15px;
+
+      border:
+        1px solid #ccc;
+
       border-radius: 8px;
+
       font-size: 16px;
+
     }
 
-    /* ==============================
+
+    /* =====================================
        CART
-    ============================== */
+    ===================================== */
 
     .cart {
+
       background: #eef6ee;
+
       color: #222;
+
       padding: 15px;
+
       border-radius: 10px;
+
       margin-bottom: 20px;
+
     }
+
 
     .cart-item {
-      border-bottom: 1px solid #d5dfd5;
-      padding: 12px 0;
+
+      border-bottom:
+        1px solid #d5dfd5;
+
+      padding: 10px 0;
+
     }
+
 
     .cart-item:last-child {
+
       border-bottom: 0;
+
     }
+
 
     .cart-name {
+
       font-weight: bold;
-      font-size: 17px;
+
     }
+
 
     .cart-details {
-      margin-top: 5px;
+
+      margin-top: 4px;
+
       color: #444;
-      line-height: 1.6;
+
+      line-height: 1.5;
+
     }
 
-    .cart-remove {
-      margin-top: 7px;
-      padding: 6px 10px;
-      border: 0;
-      border-radius: 6px;
-      background: #c62828;
-      color: white;
-      cursor: pointer;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 9px;
-    }
 
     .grand-total {
+
       margin-top: 15px;
+
       padding-top: 12px;
-      border-top: 2px solid #173d20;
+
+      border-top:
+        2px solid #173d20;
+
       font-size: 21px;
+
       font-weight: bold;
-      display: flex;
-      justify-content: space-between;
+
     }
 
-    /* ==============================
+
+    /* =====================================
        WHATSAPP
-    ============================== */
+    ===================================== */
 
     .whatsapp {
+
       width: 100%;
+
       padding: 14px;
+
       border: 0;
+
       border-radius: 9px;
+
       background: #25D366;
+
       color: white;
+
       font-size: 17px;
+
       font-weight: bold;
+
       cursor: pointer;
+
     }
+
 
     .whatsapp:disabled {
+
       background: #aaa;
+
       cursor: not-allowed;
+
     }
 
-    /* ==============================
-       MESSAGES
-    ============================== */
+
+    /* =====================================
+       MESSAGE
+    ===================================== */
 
     .message {
+
       text-align: center;
+
       padding: 20px;
+
       color: #555;
+
     }
+
 
     .error {
+
       color: #c62828;
+
       background: #ffebee;
+
       padding: 15px;
+
       border-radius: 8px;
+
     }
 
-    .empty-cart {
-      text-align: center;
-      padding: 10px;
-      color: #666;
-    }
 
-    /* ==============================
+    /* =====================================
        MOBILE
-    ============================== */
+    ===================================== */
 
     @media(max-width:600px) {
 
       header h1 {
+
         font-size: 23px;
+
       }
+
 
       .container {
+
         padding: 12px;
+
       }
+
 
       .product img {
+
         height: 200px;
+
       }
 
-      .bag-options {
-        gap: 5px;
-      }
 
       .bag-option {
-        font-size: 13px;
+
+        min-width: 70px;
+
       }
+
     }
+
   </style>
+
 </head>
 
+
 <body>
+
 
 <header>
 
   <h1>🌿 KASTUREE</h1>
 
   <p>Wholesale Product Catalogue</p>
-
-  <div class="wholesale-badge">
-    📦 20 KG • 30 KG • 50 KG Bags
-  </div>
 
   <div
     id="timeMessage"
@@ -469,71 +712,54 @@
 
 <div class="container">
 
-  <h2 class="section-title">
-    Wholesale Products
-  </h2>
+
+  <h2>Our Products</h2>
 
 
   <div
     id="products"
     class="products"
   >
+
     <div class="message">
       Loading products...
     </div>
+
   </div>
 
 
-  <!-- ==========================
-       CUSTOMER / CART
-  =========================== -->
+  <!-- CUSTOMER -->
 
   <div class="customer-box">
 
-    <h2>🛒 Wholesale Enquiry</h2>
+    <h2>Customer Details</h2>
 
 
     <div class="cart">
 
-      <h3>Selected Products</h3>
+      <h3>
+        🛒 Selected Products
+      </h3>
+
 
       <div id="cartItems">
-        <div class="empty-cart">
-          No products selected.
-        </div>
-      </div>
-
-
-      <div class="summary-line">
-        <span>Subtotal</span>
-        <strong>
-          ₹<span id="subtotal">0.00</span>
-        </strong>
-      </div>
-
-
-      <div class="summary-line">
-        <span>GST</span>
-        <strong>
-          ₹<span id="gstTotal">0.00</span>
-        </strong>
+        No products selected.
       </div>
 
 
       <div class="grand-total">
 
-        <span>Total</span>
-
-        <span>
-          ₹<span id="grandTotal">0.00</span>
-        </span>
+        Total:
+        ₹<span id="grandTotal">0</span>
 
       </div>
 
     </div>
 
 
-    <label>Your Name</label>
+    <label>
+      Your Name
+    </label>
 
     <input
       id="customerName"
@@ -542,7 +768,9 @@
     >
 
 
-    <label>Company / Shop Name</label>
+    <label>
+      Company / Shop Name
+    </label>
 
     <input
       id="shopName"
@@ -551,21 +779,12 @@
     >
 
 
-    <label>Delivery Location</label>
-
-    <input
-      id="deliveryLocation"
-      type="text"
-      placeholder="Enter delivery location"
-    >
-
-
     <button
       id="whatsappBtn"
       class="whatsapp"
       disabled
     >
-      📲 Send Wholesale Enquiry on WhatsApp
+      📲 Send Enquiry on WhatsApp
     </button>
 
   </div>
@@ -575,15 +794,17 @@
 
 <script>
 
-/* ==========================================
+/* =====================================
    SUPABASE
-========================================== */
+===================================== */
 
 const SUPABASE_URL =
   "https://ldujlkwbffupogjjebaw.supabase.co";
 
+
 const SUPABASE_KEY =
   "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
+
 
 const client =
   window.supabase.createClient(
@@ -592,14 +813,15 @@ const client =
   );
 
 
-/* ==========================================
-   TIME BASED BACKGROUND
-========================================== */
+/* =====================================
+   TIME BACKGROUND
+===================================== */
 
 function updateTimeBackground() {
 
   const hour =
     new Date().getHours();
+
 
   document.body.classList.remove(
     "morning",
@@ -610,10 +832,14 @@ function updateTimeBackground() {
 
 
   let period;
+
   let message;
 
 
-  if (hour >= 6 && hour < 12) {
+  if (
+    hour >= 6 &&
+    hour < 12
+  ) {
 
     period = "morning";
 
@@ -622,7 +848,11 @@ function updateTimeBackground() {
 
   }
 
-  else if (hour >= 12 && hour < 17) {
+
+  else if (
+    hour >= 12 &&
+    hour < 17
+  ) {
 
     period = "day";
 
@@ -631,7 +861,11 @@ function updateTimeBackground() {
 
   }
 
-  else if (hour >= 17 && hour < 20) {
+
+  else if (
+    hour >= 17 &&
+    hour < 20
+  ) {
 
     period = "evening";
 
@@ -639,6 +873,7 @@ function updateTimeBackground() {
       "🌇 Good Evening";
 
   }
+
 
   else {
 
@@ -650,7 +885,9 @@ function updateTimeBackground() {
   }
 
 
-  document.body.classList.add(period);
+  document.body.classList.add(
+    period
+  );
 
 
   const timeMessage =
@@ -679,58 +916,36 @@ setInterval(
 );
 
 
-/* ==========================================
+/* =====================================
    VARIABLES
-========================================== */
+===================================== */
 
 let products = [];
 
 let cart = [];
 
 
-/*
-  Each cart item:
-
-  {
-    id,
-    name,
-    bagSize,
-    price,
-    gstRate,
-    quantity,
-    moq
-  }
-*/
-
-
-/* ==========================================
+/* =====================================
    ELEMENTS
-========================================== */
+===================================== */
 
 const productsDiv =
   document.getElementById(
     "products"
   );
 
+
 const cartItems =
   document.getElementById(
     "cartItems"
   );
 
-const subtotalElement =
-  document.getElementById(
-    "subtotal"
-  );
 
-const gstTotalElement =
-  document.getElementById(
-    "gstTotal"
-  );
-
-const grandTotalElement =
+const grandTotal =
   document.getElementById(
     "grandTotal"
   );
+
 
 const whatsappBtn =
   document.getElementById(
@@ -738,9 +953,9 @@ const whatsappBtn =
   );
 
 
-/* ==========================================
+/* =====================================
    LOAD PRODUCTS
-========================================== */
+===================================== */
 
 async function loadProducts() {
 
@@ -776,8 +991,7 @@ async function loadProducts() {
 
     productsDiv.innerHTML =
       '<div class="error">' +
-      '❌ Products load nahi ho rahe.' +
-      '<br><br>' +
+      '❌ Products load nahi ho rahe.<br><br>' +
       error.message +
       '</div>';
 
@@ -790,7 +1004,9 @@ async function loadProducts() {
     data || [];
 
 
-  if (products.length === 0) {
+  if (
+    products.length === 0
+  ) {
 
     productsDiv.innerHTML =
       '<div class="message">' +
@@ -807,72 +1023,71 @@ async function loadProducts() {
 }
 
 
-/* ==========================================
-   GET DEFAULT BAG SIZE
-========================================== */
+/* =====================================
+   GET AVAILABLE PRICES
+===================================== */
 
-function getDefaultBagSize(product) {
+function getAvailablePrices(product) {
+
+  const prices = [];
+
 
   if (
-    Number(product.price_20kg || 0) > 0
+    Number(product.price_20kg) > 0
   ) {
 
-    return "20 KG";
+    prices.push({
+
+      size: 20,
+
+      price:
+        Number(product.price_20kg)
+
+    });
 
   }
 
 
   if (
-    Number(product.price_30kg || 0) > 0
+    Number(product.price_30kg) > 0
   ) {
 
-    return "30 KG";
+    prices.push({
+
+      size: 30,
+
+      price:
+        Number(product.price_30kg)
+
+    });
 
   }
 
 
-  return "50 KG";
+  if (
+    Number(product.price_50kg) > 0
+  ) {
+
+    prices.push({
+
+      size: 50,
+
+      price:
+        Number(product.price_50kg)
+
+    });
+
+  }
+
+
+  return prices;
 
 }
 
 
-/* ==========================================
-   GET PRICE
-========================================== */
-
-function getPrice(
-  product,
-  bagSize
-) {
-
-  if (bagSize === "20 KG") {
-
-    return Number(
-      product.price_20kg || 0
-    );
-
-  }
-
-
-  if (bagSize === "30 KG") {
-
-    return Number(
-      product.price_30kg || 0
-    );
-
-  }
-
-
-  return Number(
-    product.price_50kg || 0
-  );
-
-}
-
-
-/* ==========================================
+/* =====================================
    DISPLAY PRODUCTS
-========================================== */
+===================================== */
 
 function displayProducts() {
 
@@ -880,42 +1095,43 @@ function displayProducts() {
 
 
   products.forEach(
-    product => {
-
-      const defaultSize =
-        getDefaultBagSize(product);
+    function(product) {
 
 
-      const existing =
+      const availablePrices =
+        getAvailablePrices(
+          product
+        );
+
+
+      /* No price = don't show */
+
+      if (
+        availablePrices.length === 0
+      ) {
+
+        return;
+
+      }
+
+
+      const cartProduct =
         cart.find(
           item =>
             item.id === product.id
         );
 
 
-      const selectedSize =
-        existing
-          ? existing.bagSize
-          : defaultSize;
-
-
       const quantity =
-        existing
-          ? existing.quantity
-          : Number(product.moq || 1);
+        cartProduct
+          ? cartProduct.quantity
+          : 1;
 
 
-      const selectedPrice =
-        getPrice(
-          product,
-          selectedSize
-        );
-
-
-      const gstRate =
-        Number(
-          product.gst_rate || 0
-        );
+      const selectedSize =
+        cartProduct
+          ? cartProduct.size
+          : availablePrices[0].size;
 
 
       const div =
@@ -928,6 +1144,50 @@ function displayProducts() {
         "product";
 
 
+      /* BAG OPTIONS */
+
+      let bagOptionsHTML = "";
+
+
+      availablePrices.forEach(
+        function(option) {
+
+          bagOptionsHTML += `
+
+            <button
+              class="bag-option ${
+                selectedSize === option.size
+                  ? "selected"
+                  : ""
+              }"
+              onclick="
+                selectBagSize(
+                  ${product.id},
+                  ${option.size}
+                )
+              "
+            >
+
+              ${option.size} KG
+
+              <span class="bag-price">
+                ₹${option.price.toFixed(2)}
+              </span>
+
+            </button>
+
+          `;
+
+        }
+      );
+
+
+      const gst =
+        Number(
+          product.gst_rate || 0
+        );
+
+
       div.innerHTML = `
 
         <img
@@ -938,8 +1198,7 @@ function displayProducts() {
             product.name
           )}"
           onerror="
-            this.src='';
-            this.style.background='#eee';
+            this.style.display='none'
           "
         >
 
@@ -953,63 +1212,29 @@ function displayProducts() {
           </h3>
 
 
-          <span class="label">
+          <div class="bag-label">
             Select Bag Size
-          </span>
+          </div>
 
 
           <div class="bag-options">
 
-            ${createBagButton(
-              product,
-              "20 KG",
-              selectedSize
-            )}
-
-            ${createBagButton(
-              product,
-              "30 KG",
-              selectedSize
-            )}
-
-            ${createBagButton(
-              product,
-              "50 KG",
-              selectedSize
-            )}
+            ${bagOptionsHTML}
 
           </div>
 
 
-          <div class="price-label">
-            Wholesale Price / Bag
-          </div>
-
-
-          <div
-            class="bag-price"
-            id="price-${product.id}"
-          >
-            ₹${selectedPrice.toFixed(2)}
-          </div>
-
-
-          <div class="gst-text">
+          <div class="gst-info">
 
             GST:
-            ${gstRate}%
+            ${gst}%
 
             ${
-              gstRate > 0
-                ? " • Extra"
+              gst > 0
+                ? " • GST will be calculated in total"
                 : ""
             }
 
-          </div>
-
-
-          <div class="quantity-title">
-            Number of Bags
           </div>
 
 
@@ -1051,23 +1276,9 @@ function displayProducts() {
           </div>
 
 
-          <div
-            style="
-              text-align:center;
-              font-size:13px;
-              color:#666;
-              margin-bottom:10px;
-            "
-          >
-            Minimum:
-            ${Number(product.moq || 1)}
-            Bag(s)
-          </div>
-
-
           <button
             class="add-btn ${
-              existing
+              cartProduct
                 ? "added"
                 : ""
             }"
@@ -1079,14 +1290,15 @@ function displayProducts() {
           >
 
             ${
-              existing
-                ? "✓ Added to Enquiry"
-                : "ADD TO ENQUIRY"
+              cartProduct
+                ? "✓ Added"
+                : "ADD"
             }
 
           </button>
 
         </div>
+
       `;
 
 
@@ -1100,65 +1312,13 @@ function displayProducts() {
 }
 
 
-/* ==========================================
-   BAG BUTTON
-========================================== */
-
-function createBagButton(
-  product,
-  size,
-  selectedSize
-) {
-
-  const price =
-    getPrice(
-      product,
-      size
-    );
-
-
-  const disabled =
-    price <= 0
-      ? "disabled"
-      : "";
-
-
-  const selected =
-    selectedSize === size
-      ? "selected"
-      : "";
-
-
-  return `
-
-    <button
-      class="bag-option ${selected}"
-      ${disabled}
-
-      onclick="
-        selectBagSize(
-          ${product.id},
-          '${size}'
-        )
-      "
-    >
-
-      ${size}
-
-    </button>
-
-  `;
-
-}
-
-
-/* ==========================================
+/* =====================================
    SELECT BAG SIZE
-========================================== */
+===================================== */
 
 function selectBagSize(
   productId,
-  bagSize
+  size
 ) {
 
   const product =
@@ -1168,23 +1328,174 @@ function selectBagSize(
     );
 
 
-  if (!product) {
-    return;
-  }
+  if (!product) return;
 
 
-  const price =
-    getPrice(
-      product,
-      bagSize
+  const availablePrices =
+    getAvailablePrices(
+      product
     );
 
 
-  if (price <= 0) {
+  const selected =
+    availablePrices.find(
+      item =>
+        item.size === size
+    );
+
+
+  if (!selected) return;
+
+
+  const existing =
+    cart.find(
+      item =>
+        item.id === productId
+    );
+
+
+  if (existing) {
+
+    existing.size =
+      selected.size;
+
+    existing.price =
+      selected.price;
+
+  }
+
+
+  displayProducts();
+
+  updateCart();
+
+}
+
+
+/* =====================================
+   CHANGE QUANTITY
+===================================== */
+
+function changeQuantity(
+  productId,
+  change
+) {
+
+  const existing =
+    cart.find(
+      item =>
+        item.id === productId
+    );
+
+
+  if (existing) {
+
+    existing.quantity +=
+      change;
+
+
+    if (
+      existing.quantity < 1
+    ) {
+
+      existing.quantity = 1;
+
+    }
+
+  }
+
+
+  else if (
+    change > 0
+  ) {
+
+    const product =
+      products.find(
+        item =>
+          item.id === productId
+      );
+
+
+    if (!product) return;
+
+
+    const prices =
+      getAvailablePrices(
+        product
+      );
+
+
+    if (
+      prices.length === 0
+    ) return;
+
+
+    cart.push({
+
+      id:
+        product.id,
+
+      name:
+        product.name,
+
+      size:
+        prices[0].size,
+
+      price:
+        prices[0].price,
+
+      gst:
+        Number(
+          product.gst_rate || 0
+        ),
+
+      image_url:
+        product.image_url,
+
+      quantity: 1
+
+    });
+
+  }
+
+
+  displayProducts();
+
+  updateCart();
+
+}
+
+
+/* =====================================
+   ADD PRODUCT
+===================================== */
+
+function addProduct(
+  productId
+) {
+
+  const product =
+    products.find(
+      item =>
+        item.id === productId
+    );
+
+
+  if (!product) return;
+
+
+  const prices =
+    getAvailablePrices(
+      product
+    );
+
+
+  if (
+    prices.length === 0
+  ) {
 
     alert(
-      bagSize +
-      " bag price available nahi hai."
+      "Is product ka price available nahi hai."
     );
 
     return;
@@ -1201,246 +1512,40 @@ function selectBagSize(
 
   if (existing) {
 
-    existing.bagSize =
-      bagSize;
+    displayProducts();
 
-    existing.price =
-      price;
-
-  }
-
-
-  displayProducts();
-
-  updateCart();
-
-}
-
-
-/* ==========================================
-   CHANGE QUANTITY
-========================================== */
-
-function changeQuantity(
-  productId,
-  change
-) {
-
-  let existing =
-    cart.find(
-      item =>
-        item.id === productId
-    );
-
-
-  const product =
-    products.find(
-      item =>
-        item.id === productId
-    );
-
-
-  if (!product) {
-    return;
-  }
-
-
-  const minimum =
-    Number(
-      product.moq || 1
-    );
-
-
-  /*
-    If product isn't added yet,
-    create temporary cart item.
-  */
-
-  if (!existing) {
-
-    if (change < 0) {
-      return;
-    }
-
-
-    existing = {
-
-      id:
-        product.id,
-
-      name:
-        product.name,
-
-      bagSize:
-        getDefaultBagSize(
-          product
-        ),
-
-      price:
-        getPrice(
-          product,
-          getDefaultBagSize(
-            product
-          )
-        ),
-
-      gstRate:
-        Number(
-          product.gst_rate || 0
-        ),
-
-      quantity:
-        minimum,
-
-      moq:
-        minimum
-
-    };
-
-
-    cart.push(
-      existing
-    );
-
-  }
-
-
-  existing.quantity +=
-    change;
-
-
-  if (
-    existing.quantity <
-    minimum
-  ) {
-
-    existing.quantity =
-      minimum;
-
-  }
-
-
-  displayProducts();
-
-  updateCart();
-
-}
-
-
-/* ==========================================
-   ADD PRODUCT
-========================================== */
-
-function addProduct(
-  productId
-) {
-
-  const product =
-    products.find(
-      item =>
-        item.id === productId
-    );
-
-
-  if (!product) {
-    return;
-  }
-
-
-  let existing =
-    cart.find(
-      item =>
-        item.id === productId
-    );
-
-
-  const defaultSize =
-    getDefaultBagSize(
-      product
-    );
-
-
-  const price =
-    getPrice(
-      product,
-      existing
-        ? existing.bagSize
-        : defaultSize
-    );
-
-
-  if (price <= 0) {
-
-    alert(
-      "Is bag size ka price available nahi hai."
-    );
+    updateCart();
 
     return;
 
   }
 
 
-  if (!existing) {
+  cart.push({
 
-    existing = {
+    id:
+      product.id,
 
-      id:
-        product.id,
+    name:
+      product.name,
 
-      name:
-        product.name,
+    size:
+      prices[0].size,
 
-      bagSize:
-        defaultSize,
+    price:
+      prices[0].price,
 
-      price:
-        price,
+    gst:
+      Number(
+        product.gst_rate || 0
+      ),
 
-      gstRate:
-        Number(
-          product.gst_rate || 0
-        ),
+    image_url:
+      product.image_url,
 
-      quantity:
-        Number(
-          product.moq || 1
-        ),
+    quantity: 1
 
-      moq:
-        Number(
-          product.moq || 1
-        )
-
-    };
-
-
-    cart.push(
-      existing
-    );
-
-  }
-
-
-  updateCart();
-
-  displayProducts();
-
-}
-
-
-/* ==========================================
-   REMOVE PRODUCT
-========================================== */
-
-function removeProduct(
-  productId
-) {
-
-  cart =
-    cart.filter(
-      item =>
-        item.id !== productId
-    );
+  });
 
 
   displayProducts();
@@ -1450,35 +1555,24 @@ function removeProduct(
 }
 
 
-/* ==========================================
+/* =====================================
    UPDATE CART
-========================================== */
+===================================== */
 
 function updateCart() {
 
-  if (cart.length === 0) {
+  if (
+    cart.length === 0
+  ) {
 
     cartItems.innerHTML =
-      '<div class="empty-cart">' +
-      'No products selected.' +
-      '</div>';
+      "No products selected.";
 
-
-    subtotalElement.textContent =
-      "0.00";
-
-
-    gstTotalElement.textContent =
-      "0.00";
-
-
-    grandTotalElement.textContent =
-      "0.00";
-
+    grandTotal.textContent =
+      "0";
 
     whatsappBtn.disabled =
       true;
-
 
     return;
 
@@ -1489,37 +1583,31 @@ function updateCart() {
     "";
 
 
-  let subtotal =
-    0;
-
-  let gstTotal =
+  let grandTotalAmount =
     0;
 
 
   cart.forEach(
-    (item, index) => {
+    function(item) {
 
-      const itemSubtotal =
+
+      const subtotal =
         item.price *
         item.quantity;
 
 
-      const itemGST =
-        itemSubtotal *
-        (item.gstRate / 100);
+      const gstAmount =
+        subtotal *
+        (item.gst / 100);
 
 
       const itemTotal =
-        itemSubtotal +
-        itemGST;
+        subtotal +
+        gstAmount;
 
 
-      subtotal +=
-        itemSubtotal;
-
-
-      gstTotal +=
-        itemGST;
+      grandTotalAmount +=
+        itemTotal;
 
 
       const div =
@@ -1536,58 +1624,43 @@ function updateCart() {
 
         <div class="cart-name">
 
-          ${index + 1}.
           ${escapeHtml(
             item.name
           )}
+
+          -
+          ${item.size} KG
 
         </div>
 
 
         <div class="cart-details">
 
-          📦 Bag:
-          <strong>
-            ${item.bagSize}
-          </strong>
-
-          <br>
-
-          💰 Price:
           ₹${item.price.toFixed(2)}
-          / Bag
 
-          <br>
+          ×
 
-          🛍️ Quantity:
           ${item.quantity}
-          Bag(s)
+
+          bags
+
+          =
+          ₹${subtotal.toFixed(2)}
 
           <br>
 
-          GST:
-          ${item.gstRate}%
+          GST ${item.gst}%:
+
+          ₹${gstAmount.toFixed(2)}
 
           <br>
 
-          Item Total:
           <strong>
+            Total:
             ₹${itemTotal.toFixed(2)}
           </strong>
 
         </div>
-
-
-        <button
-          class="cart-remove"
-          onclick="
-            removeProduct(
-              ${item.id}
-            )
-          "
-        >
-          Remove
-        </button>
 
       `;
 
@@ -1600,21 +1673,8 @@ function updateCart() {
   );
 
 
-  const grandTotal =
-    subtotal +
-    gstTotal;
-
-
-  subtotalElement.textContent =
-    subtotal.toFixed(2);
-
-
-  gstTotalElement.textContent =
-    gstTotal.toFixed(2);
-
-
-  grandTotalElement.textContent =
-    grandTotal.toFixed(2);
+  grandTotal.textContent =
+    grandTotalAmount.toFixed(2);
 
 
   whatsappBtn.disabled =
@@ -1623,13 +1683,14 @@ function updateCart() {
 }
 
 
-/* ==========================================
+/* =====================================
    WHATSAPP
-========================================== */
+===================================== */
 
 whatsappBtn.addEventListener(
   "click",
   function() {
+
 
     const customerName =
       document
@@ -1644,15 +1705,6 @@ whatsappBtn.addEventListener(
       document
         .getElementById(
           "shopName"
-        )
-        .value
-        .trim();
-
-
-    const deliveryLocation =
-      document
-        .getElementById(
-          "deliveryLocation"
         )
         .value
         .trim();
@@ -1680,18 +1732,9 @@ whatsappBtn.addEventListener(
     }
 
 
-    if (!deliveryLocation) {
-
-      alert(
-        "Please enter delivery location."
-      );
-
-      return;
-
-    }
-
-
-    if (cart.length === 0) {
+    if (
+      cart.length === 0
+    ) {
 
       alert(
         "Please add at least one product."
@@ -1715,50 +1758,38 @@ whatsappBtn.addEventListener(
     message +=
       "🏪 Company/Shop: " +
       shopName +
-      "\n";
-
-
-    message +=
-      "📍 Delivery Location: " +
-      deliveryLocation +
       "\n\n";
 
 
     message +=
-      "📦 PRODUCTS:\n\n";
+      "📦 Products:\n\n";
 
 
-    let subtotal =
-      0;
-
-    let gstTotal =
+    let total =
       0;
 
 
     cart.forEach(
-      (item, index) => {
+      function(item, index) {
 
-        const itemSubtotal =
+
+        const subtotal =
           item.price *
           item.quantity;
 
 
-        const itemGST =
-          itemSubtotal *
-          (item.gstRate / 100);
+        const gstAmount =
+          subtotal *
+          (item.gst / 100);
 
 
         const itemTotal =
-          itemSubtotal +
-          itemGST;
+          subtotal +
+          gstAmount;
 
 
-        subtotal +=
-          itemSubtotal;
-
-
-        gstTotal +=
-          itemGST;
+        total +=
+          itemTotal;
 
 
         message +=
@@ -1770,8 +1801,8 @@ whatsappBtn.addEventListener(
 
         message +=
           "   Bag Size: " +
-          item.bagSize +
-          "\n";
+          item.size +
+          " KG\n";
 
 
         message +=
@@ -1781,19 +1812,19 @@ whatsappBtn.addEventListener(
 
 
         message +=
-          "   Price/Bag: ₹" +
+          "   Price: ₹" +
           item.price.toFixed(2) +
-          "\n";
+          " / Bag\n";
 
 
         message +=
           "   GST: " +
-          item.gstRate +
+          item.gst +
           "%\n";
 
 
         message +=
-          "   Item Total: ₹" +
+          "   Total: ₹" +
           itemTotal.toFixed(2) +
           "\n\n";
 
@@ -1801,43 +1832,15 @@ whatsappBtn.addEventListener(
     );
 
 
-    const grandTotal =
-      subtotal +
-      gstTotal;
-
-
     message +=
-      "──────────────────\n";
+      "💰 GRAND TOTAL: ₹" +
+      total.toFixed(2);
 
 
-    message +=
-      "💰 SUBTOTAL: ₹" +
-      subtotal.toFixed(2) +
-      "\n";
-
-
-    message +=
-      "🧾 GST: ₹" +
-      gstTotal.toFixed(2) +
-      "\n";
-
-
-    message +=
-      "💵 GRAND TOTAL: ₹" +
-      grandTotal.toFixed(2) +
-      "\n\n";
-
-
-    message +=
-      "Thank you for your enquiry. 🌿";
-
-
-    /*
-      NEW KASTUREE WHATSAPP NUMBER
-    */
+    /* YOUR WHATSAPP NUMBER */
 
     const whatsappNumber =
-      "919022438128";
+      "917208353780";
 
 
     const whatsappURL =
@@ -1858,9 +1861,9 @@ whatsappBtn.addEventListener(
 );
 
 
-/* ==========================================
+/* =====================================
    ESCAPE HTML
-========================================== */
+===================================== */
 
 function escapeHtml(text) {
 
@@ -1925,13 +1928,14 @@ function escapeAttribute(text) {
 }
 
 
-/* ==========================================
+/* =====================================
    START
-========================================== */
+===================================== */
 
 loadProducts();
 
 </script>
 
 </body>
+
 </html>
