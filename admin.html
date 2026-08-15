@@ -210,14 +210,9 @@
 </header>
 
 
-<!-- =========================
-     LOGIN
-========================= -->
+<!-- LOGIN -->
 
-<div
-  id="loginBox"
-  class="box"
->
+<div id="loginBox" class="box">
 
   <h2>Admin Login</h2>
 
@@ -249,9 +244,7 @@
 </div>
 
 
-<!-- =========================
-     ADMIN PANEL
-========================= -->
+<!-- ADMIN PANEL -->
 
 <div
   id="adminPanel"
@@ -260,14 +253,11 @@
 
   <h2>Add / Edit Wholesale Product</h2>
 
-
   <input
     id="productId"
     type="hidden"
   >
 
-
-  <!-- PRODUCT NAME -->
 
   <label>Product Name</label>
 
@@ -278,8 +268,6 @@
   >
 
 
-  <!-- IMAGE -->
-
   <label>Product Image</label>
 
   <input
@@ -288,16 +276,18 @@
     accept=".jpg,.jpeg,.png,image/jpeg,image/png"
   >
 
-
   <div
     id="imagePreview"
     class="preview"
   ></div>
 
 
-  <!-- BAG PRICES -->
-
   <h3>Wholesale Bag Prices</h3>
+
+  <p style="color:#666;">
+    You can enter 1, 2 or all 3 prices.
+    Empty price will not be shown to customers.
+  </p>
 
   <div class="price-grid">
 
@@ -348,8 +338,6 @@
   </div>
 
 
-  <!-- GST -->
-
   <h3>GST</h3>
 
   <label>GST Rate (%)</label>
@@ -363,8 +351,6 @@
   >
 
 
-  <!-- MOQ -->
-
   <label>Minimum Order Quantity (Bags)</label>
 
   <input
@@ -376,8 +362,6 @@
     placeholder="Example: 1"
   >
 
-
-  <!-- BUTTONS -->
 
   <button
     id="saveBtn"
@@ -423,10 +407,8 @@
 const SUPABASE_URL =
   "https://ldujlkwbffupogjjebaw.supabase.co";
 
-
 const SUPABASE_KEY =
   "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
-
 
 const client =
   window.supabase.createClient(
@@ -515,6 +497,40 @@ function showMessage(text) {
 
 
 /* =====================================
+   CONVERT PRICE
+   Empty = null
+===================================== */
+
+function nullableNumber(value) {
+
+  if (
+    value === "" ||
+    value === null ||
+    value === undefined
+  ) {
+
+    return null;
+
+  }
+
+  const number =
+    Number(value);
+
+  if (
+    !Number.isFinite(number) ||
+    number <= 0
+  ) {
+
+    return null;
+
+  }
+
+  return number;
+
+}
+
+
+/* =====================================
    LOGIN CHECK
 ===================================== */
 
@@ -523,25 +539,17 @@ async function checkLogin() {
   const {
     data,
     error
-  } = await client.auth.getSession();
+  } =
+    await client.auth.getSession();
 
 
-  if (error) {
+  if (error || !data.session) {
 
     showLogin();
-
-    return;
-
-  }
-
-
-  if (data.session) {
-
-    showAdmin();
 
   } else {
 
-    showLogin();
+    showAdmin();
 
   }
 
@@ -666,9 +674,7 @@ productImage.addEventListener(
     const file =
       productImage.files[0];
 
-
     imagePreview.innerHTML = "";
-
 
     if (!file) {
 
@@ -709,10 +715,8 @@ productImage.addEventListener(
     const img =
       document.createElement("img");
 
-
     img.src =
       URL.createObjectURL(file);
-
 
     imagePreview.appendChild(img);
 
@@ -774,7 +778,6 @@ async function loadProducts() {
       const div =
         document.createElement("div");
 
-
       div.className =
         "product";
 
@@ -789,10 +792,44 @@ async function loadProducts() {
             >
           `
           : `
-            <div class="product-image">
+            <div class="product-image"
+                 style="display:flex;align-items:center;justify-content:center;">
               No Image
             </div>
           `;
+
+
+      let priceHTML = "";
+
+
+      if (Number(product.price_20kg) > 0) {
+
+        priceHTML +=
+          "<b>20 KG:</b> ₹" +
+          Number(product.price_20kg).toFixed(2) +
+          "<br>";
+
+      }
+
+
+      if (Number(product.price_30kg) > 0) {
+
+        priceHTML +=
+          "<b>30 KG:</b> ₹" +
+          Number(product.price_30kg).toFixed(2) +
+          "<br>";
+
+      }
+
+
+      if (Number(product.price_50kg) > 0) {
+
+        priceHTML +=
+          "<b>50 KG:</b> ₹" +
+          Number(product.price_50kg).toFixed(2) +
+          "<br>";
+
+      }
 
 
       div.innerHTML = `
@@ -807,24 +844,15 @@ async function loadProducts() {
 
           <div class="prices">
 
-            <b>20 KG:</b>
-            ₹${Number(product.price_20kg || 0).toFixed(2)}
-            <br>
-
-            <b>30 KG:</b>
-            ₹${Number(product.price_30kg || 0).toFixed(2)}
-            <br>
-
-            <b>50 KG:</b>
-            ₹${Number(product.price_50kg || 0).toFixed(2)}
-            <br>
+            ${priceHTML || "No price added"}
 
             <b>GST:</b>
             ${Number(product.gst_rate || 0)}%
             <br>
 
             <b>MOQ:</b>
-            ${Number(product.moq || 1)} Bags
+            ${Number(product.moq || 1)}
+            Bags
 
           </div>
 
@@ -898,14 +926,10 @@ async function uploadImage(file) {
   }
 
 
-  const allowed =
-    [
-      "image/jpeg",
-      "image/png"
-    ];
-
-
-  if (!allowed.includes(file.type)) {
+  if (
+    file.type !== "image/jpeg" &&
+    file.type !== "image/png"
+  ) {
 
     throw new Error(
       "Only JPG, JPEG and PNG images are allowed."
@@ -970,13 +994,11 @@ async function uploadImage(file) {
   }
 
 
-  const imageUrl =
+  return (
     SUPABASE_URL +
     "/storage/v1/object/public/product-images/" +
-    encodeURIComponent(fileName);
-
-
-  return imageUrl;
+    encodeURIComponent(fileName)
+  );
 
 }
 
@@ -992,20 +1014,26 @@ saveBtn.addEventListener(
     const name =
       productName.value.trim();
 
+
     const p20 =
-      price20.value;
+      nullableNumber(price20.value);
 
     const p30 =
-      price30.value;
+      nullableNumber(price30.value);
 
     const p50 =
-      price50.value;
+      nullableNumber(price50.value);
+
 
     const gst =
-      gstRate.value || 0;
+      nullableNumber(gstRate.value) || 0;
+
 
     const minimum =
-      moq.value || 1;
+      Number(moq.value) > 0
+        ? Number(moq.value)
+        : 1;
+
 
     const file =
       productImage.files[0];
@@ -1022,14 +1050,16 @@ saveBtn.addEventListener(
     }
 
 
+    /* AT LEAST ONE PRICE */
+
     if (
-      p20 === "" ||
-      p30 === "" ||
-      p50 === ""
+      p20 === null &&
+      p30 === null &&
+      p50 === null
     ) {
 
       showMessage(
-        "❌ 20 KG, 30 KG aur 50 KG ke prices enter karo."
+        "❌ Kam se kam 20 KG, 30 KG ya 50 KG me se ek price enter karo."
       );
 
       return;
@@ -1052,8 +1082,6 @@ saveBtn.addEventListener(
           : null;
 
 
-      /* NEW IMAGE */
-
       if (file) {
 
         imageUrl =
@@ -1068,20 +1096,15 @@ saveBtn.addEventListener(
 
         image_url: imageUrl,
 
-        price_20kg:
-          Number(p20),
+        price_20kg: p20,
 
-        price_30kg:
-          Number(p30),
+        price_30kg: p30,
 
-        price_50kg:
-          Number(p50),
+        price_50kg: p50,
 
-        gst_rate:
-          Number(gst),
+        gst_rate: gst,
 
-        moq:
-          Number(minimum)
+        moq: minimum
 
       };
 
@@ -1129,10 +1152,7 @@ saveBtn.addEventListener(
 
               ...productData,
 
-              active: true,
-
-              price:
-                Number(p20)
+              active: true
 
             });
 
@@ -1400,7 +1420,7 @@ async function deleteProduct(id) {
   }
 
 
-  /* Delete storage image */
+  /* DELETE IMAGE */
 
   if (
     product &&
@@ -1467,16 +1487,12 @@ async function deleteProduct(id) {
 
 cancelBtn.addEventListener(
   "click",
-  function() {
-
-    resetForm();
-
-  }
+  resetForm
 );
 
 
 /* =====================================
-   RESET
+   RESET FORM
 ===================================== */
 
 function resetForm() {
@@ -1533,7 +1549,7 @@ function resetForm() {
 
 
 /* =====================================
-   ESCAPE HTML
+   ESCAPE
 ===================================== */
 
 function escapeHtml(text) {
