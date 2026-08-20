@@ -27,6 +27,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 15px;
     }
 
     header h1 {
@@ -35,7 +36,7 @@
     }
 
     .box {
-      max-width: 950px;
+      max-width: 1000px;
       margin: 30px auto;
       background: white;
       padding: 25px;
@@ -43,7 +44,8 @@
       box-shadow: 0 4px 20px rgba(0,0,0,.08);
     }
 
-    input {
+    input,
+    select {
       width: 100%;
       padding: 12px;
       margin: 7px 0 15px;
@@ -64,6 +66,11 @@
       font-weight: bold;
     }
 
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     .btn {
       background: #1f7a35;
       color: white;
@@ -79,8 +86,13 @@
       color: white;
     }
 
+    .blue {
+      background: #1769aa;
+      color: white;
+    }
+
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     .message {
@@ -88,27 +100,43 @@
       padding: 12px;
       border-radius: 8px;
       background: #eef6ee;
+      white-space: pre-wrap;
     }
 
-    .price-grid {
+    .section {
+      margin-top: 25px;
+      padding: 18px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: #fafcf9;
+    }
+
+    .section h3 {
+      margin-top: 0;
+    }
+
+    .variant-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 10px;
     }
 
-    .price-box {
-      background: #f5f7f2;
-      padding: 12px;
-      border-radius: 10px;
-    }
-
-    .price-box label {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .price-box input {
+    .variant-row input {
       margin-bottom: 0;
+    }
+
+    .remove-variant {
+      background: #c62828;
+      color: white;
+      height: 44px;
+    }
+
+    .add-weight {
+      margin-top: 12px;
+      background: #1769aa;
+      color: white;
     }
 
     .preview {
@@ -124,6 +152,14 @@
       background: #eee;
     }
 
+    .background-preview img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
     .product {
       display: flex;
       gap: 15px;
@@ -132,6 +168,7 @@
       border-radius: 12px;
       padding: 15px;
       margin-top: 15px;
+      background: white;
     }
 
     .product-image {
@@ -140,6 +177,15 @@
       object-fit: contain;
       border-radius: 10px;
       background: #eee;
+      border: 1px solid #ddd;
+    }
+
+    .no-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 13px;
     }
 
     .product-info {
@@ -150,8 +196,28 @@
       margin: 0 0 8px;
     }
 
+    .category-badge {
+      display: inline-block;
+      background: #e6f2e7;
+      color: #1f7a35;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
     .prices {
-      line-height: 1.7;
+      line-height: 1.8;
+    }
+
+    .price-item {
+      display: inline-block;
+      background: #f2f5f2;
+      border-radius: 7px;
+      padding: 4px 8px;
+      margin: 3px;
+      font-size: 13px;
     }
 
     .actions {
@@ -160,10 +226,32 @@
       flex-wrap: wrap;
     }
 
+    .category-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .category-chip {
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: #eef6ee;
+      border: 1px solid #cbdccb;
+      cursor: pointer;
+    }
+
     hr {
       border: 0;
       border-top: 1px solid #ddd;
       margin: 25px 0;
+    }
+
+    .small-note {
+      color: #666;
+      font-size: 13px;
+      margin-top: -8px;
+      margin-bottom: 15px;
     }
 
     @media(max-width:700px) {
@@ -173,8 +261,12 @@
         padding: 18px;
       }
 
-      .price-grid {
-        grid-template-columns: 1fr;
+      .variant-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .remove-variant {
+        grid-column: 1 / -1;
       }
 
       .product {
@@ -210,9 +302,14 @@
 </header>
 
 
-<!-- LOGIN -->
+<!-- =========================
+     LOGIN
+========================= -->
 
-<div id="loginBox" class="box">
+<div
+  id="loginBox"
+  class="box"
+>
 
   <h2>Admin Login</h2>
 
@@ -244,7 +341,9 @@
 </div>
 
 
-<!-- ADMIN PANEL -->
+<!-- =========================
+     ADMIN PANEL
+========================= -->
 
 <div
   id="adminPanel"
@@ -253,115 +352,172 @@
 
   <h2>Add / Edit Wholesale Product</h2>
 
+
+  <!-- CATEGORY -->
+
+  <div class="section">
+
+    <h3>1. Product Category</h3>
+
+    <label>Category</label>
+
+    <input
+      id="category"
+      type="text"
+      list="categoryOptions"
+      placeholder="Example: Wheat"
+    >
+
+    <datalist id="categoryOptions">
+      <option value="Wheat">
+      <option value="Jada Poha">
+      <option value="Sabudana">
+      <option value="Peanuts">
+      <option value="Rice">
+      <option value="Dal">
+    </datalist>
+
+    <p class="small-note">
+      Yahan aap koi bhi category likh sakte ho.
+      Example: Wheat, Jada Poha, Sabudana.
+    </p>
+
+  </div>
+
+
   <input
     id="productId"
     type="hidden"
   >
 
 
-  <label>Product Name</label>
+  <!-- PRODUCT NAME -->
 
-  <input
-    id="productName"
-    type="text"
-    placeholder="Example: KASTUREE Raw Peanuts"
-  >
+  <div class="section">
 
+    <h3>2. Product Details</h3>
 
-  <label>Product Image</label>
+    <label>Product Name</label>
 
-  <input
-    id="productImage"
-    type="file"
-    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-  >
-
-  <div
-    id="imagePreview"
-    class="preview"
-  ></div>
+    <input
+      id="productName"
+      type="text"
+      placeholder="Example: KASTUREE Wheat"
+    >
 
 
-  <h3>Wholesale Bag Prices</h3>
+    <label>Product Image</label>
 
-  <p style="color:#666;">
-    You can enter 1, 2 or all 3 prices.
-    Empty price will not be shown to customers.
-  </p>
+    <input
+      id="productImage"
+      type="file"
+      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+    >
 
-  <div class="price-grid">
-
-    <div class="price-box">
-
-      <label>20 KG Price</label>
-
-      <input
-        id="price20"
-        type="number"
-        min="0"
-        step="0.01"
-        placeholder="₹ Price"
-      >
-
-    </div>
-
-
-    <div class="price-box">
-
-      <label>30 KG Price</label>
-
-      <input
-        id="price30"
-        type="number"
-        min="0"
-        step="0.01"
-        placeholder="₹ Price"
-      >
-
-    </div>
-
-
-    <div class="price-box">
-
-      <label>50 KG Price</label>
-
-      <input
-        id="price50"
-        type="number"
-        min="0"
-        step="0.01"
-        placeholder="₹ Price"
-      >
-
-    </div>
+    <div
+      id="imagePreview"
+      class="preview"
+    ></div>
 
   </div>
 
 
-  <h3>GST</h3>
+  <!-- WEIGHT + PRICE -->
 
-  <label>GST Rate (%)</label>
+  <div class="section">
 
-  <input
-    id="gstRate"
-    type="number"
-    min="0"
-    step="0.01"
-    placeholder="Example: 5"
-  >
+    <h3>3. Weight & Price</h3>
+
+    <p class="small-note">
+      Aap jitne chahe weight add kar sakte ho.
+      Example: 12 KG, 20 KG, 30 KG, 50 KG, 100 KG.
+    </p>
+
+    <div id="variantsContainer"></div>
+
+    <button
+      type="button"
+      id="addWeightBtn"
+      class="add-weight"
+    >
+      + Add Weight
+    </button>
+
+  </div>
 
 
-  <label>Minimum Order Quantity (Bags)</label>
+  <!-- GST -->
 
-  <input
-    id="moq"
-    type="number"
-    min="1"
-    step="1"
-    value="1"
-    placeholder="Example: 1"
-  >
+  <div class="section">
 
+    <h3>4. GST</h3>
+
+    <label>GST Rate (%)</label>
+
+    <input
+      id="gstRate"
+      type="number"
+      min="0"
+      step="0.01"
+      placeholder="Example: 5"
+    >
+
+  </div>
+
+
+  <!-- MOQ -->
+
+  <div class="section">
+
+    <h3>5. Minimum Order</h3>
+
+    <label>Minimum Order Quantity (Bags)</label>
+
+    <input
+      id="moq"
+      type="number"
+      min="1"
+      step="1"
+      value="1"
+      placeholder="Example: 1"
+    >
+
+  </div>
+
+
+  <!-- BACKGROUND -->
+
+  <div class="section">
+
+    <h3>6. Catalog Background</h3>
+
+    <p class="small-note">
+      Customer catalog ke background ke liye image upload karo.
+    </p>
+
+    <input
+      id="backgroundImage"
+      type="file"
+      accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+    >
+
+    <div
+      id="backgroundPreview"
+      class="preview background-preview"
+    ></div>
+
+    <button
+      type="button"
+      id="removeBackgroundBtn"
+      class="gray hidden"
+    >
+      Remove Current Background
+    </button>
+
+  </div>
+
+
+  <!-- BUTTONS -->
 
   <button
     id="saveBtn"
@@ -389,6 +545,8 @@
   <hr>
 
 
+  <!-- PRODUCTS -->
+
   <h2>Wholesale Products</h2>
 
   <div id="products">
@@ -400,9 +558,9 @@
 
 <script>
 
-/* =====================================
+/* =====================================================
    SUPABASE
-===================================== */
+===================================================== */
 
 const SUPABASE_URL =
   "https://ldujlkwbffupogjjebaw.supabase.co";
@@ -417,9 +575,20 @@ const client =
   );
 
 
-/* =====================================
+/* =====================================================
+   STORAGE BUCKET NAMES
+===================================================== */
+
+const PRODUCT_BUCKET =
+  "product-images";
+
+const BACKGROUND_BUCKET =
+  "catalog-backgrounds";
+
+
+/* =====================================================
    ELEMENTS
-===================================== */
+===================================================== */
 
 const loginBox =
   document.getElementById("loginBox");
@@ -442,6 +611,9 @@ const loginBtn =
 const loginMessage =
   document.getElementById("loginMessage");
 
+const categoryInput =
+  document.getElementById("category");
+
 const productId =
   document.getElementById("productId");
 
@@ -454,20 +626,28 @@ const productImage =
 const imagePreview =
   document.getElementById("imagePreview");
 
-const price20 =
-  document.getElementById("price20");
+const variantsContainer =
+  document.getElementById("variantsContainer");
 
-const price30 =
-  document.getElementById("price30");
-
-const price50 =
-  document.getElementById("price50");
+const addWeightBtn =
+  document.getElementById("addWeightBtn");
 
 const gstRate =
   document.getElementById("gstRate");
 
 const moq =
   document.getElementById("moq");
+
+const backgroundImage =
+  document.getElementById("backgroundImage");
+
+const backgroundPreview =
+  document.getElementById("backgroundPreview");
+
+const removeBackgroundBtn =
+  document.getElementById(
+    "removeBackgroundBtn"
+  );
 
 const saveBtn =
   document.getElementById("saveBtn");
@@ -484,10 +664,12 @@ const productsDiv =
 
 let editingProduct = null;
 
+let currentBackgroundUrl = null;
 
-/* =====================================
+
+/* =====================================================
    MESSAGE
-===================================== */
+===================================================== */
 
 function showMessage(text) {
 
@@ -496,43 +678,9 @@ function showMessage(text) {
 }
 
 
-/* =====================================
-   CONVERT PRICE
-   Empty = null
-===================================== */
-
-function nullableNumber(value) {
-
-  if (
-    value === "" ||
-    value === null ||
-    value === undefined
-  ) {
-
-    return null;
-
-  }
-
-  const number =
-    Number(value);
-
-  if (
-    !Number.isFinite(number) ||
-    number <= 0
-  ) {
-
-    return null;
-
-  }
-
-  return number;
-
-}
-
-
-/* =====================================
-   LOGIN CHECK
-===================================== */
+/* =====================================================
+   LOGIN
+===================================================== */
 
 async function checkLogin() {
 
@@ -543,54 +691,69 @@ async function checkLogin() {
     await client.auth.getSession();
 
 
-  if (error || !data.session) {
+  if (error) {
 
     showLogin();
 
-  } else {
+    return;
+
+  }
+
+
+  if (data.session) {
 
     showAdmin();
+
+  } else {
+
+    showLogin();
 
   }
 
 }
 
 
-/* =====================================
-   SHOW LOGIN
-===================================== */
-
 function showLogin() {
 
-  loginBox.classList.remove("hidden");
+  loginBox.classList.remove(
+    "hidden"
+  );
 
-  adminPanel.classList.add("hidden");
+  adminPanel.classList.add(
+    "hidden"
+  );
 
-  logoutBtn.classList.add("hidden");
+  logoutBtn.classList.add(
+    "hidden"
+  );
 
 }
 
-
-/* =====================================
-   SHOW ADMIN
-===================================== */
 
 function showAdmin() {
 
-  loginBox.classList.add("hidden");
+  loginBox.classList.add(
+    "hidden"
+  );
 
-  adminPanel.classList.remove("hidden");
+  adminPanel.classList.remove(
+    "hidden"
+  );
 
-  logoutBtn.classList.remove("hidden");
+  logoutBtn.classList.remove(
+    "hidden"
+  );
 
   loadProducts();
+
+  loadBackground();
 
 }
 
 
-/* =====================================
-   LOGIN
-===================================== */
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
 
 loginBtn.addEventListener(
   "click",
@@ -639,7 +802,8 @@ loginBtn.addEventListener(
     }
 
 
-    loginMessage.textContent = "";
+    loginMessage.textContent =
+      "";
 
     showAdmin();
 
@@ -647,9 +811,9 @@ loginBtn.addEventListener(
 );
 
 
-/* =====================================
+/* =====================================================
    LOGOUT
-===================================== */
+===================================================== */
 
 logoutBtn.addEventListener(
   "click",
@@ -663,9 +827,231 @@ logoutBtn.addEventListener(
 );
 
 
-/* =====================================
+/* =====================================================
+   ADD WEIGHT ROW
+===================================================== */
+
+function addVariantRow(
+  weight = "",
+  price = ""
+) {
+
+  const row =
+    document.createElement("div");
+
+  row.className =
+    "variant-row";
+
+
+  row.innerHTML = `
+
+    <div>
+
+      <label>Weight (KG)</label>
+
+      <input
+        type="number"
+        class="variant-weight"
+        min="0.01"
+        step="0.01"
+        placeholder="Example: 20"
+        value="${escapeAttribute(weight)}"
+      >
+
+    </div>
+
+
+    <div>
+
+      <label>Price (₹)</label>
+
+      <input
+        type="number"
+        class="variant-price"
+        min="0"
+        step="0.01"
+        placeholder="Example: 1500"
+        value="${escapeAttribute(price)}"
+      >
+
+    </div>
+
+
+    <button
+      type="button"
+      class="remove-variant"
+    >
+      Remove
+    </button>
+
+  `;
+
+
+  const removeButton =
+    row.querySelector(
+      ".remove-variant"
+    );
+
+
+  removeButton.addEventListener(
+    "click",
+    function() {
+
+      row.remove();
+
+    }
+  );
+
+
+  variantsContainer.appendChild(row);
+
+}
+
+
+/* =====================================================
+   ADD WEIGHT BUTTON
+===================================================== */
+
+addWeightBtn.addEventListener(
+  "click",
+  function() {
+
+    addVariantRow();
+
+  }
+);
+
+
+/* =====================================================
+   GET VARIANTS
+===================================================== */
+
+function getVariants() {
+
+  const rows =
+    variantsContainer.querySelectorAll(
+      ".variant-row"
+    );
+
+
+  const variants = [];
+
+
+  rows.forEach(
+    function(row) {
+
+      const weightInput =
+        row.querySelector(
+          ".variant-weight"
+        );
+
+      const priceInput =
+        row.querySelector(
+          ".variant-price"
+        );
+
+
+      const weight =
+        weightInput.value.trim();
+
+      const price =
+        priceInput.value.trim();
+
+
+      if (
+        weight !== "" ||
+        price !== ""
+      ) {
+
+        if (
+          weight === "" ||
+          price === ""
+        ) {
+
+          throw new Error(
+            "Har weight ke saath price bhi enter karo."
+          );
+
+        }
+
+
+        const weightNumber =
+          Number(weight);
+
+        const priceNumber =
+          Number(price);
+
+
+        if (
+          !Number.isFinite(
+            weightNumber
+          ) ||
+          weightNumber <= 0
+        ) {
+
+          throw new Error(
+            "Weight sahi enter karo."
+          );
+
+        }
+
+
+        if (
+          !Number.isFinite(
+            priceNumber
+          ) ||
+          priceNumber < 0
+        ) {
+
+          throw new Error(
+            "Price sahi enter karo."
+          );
+
+        }
+
+
+        variants.push({
+
+          weight:
+            weightNumber,
+
+          price:
+            priceNumber
+
+        });
+
+      }
+
+    }
+  );
+
+
+  if (variants.length === 0) {
+
+    throw new Error(
+      "Kam se kam ek weight aur price add karo."
+    );
+
+  }
+
+
+  variants.sort(
+    function(a, b) {
+
+      return a.weight - b.weight;
+
+    }
+  );
+
+
+  return variants;
+
+}
+
+
+/* =====================================================
    IMAGE PREVIEW
-===================================== */
+===================================================== */
 
 productImage.addEventListener(
   "change",
@@ -674,7 +1060,10 @@ productImage.addEventListener(
     const file =
       productImage.files[0];
 
-    imagePreview.innerHTML = "";
+
+    imagePreview.innerHTML =
+      "";
+
 
     if (!file) {
 
@@ -692,20 +1081,25 @@ productImage.addEventListener(
         "❌ Sirf JPG, JPEG aur PNG allowed hai."
       );
 
-      productImage.value = "";
+      productImage.value =
+        "";
 
       return;
 
     }
 
 
-    if (file.size > 5 * 1024 * 1024) {
+    if (
+      file.size >
+      5 * 1024 * 1024
+    ) {
 
       showMessage(
-        "❌ Image 5 MB se kam honi chahiye."
+        "❌ Product image 5 MB se kam honi chahiye."
       );
 
-      productImage.value = "";
+      productImage.value =
+        "";
 
       return;
 
@@ -713,211 +1107,109 @@ productImage.addEventListener(
 
 
     const img =
-      document.createElement("img");
+      document.createElement(
+        "img"
+      );
+
 
     img.src =
-      URL.createObjectURL(file);
+      URL.createObjectURL(
+        file
+      );
 
-    imagePreview.appendChild(img);
+
+    imagePreview.appendChild(
+      img
+    );
 
   }
 );
 
 
-/* =====================================
-   LOAD PRODUCTS
-===================================== */
+/* =====================================================
+   BACKGROUND PREVIEW
+===================================================== */
 
-async function loadProducts() {
+backgroundImage.addEventListener(
+  "change",
+  function() {
 
-  productsDiv.innerHTML =
-    "Loading products...";
+    const file =
+      backgroundImage.files[0];
 
 
-  const {
-    data,
-    error
-  } =
-    await client
-      .from("kastuee")
-      .select("*")
-      .order(
-        "id",
-        {
-          ascending: false
-        }
+    if (!file) {
+
+      return;
+
+    }
+
+
+    if (
+      file.type !== "image/jpeg" &&
+      file.type !== "image/png"
+    ) {
+
+      showMessage(
+        "❌ Background ke liye JPG/JPEG/PNG use karo."
+      );
+
+      backgroundImage.value =
+        "";
+
+      return;
+
+    }
+
+
+    if (
+      file.size >
+      5 * 1024 * 1024
+    ) {
+
+      showMessage(
+        "❌ Background image 5 MB se kam honi chahiye."
+      );
+
+      backgroundImage.value =
+        "";
+
+      return;
+
+    }
+
+
+    backgroundPreview.innerHTML =
+      "";
+
+
+    const img =
+      document.createElement(
+        "img"
       );
 
 
-  if (error) {
-
-    productsDiv.innerHTML =
-      "❌ " + error.message;
-
-    return;
-
-  }
+    img.src =
+      URL.createObjectURL(
+        file
+      );
 
 
-  if (!data || data.length === 0) {
-
-    productsDiv.innerHTML =
-      "<p>No products yet.</p>";
-
-    return;
+    backgroundPreview.appendChild(
+      img
+    );
 
   }
+);
 
 
-  productsDiv.innerHTML = "";
+/* =====================================================
+   UPLOAD PRODUCT IMAGE
+===================================================== */
 
-
-  data.forEach(
-    function(product) {
-
-      const div =
-        document.createElement("div");
-
-      div.className =
-        "product";
-
-
-      const image =
-        product.image_url
-          ? `
-            <img
-              class="product-image"
-              src="${escapeAttribute(product.image_url)}"
-              alt="Product"
-            >
-          `
-          : `
-            <div class="product-image"
-                 style="display:flex;align-items:center;justify-content:center;">
-              No Image
-            </div>
-          `;
-
-
-      let priceHTML = "";
-
-
-      if (Number(product.price_20kg) > 0) {
-
-        priceHTML +=
-          "<b>20 KG:</b> ₹" +
-          Number(product.price_20kg).toFixed(2) +
-          "<br>";
-
-      }
-
-
-      if (Number(product.price_30kg) > 0) {
-
-        priceHTML +=
-          "<b>30 KG:</b> ₹" +
-          Number(product.price_30kg).toFixed(2) +
-          "<br>";
-
-      }
-
-
-      if (Number(product.price_50kg) > 0) {
-
-        priceHTML +=
-          "<b>50 KG:</b> ₹" +
-          Number(product.price_50kg).toFixed(2) +
-          "<br>";
-
-      }
-
-
-      div.innerHTML = `
-
-        ${image}
-
-        <div class="product-info">
-
-          <h3>
-            ${escapeHtml(product.name)}
-          </h3>
-
-          <div class="prices">
-
-            ${priceHTML || "No price added"}
-
-            <b>GST:</b>
-            ${Number(product.gst_rate || 0)}%
-            <br>
-
-            <b>MOQ:</b>
-            ${Number(product.moq || 1)}
-            Bags
-
-          </div>
-
-          <p>
-            Status:
-            ${
-              product.active
-                ? "🟢 Active"
-                : "🔴 Inactive"
-            }
-          </p>
-
-        </div>
-
-
-        <div class="actions">
-
-          <button
-            class="btn"
-            onclick="editProduct(${product.id})"
-          >
-            Edit
-          </button>
-
-
-          <button
-            class="gray"
-            onclick="toggleProduct(
-              ${product.id},
-              ${product.active}
-            )"
-          >
-            ${
-              product.active
-                ? "Deactivate"
-                : "Activate"
-            }
-          </button>
-
-
-          <button
-            class="danger"
-            onclick="deleteProduct(${product.id})"
-          >
-            Delete
-          </button>
-
-        </div>
-
-      `;
-
-
-      productsDiv.appendChild(div);
-
-    }
-  );
-
-}
-
-
-/* =====================================
-   UPLOAD IMAGE
-===================================== */
-
-async function uploadImage(file) {
+async function uploadProductImage(
+  file
+) {
 
   if (!file) {
 
@@ -926,39 +1218,11 @@ async function uploadImage(file) {
   }
 
 
-  if (
-    file.type !== "image/jpeg" &&
-    file.type !== "image/png"
-  ) {
-
-    throw new Error(
-      "Only JPG, JPEG and PNG images are allowed."
-    );
-
-  }
-
-
-  if (file.size > 5 * 1024 * 1024) {
-
-    throw new Error(
-      "Image size 5 MB se kam honi chahiye."
-    );
-
-  }
-
-
-  let extension =
+  const extension =
     file.name
       .split(".")
       .pop()
       .toLowerCase();
-
-
-  if (extension === "jpeg") {
-
-    extension = "jpg";
-
-  }
 
 
   const fileName =
@@ -975,14 +1239,20 @@ async function uploadImage(file) {
     error
   } =
     await client.storage
-      .from("product-images")
+      .from(PRODUCT_BUCKET)
       .upload(
         fileName,
         file,
         {
-          cacheControl: "3600",
-          upsert: false,
-          contentType: file.type
+          cacheControl:
+            "3600",
+
+          upsert:
+            false,
+
+          contentType:
+            file.type
+
         }
       );
 
@@ -994,18 +1264,293 @@ async function uploadImage(file) {
   }
 
 
-  return (
-    SUPABASE_URL +
-    "/storage/v1/object/public/product-images/" +
-    encodeURIComponent(fileName)
+  const {
+    data
+  } =
+    client.storage
+      .from(PRODUCT_BUCKET)
+      .getPublicUrl(
+        fileName
+      );
+
+
+  return data.publicUrl;
+
+}
+
+
+/* =====================================================
+   UPLOAD BACKGROUND
+===================================================== */
+
+async function uploadBackground(
+  file
+) {
+
+  if (!file) {
+
+    return null;
+
+  }
+
+
+  const extension =
+    file.name
+      .split(".")
+      .pop()
+      .toLowerCase();
+
+
+  const fileName =
+    "catalog-" +
+    Date.now() +
+    "-" +
+    Math.random()
+      .toString(36)
+      .substring(2) +
+    "." +
+    extension;
+
+
+  const {
+    error
+  } =
+    await client.storage
+      .from(BACKGROUND_BUCKET)
+      .upload(
+        fileName,
+        file,
+        {
+          cacheControl:
+            "3600",
+
+          upsert:
+            false,
+
+          contentType:
+            file.type
+
+        }
+      );
+
+
+  if (error) {
+
+    throw error;
+
+  }
+
+
+  const {
+    data
+  } =
+    client.storage
+      .from(BACKGROUND_BUCKET)
+      .getPublicUrl(
+        fileName
+      );
+
+
+  return data.publicUrl;
+
+}
+
+
+/* =====================================================
+   LOAD BACKGROUND
+===================================================== */
+
+async function loadBackground() {
+
+  const {
+    data,
+    error
+  } =
+    await client
+      .from("kastuee")
+      .select(
+        "catalog_background"
+      )
+      .not(
+        "catalog_background",
+        "is",
+        null
+      )
+      .limit(1);
+
+
+  if (
+    error ||
+    !data ||
+    data.length === 0
+  ) {
+
+    return;
+
+  }
+
+
+  const url =
+    data[0].catalog_background;
+
+
+  if (!url) {
+
+    return;
+
+  }
+
+
+  currentBackgroundUrl =
+    url;
+
+
+  backgroundPreview.innerHTML =
+    "";
+
+
+  const img =
+    document.createElement(
+      "img"
+    );
+
+
+  img.src =
+    url;
+
+
+  img.alt =
+    "Current catalog background";
+
+
+  backgroundPreview.appendChild(
+    img
+  );
+
+
+  removeBackgroundBtn.classList.remove(
+    "hidden"
   );
 
 }
 
 
-/* =====================================
+/* =====================================================
+   SAVE BACKGROUND TO DATABASE
+===================================================== */
+
+async function saveBackgroundUrl(
+  url
+) {
+
+  const {
+    error
+  } =
+    await client
+      .from("kastuee")
+      .update({
+        catalog_background:
+          url
+      })
+      .not(
+        "id",
+        "is",
+        null
+      );
+
+
+  if (error) {
+
+    throw error;
+
+  }
+
+}
+
+
+/* =====================================================
+   REMOVE BACKGROUND
+===================================================== */
+
+removeBackgroundBtn.addEventListener(
+  "click",
+  async function() {
+
+    if (
+      !confirm(
+        "Current catalog background remove karna hai?"
+      )
+    ) {
+
+      return;
+
+    }
+
+
+    try {
+
+      const {
+        error
+      } =
+        await client
+          .from("kastuee")
+          .update({
+            catalog_background:
+              null
+          })
+          .not(
+            "id",
+            "is",
+            null
+          );
+
+
+      if (error) {
+
+        throw error;
+
+      }
+
+
+      currentBackgroundUrl =
+        null;
+
+
+      backgroundPreview.innerHTML =
+        "";
+
+
+      backgroundImage.value =
+        "";
+
+
+      removeBackgroundBtn.classList.add(
+        "hidden"
+      );
+
+
+      showMessage(
+        "✅ Background removed."
+      );
+
+    }
+
+    catch (error) {
+
+      showMessage(
+        "❌ " +
+        error.message
+      );
+
+    }
+
+  }
+);
+
+
+/* =====================================================
    SAVE PRODUCT
-===================================== */
+===================================================== */
 
 saveBtn.addEventListener(
   "click",
@@ -1014,29 +1559,33 @@ saveBtn.addEventListener(
     const name =
       productName.value.trim();
 
-
-    const p20 =
-      nullableNumber(price20.value);
-
-    const p30 =
-      nullableNumber(price30.value);
-
-    const p50 =
-      nullableNumber(price50.value);
-
+    const category =
+      categoryInput.value.trim();
 
     const gst =
-      nullableNumber(gstRate.value) || 0;
-
+      gstRate.value.trim() ||
+      "0";
 
     const minimum =
-      Number(moq.value) > 0
-        ? Number(moq.value)
-        : 1;
+      moq.value.trim() ||
+      "1";
 
-
-    const file =
+    const productFile =
       productImage.files[0];
+
+    const backgroundFile =
+      backgroundImage.files[0];
+
+
+    if (!category) {
+
+      showMessage(
+        "❌ Category enter karo."
+      );
+
+      return;
+
+    }
 
 
     if (!name) {
@@ -1050,16 +1599,12 @@ saveBtn.addEventListener(
     }
 
 
-    /* AT LEAST ONE PRICE */
-
     if (
-      p20 === null &&
-      p30 === null &&
-      p50 === null
+      Number(gst) < 0
     ) {
 
       showMessage(
-        "❌ Kam se kam 20 KG, 30 KG ya 50 KG me se ek price enter karo."
+        "❌ GST sahi enter karo."
       );
 
       return;
@@ -1067,7 +1612,44 @@ saveBtn.addEventListener(
     }
 
 
-    saveBtn.disabled = true;
+    if (
+      Number(minimum) < 1
+    ) {
+
+      showMessage(
+        "❌ MOQ kam se kam 1 hona chahiye."
+      );
+
+      return;
+
+    }
+
+
+    let variants;
+
+
+    try {
+
+      variants =
+        getVariants();
+
+    }
+
+    catch (error) {
+
+      showMessage(
+        "❌ " +
+        error.message
+      );
+
+      return;
+
+    }
+
+
+    saveBtn.disabled =
+      true;
+
 
     showMessage(
       "⏳ Saving..."
@@ -1082,34 +1664,60 @@ saveBtn.addEventListener(
           : null;
 
 
-      if (file) {
+      let backgroundUrl =
+        currentBackgroundUrl;
+
+
+      /* PRODUCT IMAGE */
+
+      if (productFile) {
 
         imageUrl =
-          await uploadImage(file);
+          await uploadProductImage(
+            productFile
+          );
+
+      }
+
+
+      /* BACKGROUND */
+
+      if (backgroundFile) {
+
+        backgroundUrl =
+          await uploadBackground(
+            backgroundFile
+          );
 
       }
 
 
       const productData = {
 
-        name: name,
+        category:
+          category,
 
-        image_url: imageUrl,
+        name:
+          name,
 
-        price_20kg: p20,
+        image_url:
+          imageUrl,
 
-        price_30kg: p30,
+        variants:
+          variants,
 
-        price_50kg: p50,
+        gst_rate:
+          Number(gst),
 
-        gst_rate: gst,
-
-        moq: minimum
+        moq:
+          Number(minimum)
 
       };
 
 
-      /* EDIT */
+      /* =================================
+         EDIT PRODUCT
+      ================================= */
 
       if (editingProduct) {
 
@@ -1118,7 +1726,9 @@ saveBtn.addEventListener(
         } =
           await client
             .from("kastuee")
-            .update(productData)
+            .update(
+              productData
+            )
             .eq(
               "id",
               editingProduct.id
@@ -1132,6 +1742,18 @@ saveBtn.addEventListener(
         }
 
 
+        if (backgroundFile) {
+
+          await saveBackgroundUrl(
+            backgroundUrl
+          );
+
+          currentBackgroundUrl =
+            backgroundUrl;
+
+        }
+
+
         showMessage(
           "✅ Product updated successfully."
         );
@@ -1139,7 +1761,9 @@ saveBtn.addEventListener(
       }
 
 
-      /* ADD */
+      /* =================================
+         ADD PRODUCT
+      ================================= */
 
       else {
 
@@ -1152,7 +1776,17 @@ saveBtn.addEventListener(
 
               ...productData,
 
-              active: true
+              active:
+                true,
+
+              /* Old price column ko
+                 compatibility ke liye
+                 first variant price de rahe hain */
+
+              price:
+                Number(
+                  variants[0].price
+                )
 
             });
 
@@ -1160,6 +1794,18 @@ saveBtn.addEventListener(
         if (error) {
 
           throw error;
+
+        }
+
+
+        if (backgroundFile) {
+
+          await saveBackgroundUrl(
+            backgroundUrl
+          );
+
+          currentBackgroundUrl =
+            backgroundUrl;
 
         }
 
@@ -1190,7 +1836,8 @@ saveBtn.addEventListener(
 
     finally {
 
-      saveBtn.disabled = false;
+      saveBtn.disabled =
+        false;
 
     }
 
@@ -1198,11 +1845,257 @@ saveBtn.addEventListener(
 );
 
 
-/* =====================================
-   EDIT PRODUCT
-===================================== */
+/* =====================================================
+   LOAD PRODUCTS
+===================================================== */
 
-async function editProduct(id) {
+async function loadProducts() {
+
+  productsDiv.innerHTML =
+    "Loading products...";
+
+
+  const {
+    data,
+    error
+  } =
+    await client
+      .from("kastuee")
+      .select("*")
+      .order(
+        "id",
+        {
+          ascending:
+            false
+        }
+      );
+
+
+  if (error) {
+
+    productsDiv.innerHTML =
+      "❌ " +
+      error.message;
+
+    return;
+
+  }
+
+
+  if (
+    !data ||
+    data.length === 0
+  ) {
+
+    productsDiv.innerHTML =
+      "<p>No products yet.</p>";
+
+    return;
+
+  }
+
+
+  productsDiv.innerHTML =
+    "";
+
+
+  data.forEach(
+    function(product) {
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+
+      div.className =
+        "product";
+
+
+      const image =
+        product.image_url
+          ? `
+            <img
+              class="product-image"
+              src="${escapeAttribute(product.image_url)}"
+              alt="Product"
+            >
+          `
+          : `
+            <div class="product-image no-image">
+              No Image
+            </div>
+          `;
+
+
+      let variants = [];
+
+
+      try {
+
+        if (
+          Array.isArray(
+            product.variants
+          )
+        ) {
+
+          variants =
+            product.variants;
+
+        }
+
+      }
+
+      catch (e) {
+
+        variants = [];
+
+      }
+
+
+      const pricesHtml =
+        variants.length > 0
+
+          ? variants
+              .map(
+                function(v) {
+
+                  return `
+                    <span class="price-item">
+                      ${escapeHtml(
+                        v.weight
+                      )} KG:
+                      ₹${Number(
+                        v.price || 0
+                      ).toFixed(2)}
+                    </span>
+                  `;
+
+                }
+              )
+              .join("")
+
+          : `
+            <span class="price-item">
+              No weight price
+            </span>
+          `;
+
+
+      div.innerHTML = `
+
+        ${image}
+
+
+        <div class="product-info">
+
+          <span class="category-badge">
+            ${escapeHtml(
+              product.category ||
+              "Other"
+            )}
+          </span>
+
+
+          <h3>
+            ${escapeHtml(
+              product.name
+            )}
+          </h3>
+
+
+          <div class="prices">
+
+            ${pricesHtml}
+
+            <br>
+
+            <b>GST:</b>
+            ${Number(
+              product.gst_rate || 0
+            )}%
+
+            <br>
+
+            <b>MOQ:</b>
+            ${Number(
+              product.moq || 1
+            )}
+            Bags
+
+          </div>
+
+
+          <p>
+            Status:
+            ${
+              product.active
+                ? "🟢 Active"
+                : "🔴 Inactive"
+            }
+          </p>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            class="btn"
+            onclick="editProduct(
+              ${product.id}
+            )"
+          >
+            Edit
+          </button>
+
+
+          <button
+            class="gray"
+            onclick="toggleProduct(
+              ${product.id},
+              ${product.active}
+            )"
+          >
+            ${
+              product.active
+                ? "Deactivate"
+                : "Activate"
+            }
+          </button>
+
+
+          <button
+            class="danger"
+            onclick="deleteProduct(
+              ${product.id}
+            )"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      `;
+
+
+      productsDiv.appendChild(
+        div
+      );
+
+    }
+  );
+
+}
+
+
+/* =====================================================
+   EDIT PRODUCT
+===================================================== */
+
+async function editProduct(
+  id
+) {
 
   const {
     data,
@@ -1238,28 +2131,131 @@ async function editProduct(id) {
     data.id;
 
 
+  categoryInput.value =
+    data.category ||
+    "Other";
+
+
   productName.value =
-    data.name || "";
-
-
-  price20.value =
-    data.price_20kg ?? "";
-
-
-  price30.value =
-    data.price_30kg ?? "";
-
-
-  price50.value =
-    data.price_50kg ?? "";
+    data.name ||
+    "";
 
 
   gstRate.value =
-    data.gst_rate ?? 0;
+    data.gst_rate ??
+    0;
 
 
   moq.value =
-    data.moq ?? 1;
+    data.moq ??
+    1;
+
+
+  variantsContainer.innerHTML =
+    "";
+
+
+  let variants = [];
+
+
+  if (
+    Array.isArray(
+      data.variants
+    )
+  ) {
+
+    variants =
+      data.variants;
+
+  }
+
+
+  /*
+    Old product compatibility:
+    Agar kisi old product me variants
+    nahi hain, to old 20/30/50 columns
+    se values read kar lenge.
+  */
+
+  if (
+    variants.length === 0
+  ) {
+
+    if (
+      data.price_20kg !== null &&
+      data.price_20kg !== undefined &&
+      Number(data.price_20kg) > 0
+    ) {
+
+      variants.push({
+        weight: 20,
+        price:
+          Number(
+            data.price_20kg
+          )
+      });
+
+    }
+
+
+    if (
+      data.price_30kg !== null &&
+      data.price_30kg !== undefined &&
+      Number(data.price_30kg) > 0
+    ) {
+
+      variants.push({
+        weight: 30,
+        price:
+          Number(
+            data.price_30kg
+          )
+      });
+
+    }
+
+
+    if (
+      data.price_50kg !== null &&
+      data.price_50kg !== undefined &&
+      Number(data.price_50kg) > 0
+    ) {
+
+      variants.push({
+        weight: 50,
+        price:
+          Number(
+            data.price_50kg
+          )
+      });
+
+    }
+
+  }
+
+
+  if (
+    variants.length === 0
+  ) {
+
+    addVariantRow();
+
+  }
+
+  else {
+
+    variants.forEach(
+      function(v) {
+
+        addVariantRow(
+          v.weight,
+          v.price
+        );
+
+      }
+    );
+
+  }
 
 
   productImage.value =
@@ -1273,7 +2269,9 @@ async function editProduct(id) {
   if (data.image_url) {
 
     const img =
-      document.createElement("img");
+      document.createElement(
+        "img"
+      );
 
     img.src =
       data.image_url;
@@ -1281,9 +2279,51 @@ async function editProduct(id) {
     img.alt =
       "Current product image";
 
-    imagePreview.appendChild(img);
+    imagePreview.appendChild(
+      img
+    );
 
   }
+
+
+  if (
+    data.catalog_background
+  ) {
+
+    currentBackgroundUrl =
+      data.catalog_background;
+
+
+    backgroundPreview.innerHTML =
+      "";
+
+
+    const bg =
+      document.createElement(
+        "img"
+      );
+
+
+    bg.src =
+      data.catalog_background;
+
+    bg.alt =
+      "Current catalog background";
+
+    backgroundPreview.appendChild(
+      bg
+    );
+
+
+    removeBackgroundBtn.classList.remove(
+      "hidden"
+    );
+
+  }
+
+
+  backgroundImage.value =
+    "";
 
 
   saveBtn.textContent =
@@ -1296,16 +2336,20 @@ async function editProduct(id) {
 
 
   window.scrollTo({
+
     top: 0,
-    behavior: "smooth"
+
+    behavior:
+      "smooth"
+
   });
 
 }
 
 
-/* =====================================
+/* =====================================================
    ACTIVATE / DEACTIVATE
-===================================== */
+===================================================== */
 
 async function toggleProduct(
   id,
@@ -1351,11 +2395,13 @@ async function toggleProduct(
 }
 
 
-/* =====================================
+/* =====================================================
    DELETE PRODUCT
-===================================== */
+===================================================== */
 
-async function deleteProduct(id) {
+async function deleteProduct(
+  id
+) {
 
   const confirmDelete =
     confirm(
@@ -1364,32 +2410,6 @@ async function deleteProduct(id) {
 
 
   if (!confirmDelete) {
-
-    return;
-
-  }
-
-
-  const {
-    data: product,
-    error: getError
-  } =
-    await client
-      .from("kastuee")
-      .select("image_url")
-      .eq(
-        "id",
-        id
-      )
-      .single();
-
-
-  if (getError) {
-
-    showMessage(
-      "❌ " +
-      getError.message
-    );
 
     return;
 
@@ -1420,57 +2440,6 @@ async function deleteProduct(id) {
   }
 
 
-  /* DELETE IMAGE */
-
-  if (
-    product &&
-    product.image_url
-  ) {
-
-    try {
-
-      const marker =
-        "/product-images/";
-
-
-      const position =
-        product.image_url.indexOf(
-          marker
-        );
-
-
-      if (position !== -1) {
-
-        const path =
-          decodeURIComponent(
-            product.image_url.substring(
-              position +
-              marker.length
-            )
-          );
-
-
-        await client.storage
-          .from("product-images")
-          .remove([
-            path
-          ]);
-
-      }
-
-    }
-
-    catch (storageError) {
-
-      console.error(
-        storageError
-      );
-
-    }
-
-  }
-
-
   showMessage(
     "✅ Product deleted."
   );
@@ -1481,19 +2450,23 @@ async function deleteProduct(id) {
 }
 
 
-/* =====================================
+/* =====================================================
    CANCEL
-===================================== */
+===================================================== */
 
 cancelBtn.addEventListener(
   "click",
-  resetForm
+  function() {
+
+    resetForm();
+
+  }
 );
 
 
-/* =====================================
+/* =====================================================
    RESET FORM
-===================================== */
+===================================================== */
 
 function resetForm() {
 
@@ -1505,20 +2478,30 @@ function resetForm() {
     "";
 
 
+  categoryInput.value =
+    "";
+
+
   productName.value =
     "";
 
 
-  price20.value =
+  productImage.value =
     "";
 
 
-  price30.value =
+  imagePreview.innerHTML =
     "";
 
 
-  price50.value =
+  variantsContainer.innerHTML =
     "";
+
+
+  /* New product ke liye
+     ek blank weight row */
+
+  addVariantRow();
 
 
   gstRate.value =
@@ -1529,11 +2512,7 @@ function resetForm() {
     "1";
 
 
-  productImage.value =
-    "";
-
-
-  imagePreview.innerHTML =
+  backgroundImage.value =
     "";
 
 
@@ -1548,13 +2527,17 @@ function resetForm() {
 }
 
 
-/* =====================================
-   ESCAPE
-===================================== */
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
 
-function escapeHtml(text) {
+function escapeHtml(
+  text
+) {
 
-  return String(text || "")
+  return String(
+    text || ""
+  )
 
     .replace(
       /&/g,
@@ -1584,9 +2567,13 @@ function escapeHtml(text) {
 }
 
 
-function escapeAttribute(text) {
+function escapeAttribute(
+  text
+) {
 
-  return String(text || "")
+  return String(
+    text ?? ""
+  )
 
     .replace(
       /&/g,
@@ -1611,9 +2598,9 @@ function escapeAttribute(text) {
 }
 
 
-/* =====================================
+/* =====================================================
    START
-===================================== */
+===================================================== */
 
 checkLogin();
 
