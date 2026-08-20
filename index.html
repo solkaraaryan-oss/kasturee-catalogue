@@ -1,523 +1,476 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
-<title>KASTUREE Wholesale Catalogue</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-
-*{
-  box-sizing:border-box;
-}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#222;
-  min-height:100vh;
-  background-size:cover;
-  background-position:center;
-  background-attachment:fixed;
-  transition:background 1s ease;
-}
-
-/* =========================
-   TIME BACKGROUND
-========================= */
-
-body.morning{
-  background:
-    linear-gradient(
-      rgba(255,255,255,.72),
-      rgba(244,249,237,.82)
-    ),
-    linear-gradient(
-      135deg,
-      #dff5d8,
-      #fff4c7
-    );
-}
-
-body.day{
-  background:
-    linear-gradient(
-      rgba(255,255,255,.68),
-      rgba(238,248,235,.78)
-    ),
-    linear-gradient(
-      135deg,
-      #d5f0d2,
-      #eaf7ff
-    );
-}
-
-body.evening{
-  background:
-    linear-gradient(
-      rgba(255,255,255,.70),
-      rgba(250,235,205,.82)
-    ),
-    linear-gradient(
-      135deg,
-      #ffe0b2,
-      #f7d9c4
-    );
-}
-
-body.night{
-  background:
-    linear-gradient(
-      rgba(15,35,25,.72),
-      rgba(20,30,45,.78)
-    ),
-    linear-gradient(
-      135deg,
-      #183d2a,
-      #17243d
-    );
-
-  color:white;
-}
-
-body.night .product,
-body.night .customer-box{
-  background:rgba(255,255,255,.96);
-  color:#222;
-}
-
-body.night .cart{
-  background:#eef6ee;
-  color:#222;
-}
-
-body.night h2{
-  color:white;
-}
-
-/* =========================
-   HEADER
-========================= */
-
-header{
-  background:rgba(23,61,32,.96);
-  color:white;
-  padding:22px 18px;
-  text-align:center;
-}
-
-header h1{
-  margin:0;
-  font-size:28px;
-}
-
-header p{
-  margin:7px 0 0;
-  opacity:.9;
-}
-
-.time-message{
-  margin-top:8px;
-  font-size:14px;
-  opacity:.9;
-}
-
-/* =========================
-   CONTAINER
-========================= */
-
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:20px;
-}
-
-/* =========================
-   PRODUCTS
-========================= */
-
-.products{
-  display:grid;
-  grid-template-columns:
-    repeat(
-      auto-fit,
-      minmax(250px,1fr)
-    );
-  gap:18px;
-}
-
-/* =========================
-   PRODUCT CARD
-========================= */
-
-.product{
-  background:white;
-  color:#222;
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:
-    0 4px 15px rgba(0,0,0,.10);
-  padding-bottom:15px;
-}
-
-.product img{
-  width:100%;
-  height:220px;
-  object-fit:contain;
-  background:#f3f3f3;
-  display:block;
-}
-
-.product-content{
-  padding:15px;
-}
-
-.product h3{
-  margin:0 0 15px;
-  font-size:19px;
-}
-
-/* =========================
-   VARIETY
-========================= */
-
-.variety-title{
-  font-size:14px;
-  font-weight:bold;
-  margin-bottom:10px;
-}
-
-.varieties{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-/* Each 20/30/50 KG row */
-
-.variety{
-  border:1px solid #d5dfd5;
-  border-radius:10px;
-  padding:10px;
-  background:#fafcfa;
-}
-
-.variety-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.variety-name{
-  font-weight:bold;
-  font-size:15px;
-}
-
-.variety-price{
-  font-weight:bold;
-  color:#1f7a35;
-}
-
-.quantity-area{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:15px;
-  margin-top:9px;
-}
-
-.quantity-btn{
-  width:38px;
-  height:38px;
-  border:0;
-  border-radius:8px;
-  background:#173d20;
-  color:white;
-  font-size:22px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.quantity-number{
-  min-width:30px;
-  text-align:center;
-  font-size:19px;
-  font-weight:bold;
-}
-
-/* =========================
-   GST
-========================= */
-
-.gst-info{
-  font-size:13px;
-  color:#666;
-  margin-top:12px;
-}
-
-/* =========================
-   ADD BUTTON
-========================= */
-
-.add-selected-btn{
-  width:100%;
-  padding:12px;
-  margin-top:15px;
-  border:0;
-  border-radius:8px;
-  background:#1f7a35;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.add-selected-btn:hover{
-  background:#173d20;
-}
-
-/* =========================
-   CUSTOMER BOX
-========================= */
-
-.customer-box{
-  background:white;
-  color:#222;
-  margin-top:30px;
-  padding:20px;
-  border-radius:15px;
-  box-shadow:
-    0 4px 15px rgba(0,0,0,.10);
-}
-
-.customer-box h2{
-  margin-top:0;
-}
-
-input{
-  width:100%;
-  padding:12px;
-  margin:7px 0 15px;
-  border:1px solid #ccc;
-  border-radius:8px;
-  font-size:16px;
-}
-
-/* =========================
-   CART
-========================= */
-
-.cart{
-  background:#eef6ee;
-  color:#222;
-  padding:15px;
-  border-radius:10px;
-  margin-bottom:20px;
-}
-
-.cart-item{
-  border-bottom:1px solid #d5dfd5;
-  padding:12px 0;
-}
-
-.cart-item:last-child{
-  border-bottom:0;
-}
-
-.cart-name{
-  font-weight:bold;
-  font-size:16px;
-}
-
-.cart-details{
-  margin-top:5px;
-  color:#444;
-  line-height:1.6;
-}
-
-.cart-remove{
-  margin-top:7px;
-  border:0;
-  padding:6px 10px;
-  border-radius:6px;
-  background:#c62828;
-  color:white;
-  cursor:pointer;
-}
-
-.grand-total{
-  margin-top:15px;
-  padding-top:12px;
-  border-top:2px solid #173d20;
-  font-size:21px;
-  font-weight:bold;
-}
-
-/* =========================
-   WHATSAPP
-========================= */
-
-.whatsapp{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:9px;
-  background:#25D366;
-  color:white;
-  font-size:17px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.whatsapp:disabled{
-  background:#aaa;
-  cursor:not-allowed;
-}
-
-/* =========================
-   MESSAGE
-========================= */
-
-.message{
-  text-align:center;
-  padding:20px;
-  color:#555;
-}
-
-.error{
-  color:#c62828;
-  background:#ffebee;
-  padding:15px;
-  border-radius:8px;
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:600px){
-
-  header h1{
-    font-size:23px;
-  }
-
-  .container{
-    padding:12px;
-  }
-
-  .product img{
-    height:200px;
-  }
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>KASTUREE Wholesale Admin</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f2;
+      color: #222;
+    }
+
+    header {
+      background: #173d20;
+      color: white;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .box {
+      max-width: 1000px;
+      margin: 25px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      background: #1f7a35;
+      color: white;
+    }
+
+    .danger {
+      background: #c62828;
+      color: white;
+    }
+
+    .gray {
+      background: #777;
+      color: white;
+    }
+
+    .blue {
+      background: #1976d2;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin: 15px 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef6ee;
+    }
+
+    .variant-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      background: #f5f7f2;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .variant-row input {
+      margin-bottom: 0;
+    }
+
+    .remove-variant {
+      background: #c62828;
+      color: white;
+      height: 43px;
+    }
+
+    .preview {
+      margin: 10px 0 20px;
+    }
+
+    .preview img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: #eee;
+    }
+
+    .background-preview img {
+      width: 100%;
+      max-width: 500px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    .product {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .product-image {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #eee;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h3 {
+      margin: 0 0 8px;
+    }
+
+    .category {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #1f7a35;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .prices {
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      color: #666;
+      font-size: 13px;
+      margin-top: -8px;
+      margin-bottom: 15px;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd;
+      margin: 25px 0;
+    }
+
+    @media(max-width:700px) {
+
+      .box {
+        margin: 15px;
+        padding: 18px;
+      }
+
+      .variant-row {
+        grid-template-columns: 1fr;
+      }
+
+      .remove-variant {
+        width: 100%;
+      }
+
+      .product {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .product-image {
+        width: 150px;
+        height: 150px;
+      }
+
+      .actions {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
 
-  <h1>🌿 KASTUREE</h1>
+  <h1>🌿 KASTUREE Wholesale Admin</h1>
 
-  <p>Wholesale Product Catalogue</p>
-
-  <div
-    id="timeMessage"
-    class="time-message"
-  ></div>
+  <button
+    id="logoutBtn"
+    class="danger hidden"
+  >
+    Logout
+  </button>
 
 </header>
 
 
-<div class="container">
+<!-- =========================
+     LOGIN
+========================= -->
 
-  <h2>Our Products</h2>
+<div
+  id="loginBox"
+  class="box"
+>
 
-  <div
-    id="products"
-    class="products"
+  <h2>Admin Login</h2>
+
+  <label>Email</label>
+
+  <input
+    id="email"
+    type="email"
+    placeholder="Admin email"
   >
 
-    <div class="message">
-      Loading products...
-    </div>
+  <label>Password</label>
 
+  <input
+    id="password"
+    type="password"
+    placeholder="Password"
+  >
+
+  <button
+    id="loginBtn"
+    class="btn"
+  >
+    Login
+  </button>
+
+  <p id="loginMessage"></p>
+
+</div>
+
+
+<!-- =========================
+     ADMIN PANEL
+========================= -->
+
+<div
+  id="adminPanel"
+  class="box hidden"
+>
+
+  <h2>Add / Edit Wholesale Product</h2>
+
+  <input
+    id="productId"
+    type="hidden"
+  >
+
+
+  <!-- CATEGORY -->
+
+  <label>Product Category</label>
+
+  <input
+    id="category"
+    type="text"
+    placeholder="Example: Wheat, Jada Poha, Sabudana"
+  >
+
+  <div class="hint">
+    Category ke naam se customer catalog me products group honge.
   </div>
 
 
-  <!-- =====================
-       CUSTOMER / CART
-  ====================== -->
+  <!-- PRODUCT NAME -->
 
-  <div class="customer-box">
+  <label>Product Name</label>
 
-    <h2>🛒 Your Order</h2>
-
-    <div class="cart">
-
-      <h3>
-        Selected Products
-      </h3>
-
-      <div id="cartItems">
-
-        No products selected.
-
-      </div>
-
-      <div class="grand-total">
-
-        Total:
-        ₹<span id="grandTotal">0.00</span>
-
-      </div>
-
-    </div>
+  <input
+    id="productName"
+    type="text"
+    placeholder="Example: KASTUREE Wheat"
+  >
 
 
-    <label>
-      Your Name
-    </label>
+  <!-- PRODUCT IMAGE -->
 
-    <input
-      id="customerName"
-      type="text"
-      placeholder="Enter your name"
-    >
+  <label>Product Image</label>
 
+  <input
+    id="productImage"
+    type="file"
+    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+  >
 
-    <label>
-      Company / Shop Name
-    </label>
-
-    <input
-      id="shopName"
-      type="text"
-      placeholder="Enter company or shop name"
-    >
+  <div
+    id="imagePreview"
+    class="preview"
+  ></div>
 
 
-    <button
-      id="whatsappBtn"
-      class="whatsapp"
-      disabled
-    >
+  <!-- VARIANTS -->
 
-      📲 Send Order on WhatsApp
+  <h3 class="section-title">
+    Weight + Price Variants
+  </h3>
 
-    </button>
+  <div class="hint">
+    Jitne chahe weight add karo. Example: 12 KG, 15 KG, 20 KG, 30 KG, 50 KG.
+    Jis variant ka price doge wahi customer catalog me show hoga.
+  </div>
 
+  <div id="variantsContainer"></div>
+
+  <button
+    type="button"
+    id="addVariantBtn"
+    class="blue"
+  >
+    + Add Weight / Price
+  </button>
+
+
+  <!-- GST -->
+
+  <h3 class="section-title">
+    GST
+  </h3>
+
+  <label>GST Rate (%)</label>
+
+  <input
+    id="gstRate"
+    type="number"
+    min="0"
+    step="0.01"
+    placeholder="Example: 5"
+  >
+
+
+  <!-- MOQ -->
+
+  <label>
+    Minimum Order Quantity (Bags)
+  </label>
+
+  <input
+    id="moq"
+    type="number"
+    min="1"
+    step="1"
+    value="1"
+    placeholder="Example: 1"
+  >
+
+
+  <!-- CATALOG BACKGROUND -->
+
+  <h3 class="section-title">
+    Customer Catalog Background
+  </h3>
+
+  <div class="hint">
+    Is product/category ke liye background image upload kar sakte ho.
+  </div>
+
+  <input
+    id="catalogBackground"
+    type="file"
+    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+  >
+
+  <div
+    id="backgroundPreview"
+    class="preview background-preview"
+  ></div>
+
+
+  <!-- BUTTONS -->
+
+  <br>
+
+  <button
+    id="saveBtn"
+    class="btn"
+  >
+    Add Product
+  </button>
+
+  <button
+    id="cancelBtn"
+    class="gray hidden"
+  >
+    Cancel Edit
+  </button>
+
+
+  <div
+    id="message"
+    class="message"
+  >
+    Ready.
+  </div>
+
+
+  <hr>
+
+
+  <!-- PRODUCTS -->
+
+  <h2>
+    Wholesale Products
+  </h2>
+
+  <div id="products">
+    Loading...
   </div>
 
 </div>
@@ -532,10 +485,8 @@ input{
 const SUPABASE_URL =
   "https://ldujlkwbffupogjjebaw.supabase.co";
 
-
 const SUPABASE_KEY =
   "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
-
 
 const client =
   window.supabase.createClient(
@@ -545,7 +496,7 @@ const client =
 
 
 /* =====================================
-   WHATSAPP NUMBER
+   WHATSAPP
 ===================================== */
 
 const WHATSAPP_NUMBER =
@@ -553,154 +504,543 @@ const WHATSAPP_NUMBER =
 
 
 /* =====================================
-   VARIABLES
-===================================== */
-
-let products = [];
-
-
-/*
-  IMPORTANT:
-
-  Cart me product + size dono
-  alag item hain.
-
-  Example:
-
-  Peanut 20 KG × 2
-  Peanut 30 KG × 1
-  Peanut 50 KG × 3
-
-  ye teen alag cart items honge.
-*/
-
-let cart = [];
-
-
-/* =====================================
    ELEMENTS
 ===================================== */
 
+const loginBox =
+  document.getElementById("loginBox");
+
+const adminPanel =
+  document.getElementById("adminPanel");
+
+const logoutBtn =
+  document.getElementById("logoutBtn");
+
+const emailInput =
+  document.getElementById("email");
+
+const passwordInput =
+  document.getElementById("password");
+
+const loginBtn =
+  document.getElementById("loginBtn");
+
+const loginMessage =
+  document.getElementById("loginMessage");
+
+const productId =
+  document.getElementById("productId");
+
+const category =
+  document.getElementById("category");
+
+const productName =
+  document.getElementById("productName");
+
+const productImage =
+  document.getElementById("productImage");
+
+const imagePreview =
+  document.getElementById("imagePreview");
+
+const variantsContainer =
+  document.getElementById("variantsContainer");
+
+const addVariantBtn =
+  document.getElementById("addVariantBtn");
+
+const gstRate =
+  document.getElementById("gstRate");
+
+const moq =
+  document.getElementById("moq");
+
+const catalogBackground =
+  document.getElementById("catalogBackground");
+
+const backgroundPreview =
+  document.getElementById("backgroundPreview");
+
+const saveBtn =
+  document.getElementById("saveBtn");
+
+const cancelBtn =
+  document.getElementById("cancelBtn");
+
+const message =
+  document.getElementById("message");
+
 const productsDiv =
-  document.getElementById(
-    "products"
-  );
+  document.getElementById("products");
 
 
-const cartItems =
-  document.getElementById(
-    "cartItems"
-  );
-
-
-const grandTotal =
-  document.getElementById(
-    "grandTotal"
-  );
-
-
-const whatsappBtn =
-  document.getElementById(
-    "whatsappBtn"
-  );
+let editingProduct = null;
 
 
 /* =====================================
-   TIME BACKGROUND
+   MESSAGE
 ===================================== */
 
-function updateTimeBackground(){
+function showMessage(text) {
 
-  const hour =
-    new Date().getHours();
+  message.textContent = text;
 
-
-  document.body.classList.remove(
-    "morning",
-    "day",
-    "evening",
-    "night"
-  );
+}
 
 
-  let period;
-  let message;
+/* =====================================
+   LOGIN CHECK
+===================================== */
+
+async function checkLogin() {
+
+  const {
+    data,
+    error
+  } =
+    await client.auth.getSession();
 
 
-  if(
-    hour >= 6 &&
-    hour < 12
-  ){
+  if (error) {
 
-    period = "morning";
+    showLogin();
 
-    message =
-      "🌅 Good Morning";
-
-  }
-
-  else if(
-    hour >= 12 &&
-    hour < 17
-  ){
-
-    period = "day";
-
-    message =
-      "☀️ Good Afternoon";
-
-  }
-
-  else if(
-    hour >= 17 &&
-    hour < 20
-  ){
-
-    period = "evening";
-
-    message =
-      "🌇 Good Evening";
-
-  }
-
-  else{
-
-    period = "night";
-
-    message =
-      "🌙 Good Night";
+    return;
 
   }
 
 
-  document.body.classList.add(
-    period
-  );
+  if (data.session) {
 
+    showAdmin();
 
-  const timeMessage =
-    document.getElementById(
-      "timeMessage"
-    );
+  } else {
 
-
-  if(timeMessage){
-
-    timeMessage.textContent =
-      message +
-      " • Welcome to KASTUREE";
+    showLogin();
 
   }
 
 }
 
 
-updateTimeBackground();
+/* =====================================
+   SHOW LOGIN
+===================================== */
+
+function showLogin() {
+
+  loginBox.classList.remove(
+    "hidden"
+  );
+
+  adminPanel.classList.add(
+    "hidden"
+  );
+
+  logoutBtn.classList.add(
+    "hidden"
+  );
+
+}
 
 
-setInterval(
-  updateTimeBackground,
-  60000
+/* =====================================
+   SHOW ADMIN
+===================================== */
+
+function showAdmin() {
+
+  loginBox.classList.add(
+    "hidden"
+  );
+
+  adminPanel.classList.remove(
+    "hidden"
+  );
+
+  logoutBtn.classList.remove(
+    "hidden"
+  );
+
+  loadProducts();
+
+}
+
+
+/* =====================================
+   LOGIN
+===================================== */
+
+loginBtn.addEventListener(
+  "click",
+  async function() {
+
+    const email =
+      emailInput.value.trim();
+
+    const password =
+      passwordInput.value;
+
+
+    if (!email || !password) {
+
+      loginMessage.textContent =
+        "Email aur password enter karo.";
+
+      return;
+
+    }
+
+
+    loginMessage.textContent =
+      "Logging in...";
+
+
+    const {
+      error
+    } =
+      await client.auth.signInWithPassword({
+
+        email: email,
+
+        password: password
+
+      });
+
+
+    if (error) {
+
+      loginMessage.textContent =
+        error.message;
+
+      return;
+
+    }
+
+
+    loginMessage.textContent = "";
+
+    showAdmin();
+
+  }
+);
+
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+logoutBtn.addEventListener(
+  "click",
+  async function() {
+
+    await client.auth.signOut();
+
+    showLogin();
+
+  }
+);
+
+
+/* =====================================
+   ADD VARIANT
+===================================== */
+
+function addVariantRow(
+  weight = "",
+  price = ""
+) {
+
+  const row =
+    document.createElement("div");
+
+  row.className =
+    "variant-row";
+
+
+  row.innerHTML = `
+
+    <div>
+
+      <label>Weight</label>
+
+      <input
+        type="text"
+        class="variant-weight"
+        placeholder="Example: 20 KG"
+        value="${escapeAttribute(weight)}"
+      >
+
+    </div>
+
+
+    <div>
+
+      <label>Price (₹)</label>
+
+      <input
+        type="number"
+        class="variant-price"
+        min="0"
+        step="0.01"
+        placeholder="Example: 1500"
+        value="${escapeAttribute(price)}"
+      >
+
+    </div>
+
+
+    <button
+      type="button"
+      class="remove-variant"
+    >
+      Remove
+    </button>
+
+  `;
+
+
+  row
+    .querySelector(".remove-variant")
+    .addEventListener(
+      "click",
+      function() {
+
+        row.remove();
+
+      }
+    );
+
+
+  variantsContainer.appendChild(row);
+
+}
+
+
+/* =====================================
+   ADD VARIANT BUTTON
+===================================== */
+
+addVariantBtn.addEventListener(
+  "click",
+  function() {
+
+    addVariantRow();
+
+  }
+);
+
+
+/* =====================================
+   GET VARIANTS
+===================================== */
+
+function getVariants() {
+
+  const rows =
+    variantsContainer.querySelectorAll(
+      ".variant-row"
+    );
+
+
+  const variants = [];
+
+
+  rows.forEach(
+    function(row) {
+
+      const weight =
+        row
+          .querySelector(".variant-weight")
+          .value
+          .trim();
+
+
+      const price =
+        row
+          .querySelector(".variant-price")
+          .value;
+
+
+      /*
+        Empty variant ignore hoga.
+        Weight + price dono hone chahiye.
+      */
+
+      if (
+        weight !== "" &&
+        price !== ""
+      ) {
+
+        const numericPrice =
+          Number(price);
+
+
+        if (
+          !isNaN(numericPrice) &&
+          numericPrice >= 0
+        ) {
+
+          variants.push({
+
+            weight: weight,
+
+            price: numericPrice
+
+          });
+
+        }
+
+      }
+
+    }
+  );
+
+
+  return variants;
+
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+productImage.addEventListener(
+  "change",
+  function() {
+
+    const file =
+      productImage.files[0];
+
+
+    imagePreview.innerHTML =
+      "";
+
+
+    if (!file) {
+
+      return;
+
+    }
+
+
+    if (
+      file.type !== "image/jpeg" &&
+      file.type !== "image/png"
+    ) {
+
+      showMessage(
+        "❌ Sirf JPG, JPEG aur PNG allowed hai."
+      );
+
+      productImage.value =
+        "";
+
+      return;
+
+    }
+
+
+    if (
+      file.size >
+      5 * 1024 * 1024
+    ) {
+
+      showMessage(
+        "❌ Image 5 MB se kam honi chahiye."
+      );
+
+      productImage.value =
+        "";
+
+      return;
+
+    }
+
+
+    const img =
+      document.createElement("img");
+
+
+    img.src =
+      URL.createObjectURL(file);
+
+
+    imagePreview.appendChild(img);
+
+  }
+);
+
+
+/* =====================================
+   BACKGROUND PREVIEW
+===================================== */
+
+catalogBackground.addEventListener(
+  "change",
+  function() {
+
+    const file =
+      catalogBackground.files[0];
+
+
+    backgroundPreview.innerHTML =
+      "";
+
+
+    if (!file) {
+
+      return;
+
+    }
+
+
+    if (
+      file.type !== "image/jpeg" &&
+      file.type !== "image/png"
+    ) {
+
+      showMessage(
+        "❌ Background ke liye JPG/PNG image use karo."
+      );
+
+      catalogBackground.value =
+        "";
+
+      return;
+
+    }
+
+
+    if (
+      file.size >
+      5 * 1024 * 1024
+    ) {
+
+      showMessage(
+        "❌ Background image 5 MB se kam honi chahiye."
+      );
+
+      catalogBackground.value =
+        "";
+
+      return;
+
+    }
+
+
+    const img =
+      document.createElement("img");
+
+
+    img.src =
+      URL.createObjectURL(file);
+
+
+    backgroundPreview.appendChild(img);
+
+  }
 );
 
 
@@ -708,12 +1048,10 @@ setInterval(
    LOAD PRODUCTS
 ===================================== */
 
-async function loadProducts(){
+async function loadProducts() {
 
   productsDiv.innerHTML =
-    '<div class="message">' +
-    'Loading products...' +
-    '</div>';
+    "Loading products...";
 
 
   const {
@@ -723,350 +1061,191 @@ async function loadProducts(){
     await client
       .from("kastuee")
       .select("*")
-      .eq(
-        "active",
-        true
-      )
       .order(
         "id",
         {
-          ascending:false
+          ascending: false
         }
       );
 
 
-  if(error){
-
-    console.error(error);
+  if (error) {
 
     productsDiv.innerHTML =
-      '<div class="error">' +
-      '❌ Products load nahi ho rahe.<br><br>' +
-      error.message +
-      '</div>';
+      "❌ " +
+      error.message;
 
     return;
 
   }
 
 
-  products =
-    data || [];
-
-
-  if(products.length === 0){
+  if (
+    !data ||
+    data.length === 0
+  ) {
 
     productsDiv.innerHTML =
-      '<div class="message">' +
-      'No active products available.' +
-      '</div>';
+      "<p>No products yet.</p>";
 
     return;
 
   }
 
 
-  displayProducts();
-
-}
-
-
-/* =====================================
-   GET AVAILABLE VARIETIES
-===================================== */
-
-function getAvailablePrices(product){
-
-  const prices = [];
+  productsDiv.innerHTML =
+    "";
 
 
-  /*
-    20 KG
-  */
-
-  if(
-    Number(product.price_20kg) > 0
-  ){
-
-    prices.push({
-
-      size:20,
-
-      price:
-        Number(
-          product.price_20kg
-        )
-
-    });
-
-  }
-
-
-  /*
-    30 KG
-  */
-
-  if(
-    Number(product.price_30kg) > 0
-  ){
-
-    prices.push({
-
-      size:30,
-
-      price:
-        Number(
-          product.price_30kg
-        )
-
-    });
-
-  }
-
-
-  /*
-    50 KG
-  */
-
-  if(
-    Number(product.price_50kg) > 0
-  ){
-
-    prices.push({
-
-      size:50,
-
-      price:
-        Number(
-          product.price_50kg
-        )
-
-    });
-
-  }
-
-
-  return prices;
-
-}
-
-
-/* =====================================
-   GET SELECTED QUANTITY
-===================================== */
-
-function getSelectedQuantity(
-  productId,
-  size
-){
-
-  const item =
-    cart.find(
-      item =>
-        item.id === productId &&
-        item.size === size
-    );
-
-
-  return item
-    ? item.quantity
-    : 0;
-
-}
-
-
-/* =====================================
-   DISPLAY PRODUCTS
-===================================== */
-
-function displayProducts(){
-
-  productsDiv.innerHTML = "";
-
-
-  products.forEach(
-    function(product){
-
-      const availablePrices =
-        getAvailablePrices(
-          product
-        );
-
-
-      /*
-        Agar kisi product ka
-        koi price nahi hai,
-        customer ko product nahi dikhega.
-      */
-
-      if(
-        availablePrices.length === 0
-      ){
-
-        return;
-
-      }
-
+  data.forEach(
+    function(product) {
 
       const div =
-        document.createElement(
-          "div"
-        );
+        document.createElement("div");
 
 
       div.className =
         "product";
 
 
-      const imageUrl =
-        product.image_url || "";
+      let image =
+        "";
 
 
-      let varietiesHTML = "";
+      if (product.image_url) {
+
+        image = `
+
+          <img
+            class="product-image"
+            src="${escapeAttribute(product.image_url)}"
+            alt="Product"
+          >
+
+        `;
+
+      } else {
+
+        image = `
+
+          <div class="product-image">
+            No Image
+          </div>
+
+        `;
+
+      }
 
 
-      availablePrices.forEach(
-        function(option){
-
-          const qty =
-            getSelectedQuantity(
-              product.id,
-              option.size
-            );
+      let variantsText =
+        "No prices";
 
 
-          varietiesHTML += `
+      if (
+        Array.isArray(product.variants) &&
+        product.variants.length > 0
+      ) {
 
-            <div class="variety">
+        variantsText =
+          product.variants
+            .map(
+              function(v) {
 
-              <div class="variety-top">
+                return `
+                  <b>${escapeHtml(v.weight)}</b>:
+                  ₹${Number(v.price).toFixed(2)}
+                `;
 
-                <span class="variety-name">
+              }
+            )
+            .join("<br>");
 
-                  ${option.size} KG
-
-                </span>
-
-                <span class="variety-price">
-
-                  ₹${option.price.toFixed(2)}
-
-                </span>
-
-              </div>
-
-
-              <div class="quantity-area">
-
-                <button
-                  class="quantity-btn"
-                  onclick="
-                    changeVariantQuantity(
-                      ${product.id},
-                      ${option.size},
-                      -1
-                    )
-                  "
-                >
-                  −
-                </button>
-
-
-                <span
-                  class="quantity-number"
-                >
-
-                  ${qty}
-
-                </span>
-
-
-                <button
-                  class="quantity-btn"
-                  onclick="
-                    changeVariantQuantity(
-                      ${product.id},
-                      ${option.size},
-                      1
-                    )
-                  "
-                >
-                  +
-                </button>
-
-              </div>
-
-            </div>
-
-          `;
-
-        }
-      );
-
-
-      const gst =
-        Number(
-          product.gst_rate || 0
-        );
+      }
 
 
       div.innerHTML = `
 
-        <img
-          src="${escapeAttribute(
-            imageUrl
-          )}"
-          alt="${escapeHtml(
-            product.name
-          )}"
-          onerror="
-            this.style.display='none'
-          "
-        >
+        ${image}
 
+        <div class="product-info">
 
-        <div class="product-content">
+          <div class="category">
+
+            ${escapeHtml(
+              product.category ||
+              "Uncategorized"
+            )}
+
+          </div>
 
           <h3>
-            ${escapeHtml(
-              product.name
-            )}
+            ${escapeHtml(product.name)}
           </h3>
 
+          <div class="prices">
 
-          <div class="variety-title">
+            ${variantsText}
 
-            Select Quantity
+            <br>
 
-          </div>
+            <b>GST:</b>
+            ${Number(product.gst_rate || 0)}%
 
+            <br>
 
-          <div class="varieties">
-
-            ${varietiesHTML}
-
-          </div>
-
-
-          <div class="gst-info">
-
-            GST:
-            ${gst}%
+            <b>MOQ:</b>
+            ${Number(product.moq || 1)} Bags
 
           </div>
+
+
+          <p>
+
+            Status:
+
+            ${
+              product.active
+                ? "🟢 Active"
+                : "🔴 Inactive"
+            }
+
+          </p>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            class="btn"
+            onclick="editProduct(${product.id})"
+          >
+            Edit
+          </button>
 
 
           <button
-            class="add-selected-btn"
-            onclick="
-              addSelectedVariants(
-                ${product.id}
-              )
-            "
+            class="gray"
+            onclick="toggleProduct(
+              ${product.id},
+              ${product.active}
+            )"
           >
 
-            ➕ Add Selected to Cart
+            ${
+              product.active
+                ? "Deactivate"
+                : "Activate"
+            }
 
+          </button>
+
+
+          <button
+            class="danger"
+            onclick="deleteProduct(${product.id})"
+          >
+            Delete
           </button>
 
         </div>
@@ -1074,661 +1253,776 @@ function displayProducts(){
       `;
 
 
-      productsDiv.appendChild(
-        div
+      productsDiv.appendChild(div);
+
+    }
+  );
+
+}
+
+
+/* =====================================
+   UPLOAD IMAGE
+===================================== */
+
+async function uploadImage(file) {
+
+  if (!file) {
+
+    return null;
+
+  }
+
+
+  if (
+    file.type !== "image/jpeg" &&
+    file.type !== "image/png"
+  ) {
+
+    throw new Error(
+      "Only JPG, JPEG and PNG images are allowed."
+    );
+
+  }
+
+
+  if (
+    file.size >
+    5 * 1024 * 1024
+  ) {
+
+    throw new Error(
+      "Image size 5 MB se kam honi chahiye."
+    );
+
+  }
+
+
+  let extension =
+    file.name
+      .split(".")
+      .pop()
+      .toLowerCase();
+
+
+  if (
+    extension === "jpeg"
+  ) {
+
+    extension =
+      "jpg";
+
+  }
+
+
+  const fileName =
+    Date.now() +
+    "-" +
+    Math.random()
+      .toString(36)
+      .substring(2) +
+    "." +
+    extension;
+
+
+  const {
+    error
+  } =
+    await client.storage
+      .from("product-images")
+      .upload(
+        fileName,
+        file,
+        {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type
+        }
       );
 
-    }
+
+  if (error) {
+
+    throw error;
+
+  }
+
+
+  return (
+    SUPABASE_URL +
+    "/storage/v1/object/public/product-images/" +
+    encodeURIComponent(fileName)
   );
 
 }
 
 
 /* =====================================
-   CHANGE VARIANT QUANTITY
+   SAVE PRODUCT
 ===================================== */
 
-function changeVariantQuantity(
-  productId,
-  size,
-  change
-){
+saveBtn.addEventListener(
+  "click",
+  async function() {
 
-  const product =
-    products.find(
-      item =>
-        item.id === productId
-    );
+    const name =
+      productName.value.trim();
 
 
-  if(!product){
-
-    return;
-
-  }
+    const categoryValue =
+      category.value.trim();
 
 
-  const prices =
-    getAvailablePrices(
-      product
-    );
+    const gst =
+      gstRate.value || 0;
 
 
-  const selected =
-    prices.find(
-      item =>
-        item.size === size
-    );
+    const minimum =
+      moq.value || 1;
 
 
-  if(!selected){
-
-    return;
-
-  }
+    const variants =
+      getVariants();
 
 
-  let existing =
-    cart.find(
-      item =>
-        item.id === productId &&
-        item.size === size
-    );
+    const file =
+      productImage.files[0];
 
 
-  /*
-    ADD
-  */
-
-  if(!existing && change > 0){
-
-    existing = {
-
-      id:
-        product.id,
-
-      name:
-        product.name,
-
-      size:
-        size,
-
-      price:
-        selected.price,
-
-      gst:
-        Number(
-          product.gst_rate || 0
-        ),
-
-      image_url:
-        product.image_url,
-
-      quantity:
-        change
-
-    };
+    const backgroundFile =
+      catalogBackground.files[0];
 
 
-    cart.push(
-      existing
-    );
+    if (!categoryValue) {
 
-  }
+      showMessage(
+        "❌ Product category enter karo."
+      );
 
-
-  /*
-    CHANGE
-  */
-
-  else if(existing){
-
-    existing.quantity +=
-      change;
-
-
-    /*
-      Zero quantity means
-      remove from cart
-    */
-
-    if(
-      existing.quantity <= 0
-    ){
-
-      cart =
-        cart.filter(
-          item =>
-            !(
-              item.id === productId &&
-              item.size === size
-            )
-        );
+      return;
 
     }
 
-  }
 
+    if (!name) {
 
-  displayProducts();
+      showMessage(
+        "❌ Product name enter karo."
+      );
 
-  updateCart();
-
-}
-
-
-/* =====================================
-   ADD SELECTED VARIANTS
-===================================== */
-
-function addSelectedVariants(
-  productId
-){
-
-  const product =
-    products.find(
-      item =>
-        item.id === productId
-    );
-
-
-  if(!product){
-
-    return;
-
-  }
-
-
-  const prices =
-    getAvailablePrices(
-      product
-    );
-
-
-  let selectedSomething =
-    false;
-
-
-  prices.forEach(
-    function(option){
-
-      const quantity =
-        getSelectedQuantity(
-          productId,
-          option.size
-        );
-
-
-      if(quantity > 0){
-
-        selectedSomething =
-          true;
-
-      }
+      return;
 
     }
-  );
 
 
-  if(!selectedSomething){
+    if (variants.length === 0) {
 
-    alert(
-      "Pehle kisi KG variety ki quantity + karo."
-    );
+      showMessage(
+        "❌ Kam se kam 1 Weight + Price add karo."
+      );
 
-    return;
+      return;
 
-  }
-
-
-  updateCart();
+    }
 
 
-  /*
-    Scroll customer ko
-    cart ke paas le jayega.
-  */
-
-  document
-    .querySelector(".customer-box")
-    .scrollIntoView({
-      behavior:"smooth"
-    });
-
-}
-
-
-/* =====================================
-   UPDATE CART
-===================================== */
-
-function updateCart(){
-
-  if(
-    cart.length === 0
-  ){
-
-    cartItems.innerHTML =
-      "No products selected.";
-
-
-    grandTotal.textContent =
-      "0.00";
-
-
-    whatsappBtn.disabled =
+    saveBtn.disabled =
       true;
 
 
-    return;
-
-  }
-
-
-  cartItems.innerHTML =
-    "";
-
-
-  let grandTotalAmount =
-    0;
-
-
-  cart.forEach(
-    function(item){
-
-      const subtotal =
-        item.price *
-        item.quantity;
-
-
-      const gstAmount =
-        subtotal *
-        (
-          item.gst / 100
-        );
-
-
-      const itemTotal =
-        subtotal +
-        gstAmount;
-
-
-      grandTotalAmount +=
-        itemTotal;
-
-
-      const div =
-        document.createElement(
-          "div"
-        );
-
-
-      div.className =
-        "cart-item";
-
-
-      div.innerHTML = `
-
-        <div class="cart-name">
-
-          ${escapeHtml(
-            item.name
-          )}
-
-          -
-          ${item.size} KG
-
-        </div>
-
-
-        <div class="cart-details">
-
-          Price:
-          ₹${item.price.toFixed(2)}
-
-          <br>
-
-          Quantity:
-          ${item.quantity}
-          bag(s)
-
-          <br>
-
-          Subtotal:
-          ₹${subtotal.toFixed(2)}
-
-          <br>
-
-          GST:
-          ₹${gstAmount.toFixed(2)}
-
-          <br>
-
-          <b>
-            Total:
-            ₹${itemTotal.toFixed(2)}
-          </b>
-
-        </div>
-
-
-        <button
-          class="cart-remove"
-          onclick="
-            removeFromCart(
-              ${item.id},
-              ${item.size}
-            )
-          "
-        >
-
-          Remove
-
-        </button>
-
-      `;
-
-
-      cartItems.appendChild(
-        div
-      );
-
-    }
-  );
-
-
-  grandTotal.textContent =
-    grandTotalAmount.toFixed(2);
-
-
-  whatsappBtn.disabled =
-    false;
-
-}
-
-
-/* =====================================
-   REMOVE FROM CART
-===================================== */
-
-function removeFromCart(
-  productId,
-  size
-){
-
-  cart =
-    cart.filter(
-      item =>
-        !(
-          item.id === productId &&
-          item.size === size
-        )
+    showMessage(
+      "⏳ Saving..."
     );
 
 
-  displayProducts();
+    try {
 
-  updateCart();
+      /*
+        Existing image ko preserve karo.
+      */
 
-}
-
-
-/* =====================================
-   WHATSAPP ORDER
-===================================== */
-
-whatsappBtn.addEventListener(
-  "click",
-  function(){
-
-    if(
-      cart.length === 0
-    ){
-
-      alert(
-        "Pehle product select karo."
-      );
-
-      return;
-
-    }
+      let imageUrl =
+        editingProduct
+          ? editingProduct.image_url
+          : null;
 
 
-    const customerName =
-      document
-        .getElementById(
-          "customerName"
-        )
-        .value
-        .trim();
+      /*
+        Existing background ko preserve karo.
+      */
+
+      let backgroundUrl =
+        editingProduct
+          ? editingProduct.catalog_background
+          : null;
 
 
-    const shopName =
-      document
-        .getElementById(
-          "shopName"
-        )
-        .value
-        .trim();
+      /*
+        NEW PRODUCT IMAGE
+      */
 
+      if (file) {
 
-    if(!customerName){
-
-      alert(
-        "Please apna name enter karo."
-      );
-
-      return;
-
-    }
-
-
-    let total =
-      0;
-
-
-    let message =
-      "🌿 *KASTUREE WHOLESALE ORDER*%0A";
-
-    message +=
-      "━━━━━━━━━━━━━━━━━━%0A";
-
-
-    message +=
-      "*Customer:* " +
-      encodeURIComponent(
-        customerName
-      ) +
-      "%0A";
-
-
-    if(shopName){
-
-      message +=
-        "*Shop/Company:* " +
-        encodeURIComponent(
-          shopName
-        ) +
-        "%0A";
-
-    }
-
-
-    message +=
-      "━━━━━━━━━━━━━━━━━━%0A%0A";
-
-
-    message +=
-      "*ORDER DETAILS:*%0A%0A";
-
-
-    cart.forEach(
-      function(item,index){
-
-        const subtotal =
-          item.price *
-          item.quantity;
-
-
-        const gstAmount =
-          subtotal *
-          (
-            item.gst / 100
-          );
-
-
-        const itemTotal =
-          subtotal +
-          gstAmount;
-
-
-        total +=
-          itemTotal;
-
-
-        message +=
-          (index + 1) +
-          ". " +
-          encodeURIComponent(
-            item.name
-          ) +
-          "%0A";
-
-
-        message +=
-          "   Bag: " +
-          item.size +
-          " KG%0A";
-
-
-        message +=
-          "   Price: ₹" +
-          item.price.toFixed(2) +
-          "%0A";
-
-
-        message +=
-          "   Quantity: " +
-          item.quantity +
-          " bag(s)%0A";
-
-
-        message +=
-          "   GST: ₹" +
-          gstAmount.toFixed(2) +
-          "%0A";
-
-
-        message +=
-          "   Item Total: ₹" +
-          itemTotal.toFixed(2) +
-          "%0A%0A";
+        imageUrl =
+          await uploadImage(file);
 
       }
-    );
 
 
-    message +=
-      "━━━━━━━━━━━━━━━━━━%0A";
+      /*
+        NEW BACKGROUND IMAGE
+      */
+
+      if (backgroundFile) {
+
+        backgroundUrl =
+          await uploadImage(
+            backgroundFile
+          );
+
+      }
 
 
-    message +=
-      "*GRAND TOTAL: ₹" +
-      total.toFixed(2) +
-      "*%0A";
+      const productData = {
+
+        category:
+          categoryValue,
+
+        name:
+          name,
+
+        image_url:
+          imageUrl,
+
+        variants:
+          variants,
+
+        catalog_background:
+          backgroundUrl,
+
+        gst_rate:
+          Number(gst),
+
+        moq:
+          Number(minimum)
+
+      };
 
 
-    message +=
-      "━━━━━━━━━━━━━━━━━━%0A%0A";
+      /* =========================
+         EDIT
+      ========================= */
+
+      if (editingProduct) {
+
+        const {
+          error
+        } =
+          await client
+            .from("kastuee")
+            .update(
+              productData
+            )
+            .eq(
+              "id",
+              editingProduct.id
+            );
 
 
-    message +=
-      "Please confirm availability and final order details.";
+        if (error) {
+
+          throw error;
+
+        }
 
 
-    const whatsappURL =
-      "https://wa.me/" +
-      WHATSAPP_NUMBER +
-      "?text=" +
-      message;
+        showMessage(
+          "✅ Product updated successfully."
+        );
+
+      }
 
 
-    window.open(
-      whatsappURL,
-      "_blank"
-    );
+      /* =========================
+         ADD
+      ========================= */
+
+      else {
+
+        const {
+          error
+        } =
+          await client
+            .from("kastuee")
+            .insert({
+
+              ...productData,
+
+              active:
+                true
+
+            });
+
+
+        if (error) {
+
+          throw error;
+
+        }
+
+
+        showMessage(
+          "✅ Product added successfully."
+        );
+
+      }
+
+
+      resetForm();
+
+      await loadProducts();
+
+    }
+
+    catch (error) {
+
+      console.error(error);
+
+      showMessage(
+        "❌ " +
+        error.message
+      );
+
+    }
+
+    finally {
+
+      saveBtn.disabled =
+        false;
+
+    }
 
   }
 );
 
 
 /* =====================================
-   ESCAPE HTML
+   EDIT PRODUCT
 ===================================== */
 
-function escapeHtml(text){
+async function editProduct(id) {
 
-  return String(
-    text || ""
-  )
+  const {
+    data,
+    error
+  } =
+    await client
+      .from("kastuee")
+      .select("*")
+      .eq(
+        "id",
+        id
+      )
+      .single();
 
-  .replace(
-    /&/g,
-    "&amp;"
-  )
 
-  .replace(
-    /</g,
-    "&lt;"
-  )
+  if (error) {
 
-  .replace(
-    />/g,
-    "&gt;"
-  )
+    showMessage(
+      "❌ " +
+      error.message
+    );
 
-  .replace(
-    /"/g,
-    "&quot;"
-  )
+    return;
 
-  .replace(
-    /'/g,
-    "&#039;"
+  }
+
+
+  editingProduct =
+    data;
+
+
+  productId.value =
+    data.id;
+
+
+  category.value =
+    data.category || "";
+
+
+  productName.value =
+    data.name || "";
+
+
+  gstRate.value =
+    data.gst_rate ?? 0;
+
+
+  moq.value =
+    data.moq ?? 1;
+
+
+  productImage.value =
+    "";
+
+
+  catalogBackground.value =
+    "";
+
+
+  imagePreview.innerHTML =
+    "";
+
+
+  backgroundPreview.innerHTML =
+    "";
+
+
+  /*
+    Existing PRODUCT IMAGE
+  */
+
+  if (data.image_url) {
+
+    const img =
+      document.createElement("img");
+
+
+    img.src =
+      data.image_url;
+
+    img.alt =
+      "Current product image";
+
+
+    imagePreview.appendChild(img);
+
+  }
+
+
+  /*
+    Existing BACKGROUND
+  */
+
+  if (
+    data.catalog_background
+  ) {
+
+    const img =
+      document.createElement("img");
+
+
+    img.src =
+      data.catalog_background;
+
+    img.alt =
+      "Current catalog background";
+
+
+    backgroundPreview.appendChild(img);
+
+  }
+
+
+  /*
+    Existing VARIANTS
+  */
+
+  variantsContainer.innerHTML =
+    "";
+
+
+  if (
+    Array.isArray(data.variants) &&
+    data.variants.length > 0
+  ) {
+
+    data.variants.forEach(
+      function(variant) {
+
+        addVariantRow(
+          variant.weight || "",
+          variant.price ?? ""
+        );
+
+      }
+    );
+
+  } else {
+
+    /*
+      Agar old product me variants nahi hain
+      to ek empty row.
+    */
+
+    addVariantRow();
+
+  }
+
+
+  saveBtn.textContent =
+    "Update Product";
+
+
+  cancelBtn.classList.remove(
+    "hidden"
+  );
+
+
+  window.scrollTo({
+
+    top: 0,
+
+    behavior: "smooth"
+
+  });
+
+}
+
+
+/* =====================================
+   ACTIVATE / DEACTIVATE
+===================================== */
+
+async function toggleProduct(
+  id,
+  currentStatus
+) {
+
+  const {
+    error
+  } =
+    await client
+      .from("kastuee")
+      .update({
+
+        active:
+          !currentStatus
+
+      })
+      .eq(
+        "id",
+        id
+      );
+
+
+  if (error) {
+
+    showMessage(
+      "❌ " +
+      error.message
+    );
+
+    return;
+
+  }
+
+
+  showMessage(
+    "✅ Product status updated."
+  );
+
+
+  await loadProducts();
+
+}
+
+
+/* =====================================
+   DELETE PRODUCT
+===================================== */
+
+async function deleteProduct(id) {
+
+  const confirmDelete =
+    confirm(
+      "Kya aap ye product delete karna chahte ho?"
+    );
+
+
+  if (!confirmDelete) {
+
+    return;
+
+  }
+
+
+  const {
+    error
+  } =
+    await client
+      .from("kastuee")
+      .delete()
+      .eq(
+        "id",
+        id
+      );
+
+
+  if (error) {
+
+    showMessage(
+      "❌ " +
+      error.message
+    );
+
+    return;
+
+  }
+
+
+  showMessage(
+    "✅ Product deleted."
+  );
+
+
+  await loadProducts();
+
+}
+
+
+/* =====================================
+   CANCEL EDIT
+===================================== */
+
+cancelBtn.addEventListener(
+  "click",
+  function() {
+
+    resetForm();
+
+  }
+);
+
+
+/* =====================================
+   RESET FORM
+===================================== */
+
+function resetForm() {
+
+  editingProduct =
+    null;
+
+
+  productId.value =
+    "";
+
+
+  category.value =
+    "";
+
+
+  productName.value =
+    "";
+
+
+  gstRate.value =
+    "";
+
+
+  moq.value =
+    "1";
+
+
+  productImage.value =
+    "";
+
+
+  catalogBackground.value =
+    "";
+
+
+  imagePreview.innerHTML =
+    "";
+
+
+  backgroundPreview.innerHTML =
+    "";
+
+
+  variantsContainer.innerHTML =
+    "";
+
+
+  /*
+    New product ke liye
+    ek default variant row.
+  */
+
+  addVariantRow();
+
+
+  saveBtn.textContent =
+    "Add Product";
+
+
+  cancelBtn.classList.add(
+    "hidden"
   );
 
 }
 
 
 /* =====================================
-   ESCAPE ATTRIBUTE
+   ESCAPE HTML
 ===================================== */
 
-function escapeAttribute(text){
+function escapeHtml(text) {
 
-  return String(
-    text || ""
-  )
+  return String(text || "")
 
-  .replace(
-    /&/g,
-    "&amp;"
-  )
+    .replace(
+      /&/g,
+      "&amp;"
+    )
 
-  .replace(
-    /"/g,
-    "&quot;"
-  )
+    .replace(
+      /</g,
+      "&lt;"
+    )
 
-  .replace(
-    /</g,
-    "&lt;"
-  )
+    .replace(
+      />/g,
+      "&gt;"
+    )
 
-  .replace(
-    />/g,
-    "&gt;"
-  );
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /'/g,
+      "&#039;"
+    );
+
+}
+
+
+function escapeAttribute(text) {
+
+  return String(text || "")
+
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /</g,
+      "&lt;"
+    )
+
+    .replace(
+      />/g,
+      "&gt;"
+    );
 
 }
 
@@ -1737,9 +2031,12 @@ function escapeAttribute(text){
    START
 ===================================== */
 
-loadProducts();
+resetForm();
+
+checkLogin();
 
 </script>
 
 </body>
 </html>
+```
