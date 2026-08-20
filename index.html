@@ -1,482 +1,1015 @@
 ```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>KASTUREE Wholesale Admin</title>
+<meta charset="UTF-8">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>KASTUREE Wholesale Catalogue</title>
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f7f2;
-      color: #222;
-    }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    header {
-      background: #173d20;
-      color: white;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
 
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-    }
+<style>
 
-    .box {
-      max-width: 1000px;
-      margin: 25px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.08);
-    }
+*{
+  box-sizing:border-box;
+}
 
-    input,
-    select {
-      width: 100%;
-      padding: 12px;
-      margin: 7px 0 15px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 15px;
-    }
+html{
+  scroll-behavior:smooth;
+}
 
-    label {
-      font-weight: bold;
-    }
+body{
 
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 15px;
-      cursor: pointer;
-      font-weight: bold;
-    }
+  margin:0;
 
-    button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
+  font-family:Arial,sans-serif;
 
-    .btn {
-      background: #1f7a35;
-      color: white;
-    }
+  color:#222;
 
-    .danger {
-      background: #c62828;
-      color: white;
-    }
+  min-height:100vh;
 
-    .gray {
-      background: #777;
-      color: white;
-    }
+  background:#f4f7f2;
 
-    .blue {
-      background: #1976d2;
-      color: white;
-    }
+}
 
-    .hidden {
-      display: none;
-    }
 
-    .message {
-      margin: 15px 0;
-      padding: 12px;
-      border-radius: 8px;
-      background: #eef6ee;
-    }
+/* =========================
+   HEADER
+========================= */
 
-    .variant-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-      background: #f5f7f2;
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
+header{
 
-    .variant-row input {
-      margin-bottom: 0;
-    }
+  background:
+    linear-gradient(
+      rgba(23,61,32,.94),
+      rgba(23,61,32,.94)
+    );
 
-    .remove-variant {
-      background: #c62828;
-      color: white;
-      height: 43px;
-    }
+  color:white;
 
-    .preview {
-      margin: 10px 0 20px;
-    }
+  padding:25px 18px;
 
-    .preview img {
-      width: 150px;
-      height: 150px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-      background: #eee;
-    }
+  text-align:center;
 
-    .background-preview img {
-      width: 100%;
-      max-width: 500px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-    }
+  position:sticky;
 
-    .product {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      border: 1px solid #ddd;
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 15px;
-    }
+  top:0;
 
-    .product-image {
-      width: 120px;
-      height: 120px;
-      object-fit: contain;
-      border-radius: 10px;
-      background: #eee;
-    }
+  z-index:1000;
 
-    .product-info {
-      flex: 1;
-    }
+  box-shadow:
+    0 3px 15px rgba(0,0,0,.15);
 
-    .product-info h3 {
-      margin: 0 0 8px;
-    }
+}
 
-    .category {
-      display: inline-block;
-      background: #e8f5e9;
-      color: #1f7a35;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
+header h1{
 
-    .prices {
-      line-height: 1.7;
-    }
+  margin:0;
 
-    .actions {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+  font-size:30px;
 
-    .section-title {
-      margin-top: 25px;
-      margin-bottom: 10px;
-    }
+}
 
-    .hint {
-      color: #666;
-      font-size: 13px;
-      margin-top: -8px;
-      margin-bottom: 15px;
-    }
+header p{
 
-    hr {
-      border: 0;
-      border-top: 1px solid #ddd;
-      margin: 25px 0;
-    }
+  margin:7px 0;
 
-    @media(max-width:700px) {
+  opacity:.9;
 
-      .box {
-        margin: 15px;
-        padding: 18px;
-      }
+}
 
-      .variant-row {
-        grid-template-columns: 1fr;
-      }
+.time-message{
 
-      .remove-variant {
-        width: 100%;
-      }
+  font-size:14px;
 
-      .product {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+  margin-top:8px;
 
-      .product-image {
-        width: 150px;
-        height: 150px;
-      }
+}
 
-      .actions {
-        width: 100%;
-      }
-    }
-  </style>
+
+/* =========================
+   MAIN
+========================= */
+
+.container{
+
+  max-width:1150px;
+
+  margin:auto;
+
+  padding:20px;
+
+}
+
+
+/* =========================
+   CATEGORY NAVIGATION
+========================= */
+
+.category-nav{
+
+  display:flex;
+
+  gap:10px;
+
+  overflow-x:auto;
+
+  padding:5px 0 15px;
+
+  margin-bottom:10px;
+
+}
+
+.category-btn{
+
+  border:0;
+
+  padding:11px 18px;
+
+  border-radius:25px;
+
+  background:white;
+
+  color:#173d20;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  white-space:nowrap;
+
+  box-shadow:
+    0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.category-btn.active{
+
+  background:#1f7a35;
+
+  color:white;
+
+}
+
+
+/* =========================
+   CATEGORY SECTION
+========================= */
+
+.category-section{
+
+  margin-top:30px;
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  padding:20px;
+
+  background-size:cover;
+
+  background-position:center;
+
+  position:relative;
+
+}
+
+
+/*
+  Overlay so products remain readable
+*/
+
+.category-section::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+    rgba(255,255,255,.78);
+
+  z-index:0;
+
+}
+
+.category-section > *{
+
+  position:relative;
+
+  z-index:1;
+
+}
+
+
+.category-title{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  margin-bottom:18px;
+
+}
+
+.category-title h2{
+
+  margin:0;
+
+  color:#173d20;
+
+}
+
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.products{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(260px,1fr)
+    );
+
+  gap:18px;
+
+}
+
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.product{
+
+  background:white;
+
+  border-radius:15px;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 5px 18px rgba(0,0,0,.12);
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+
+}
+
+.product:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.16);
+
+}
+
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.product-image{
+
+  width:100%;
+
+  height:210px;
+
+  object-fit:contain;
+
+  background:#f4f4f4;
+
+  display:block;
+
+}
+
+.no-image{
+
+  height:210px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  background:#eee;
+
+  color:#777;
+
+}
+
+
+/* =========================
+   PRODUCT CONTENT
+========================= */
+
+.product-content{
+
+  padding:16px;
+
+}
+
+.product h3{
+
+  margin:0 0 12px;
+
+  font-size:20px;
+
+  color:#173d20;
+
+}
+
+.product-category{
+
+  display:inline-block;
+
+  padding:5px 10px;
+
+  border-radius:20px;
+
+  background:#e8f5e9;
+
+  color:#1f7a35;
+
+  font-size:12px;
+
+  font-weight:bold;
+
+  margin-bottom:9px;
+
+}
+
+
+/* =========================
+   VARIANTS
+========================= */
+
+.variant-title{
+
+  font-size:14px;
+
+  font-weight:bold;
+
+  margin-bottom:10px;
+
+}
+
+.variants{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.variant{
+
+  border:1px solid #d7dfd7;
+
+  border-radius:10px;
+
+  padding:10px;
+
+  background:#fafcfa;
+
+}
+
+.variant-top{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:10px;
+
+}
+
+.variant-weight{
+
+  font-weight:bold;
+
+  font-size:15px;
+
+}
+
+.variant-price{
+
+  color:#1f7a35;
+
+  font-weight:bold;
+
+}
+
+
+/* =========================
+   QUANTITY
+========================= */
+
+.quantity-area{
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:16px;
+
+  margin-top:10px;
+
+}
+
+.quantity-btn{
+
+  width:38px;
+
+  height:38px;
+
+  border:0;
+
+  border-radius:8px;
+
+  background:#173d20;
+
+  color:white;
+
+  font-size:22px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+.quantity-btn:hover{
+
+  background:#1f7a35;
+
+}
+
+.quantity-number{
+
+  min-width:35px;
+
+  text-align:center;
+
+  font-size:19px;
+
+  font-weight:bold;
+
+}
+
+
+/* =========================
+   GST
+========================= */
+
+.gst-info{
+
+  margin-top:12px;
+
+  font-size:13px;
+
+  color:#666;
+
+}
+
+
+/* =========================
+   ADD CART
+========================= */
+
+.add-cart-btn{
+
+  width:100%;
+
+  margin-top:15px;
+
+  padding:12px;
+
+  border:0;
+
+  border-radius:9px;
+
+  background:#1f7a35;
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+.add-cart-btn:hover{
+
+  background:#173d20;
+
+}
+
+
+/* =========================
+   CART
+========================= */
+
+.customer-box{
+
+  background:white;
+
+  margin-top:35px;
+
+  padding:20px;
+
+  border-radius:16px;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,.12);
+
+}
+
+.customer-box h2{
+
+  margin-top:0;
+
+  color:#173d20;
+
+}
+
+.cart{
+
+  background:#eef6ee;
+
+  padding:15px;
+
+  border-radius:10px;
+
+  margin-bottom:20px;
+
+}
+
+.cart-item{
+
+  padding:13px 0;
+
+  border-bottom:
+    1px solid #d4dfd4;
+
+}
+
+.cart-item:last-child{
+
+  border-bottom:0;
+
+}
+
+.cart-name{
+
+  font-weight:bold;
+
+  font-size:16px;
+
+}
+
+.cart-details{
+
+  margin-top:6px;
+
+  line-height:1.7;
+
+  color:#444;
+
+}
+
+.cart-remove{
+
+  margin-top:8px;
+
+  border:0;
+
+  padding:7px 11px;
+
+  border-radius:6px;
+
+  background:#c62828;
+
+  color:white;
+
+  cursor:pointer;
+
+}
+
+
+/* =========================
+   TOTAL
+========================= */
+
+.grand-total{
+
+  margin-top:15px;
+
+  padding-top:15px;
+
+  border-top:
+    2px solid #173d20;
+
+  font-size:21px;
+
+  font-weight:bold;
+
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+label{
+
+  display:block;
+
+  font-weight:bold;
+
+  margin-top:12px;
+
+}
+
+input{
+
+  width:100%;
+
+  padding:12px;
+
+  margin:7px 0 15px;
+
+  border:
+    1px solid #ccc;
+
+  border-radius:8px;
+
+  font-size:16px;
+
+}
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+.whatsapp{
+
+  width:100%;
+
+  padding:15px;
+
+  border:0;
+
+  border-radius:9px;
+
+  background:#25D366;
+
+  color:white;
+
+  font-size:17px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+.whatsapp:disabled{
+
+  background:#999;
+
+  cursor:not-allowed;
+
+}
+
+
+/* =========================
+   EMPTY / ERROR
+========================= */
+
+.message{
+
+  text-align:center;
+
+  padding:25px;
+
+  color:#666;
+
+}
+
+.error{
+
+  padding:15px;
+
+  border-radius:10px;
+
+  background:#ffebee;
+
+  color:#c62828;
+
+}
+
+
+/* =========================
+   FLOATING CART BUTTON
+========================= */
+
+.cart-floating{
+
+  position:fixed;
+
+  right:18px;
+
+  bottom:18px;
+
+  z-index:2000;
+
+  border:0;
+
+  border-radius:50px;
+
+  padding:13px 18px;
+
+  background:#1f7a35;
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:bold;
+
+  box-shadow:
+    0 5px 18px rgba(0,0,0,.25);
+
+  cursor:pointer;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+  header h1{
+
+    font-size:24px;
+
+  }
+
+  .container{
+
+    padding:12px;
+
+  }
+
+  .category-section{
+
+    padding:13px;
+
+  }
+
+  .products{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .product-image,
+  .no-image{
+
+    height:200px;
+
+  }
+
+}
+
+
+/* =========================
+   NIGHT TIME
+========================= */
+
+body.night{
+
+  background:
+    linear-gradient(
+      135deg,
+      #14281c,
+      #18243a
+    );
+
+}
+
+body.night .category-section{
+
+  background-color:#233629;
+
+}
+
+body.night .category-section::before{
+
+  background:
+    rgba(20,35,25,.78);
+
+}
+
+body.night .category-title h2{
+
+  color:white;
+
+}
+
+</style>
+
 </head>
+
 
 <body>
 
+
+<!-- =========================
+     HEADER
+========================= -->
+
 <header>
 
-  <h1>🌿 KASTUREE Wholesale Admin</h1>
+  <h1>🌿 KASTUREE</h1>
 
-  <button
-    id="logoutBtn"
-    class="danger hidden"
-  >
-    Logout
-  </button>
+  <p>
+    Wholesale Product Catalogue
+  </p>
+
+  <div
+    id="timeMessage"
+    class="time-message"
+  ></div>
 
 </header>
 
 
-<!-- =========================
-     LOGIN
-========================= -->
+<div class="container">
 
-<div
-  id="loginBox"
-  class="box"
->
 
-  <h2>Admin Login</h2>
+  <!-- =========================
+       CATEGORY BUTTONS
+  ========================= -->
 
-  <label>Email</label>
+  <div
+    id="categoryNav"
+    class="category-nav"
+  ></div>
 
-  <input
-    id="email"
-    type="email"
-    placeholder="Admin email"
+
+  <!-- =========================
+       PRODUCTS
+  ========================= -->
+
+  <div
+    id="products"
   >
 
-  <label>Password</label>
+    <div class="message">
 
-  <input
-    id="password"
-    type="password"
-    placeholder="Password"
+      Loading products...
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       CUSTOMER CART
+  ========================= -->
+
+  <div
+    id="customerBox"
+    class="customer-box"
   >
 
-  <button
-    id="loginBtn"
-    class="btn"
-  >
-    Login
-  </button>
+    <h2>
+      🛒 Your Wholesale Order
+    </h2>
 
-  <p id="loginMessage"></p>
+
+    <div class="cart">
+
+      <h3>
+        Selected Products
+      </h3>
+
+
+      <div
+        id="cartItems"
+      >
+
+        No products selected.
+
+      </div>
+
+
+      <div class="grand-total">
+
+        Total:
+
+        ₹<span
+          id="grandTotal"
+        >0.00</span>
+
+      </div>
+
+    </div>
+
+
+    <label>
+      Your Name
+    </label>
+
+    <input
+      id="customerName"
+      type="text"
+      placeholder="Enter your name"
+    >
+
+
+    <label>
+      Company / Shop Name
+    </label>
+
+    <input
+      id="shopName"
+      type="text"
+      placeholder="Enter company or shop name"
+    >
+
+
+    <button
+      id="whatsappBtn"
+      class="whatsapp"
+      disabled
+    >
+
+      📲 Send Order on WhatsApp
+
+    </button>
+
+  </div>
+
 
 </div>
 
 
 <!-- =========================
-     ADMIN PANEL
+     FLOATING CART
 ========================= -->
 
-<div
-  id="adminPanel"
-  class="box hidden"
+<button
+  class="cart-floating"
+  onclick="scrollToCart()"
 >
 
-  <h2>Add / Edit Wholesale Product</h2>
+  🛒 Cart
 
-  <input
-    id="productId"
-    type="hidden"
+  <span
+    id="cartCount"
   >
+    0
+  </span>
 
-
-  <!-- CATEGORY -->
-
-  <label>Product Category</label>
-
-  <input
-    id="category"
-    type="text"
-    placeholder="Example: Wheat, Jada Poha, Sabudana"
-  >
-
-  <div class="hint">
-    Category ke naam se customer catalog me products group honge.
-  </div>
-
-
-  <!-- PRODUCT NAME -->
-
-  <label>Product Name</label>
-
-  <input
-    id="productName"
-    type="text"
-    placeholder="Example: KASTUREE Wheat"
-  >
-
-
-  <!-- PRODUCT IMAGE -->
-
-  <label>Product Image</label>
-
-  <input
-    id="productImage"
-    type="file"
-    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-  >
-
-  <div
-    id="imagePreview"
-    class="preview"
-  ></div>
-
-
-  <!-- VARIANTS -->
-
-  <h3 class="section-title">
-    Weight + Price Variants
-  </h3>
-
-  <div class="hint">
-    Jitne chahe weight add karo. Example: 12 KG, 15 KG, 20 KG, 30 KG, 50 KG.
-    Jis variant ka price doge wahi customer catalog me show hoga.
-  </div>
-
-  <div id="variantsContainer"></div>
-
-  <button
-    type="button"
-    id="addVariantBtn"
-    class="blue"
-  >
-    + Add Weight / Price
-  </button>
-
-
-  <!-- GST -->
-
-  <h3 class="section-title">
-    GST
-  </h3>
-
-  <label>GST Rate (%)</label>
-
-  <input
-    id="gstRate"
-    type="number"
-    min="0"
-    step="0.01"
-    placeholder="Example: 5"
-  >
-
-
-  <!-- MOQ -->
-
-  <label>
-    Minimum Order Quantity (Bags)
-  </label>
-
-  <input
-    id="moq"
-    type="number"
-    min="1"
-    step="1"
-    value="1"
-    placeholder="Example: 1"
-  >
-
-
-  <!-- CATALOG BACKGROUND -->
-
-  <h3 class="section-title">
-    Customer Catalog Background
-  </h3>
-
-  <div class="hint">
-    Is product/category ke liye background image upload kar sakte ho.
-  </div>
-
-  <input
-    id="catalogBackground"
-    type="file"
-    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-  >
-
-  <div
-    id="backgroundPreview"
-    class="preview background-preview"
-  ></div>
-
-
-  <!-- BUTTONS -->
-
-  <br>
-
-  <button
-    id="saveBtn"
-    class="btn"
-  >
-    Add Product
-  </button>
-
-  <button
-    id="cancelBtn"
-    class="gray hidden"
-  >
-    Cancel Edit
-  </button>
-
-
-  <div
-    id="message"
-    class="message"
-  >
-    Ready.
-  </div>
-
-
-  <hr>
-
-
-  <!-- PRODUCTS -->
-
-  <h2>
-    Wholesale Products
-  </h2>
-
-  <div id="products">
-    Loading...
-  </div>
-
-</div>
+</button>
 
 
 <script>
+
 
 /* =====================================
    SUPABASE
@@ -485,13 +1018,18 @@
 const SUPABASE_URL =
   "https://ldujlkwbffupogjjebaw.supabase.co";
 
+
 const SUPABASE_KEY =
   "sb_publishable_H1Vc3V7i8QP9EE0UwwGbrA_0afrNHIN";
 
+
 const client =
   window.supabase.createClient(
+
     SUPABASE_URL,
+
     SUPABASE_KEY
+
   );
 
 
@@ -499,402 +1037,387 @@ const client =
    WHATSAPP
 ===================================== */
 
+/*
+  India country code 91
+*/
+
 const WHATSAPP_NUMBER =
-  "9022438128";
+  "919022438128";
+
+
+/* =====================================
+   VARIABLES
+===================================== */
+
+let products = [];
+
+let cart = [];
 
 
 /* =====================================
    ELEMENTS
 ===================================== */
 
-const loginBox =
-  document.getElementById("loginBox");
-
-const adminPanel =
-  document.getElementById("adminPanel");
-
-const logoutBtn =
-  document.getElementById("logoutBtn");
-
-const emailInput =
-  document.getElementById("email");
-
-const passwordInput =
-  document.getElementById("password");
-
-const loginBtn =
-  document.getElementById("loginBtn");
-
-const loginMessage =
-  document.getElementById("loginMessage");
-
-const productId =
-  document.getElementById("productId");
-
-const category =
-  document.getElementById("category");
-
-const productName =
-  document.getElementById("productName");
-
-const productImage =
-  document.getElementById("productImage");
-
-const imagePreview =
-  document.getElementById("imagePreview");
-
-const variantsContainer =
-  document.getElementById("variantsContainer");
-
-const addVariantBtn =
-  document.getElementById("addVariantBtn");
-
-const gstRate =
-  document.getElementById("gstRate");
-
-const moq =
-  document.getElementById("moq");
-
-const catalogBackground =
-  document.getElementById("catalogBackground");
-
-const backgroundPreview =
-  document.getElementById("backgroundPreview");
-
-const saveBtn =
-  document.getElementById("saveBtn");
-
-const cancelBtn =
-  document.getElementById("cancelBtn");
-
-const message =
-  document.getElementById("message");
-
 const productsDiv =
-  document.getElementById("products");
+  document.getElementById(
+    "products"
+  );
 
 
-let editingProduct = null;
+const categoryNav =
+  document.getElementById(
+    "categoryNav"
+  );
+
+
+const cartItems =
+  document.getElementById(
+    "cartItems"
+  );
+
+
+const grandTotal =
+  document.getElementById(
+    "grandTotal"
+  );
+
+
+const whatsappBtn =
+  document.getElementById(
+    "whatsappBtn"
+  );
+
+
+const cartCount =
+  document.getElementById(
+    "cartCount"
+  );
 
 
 /* =====================================
-   MESSAGE
+   TIME BACKGROUND
 ===================================== */
 
-function showMessage(text) {
+function updateTimeBackground(){
 
-  message.textContent = text;
+  const hour =
+    new Date().getHours();
+
+
+  document.body.classList.remove(
+    "morning",
+    "day",
+    "evening",
+    "night"
+  );
+
+
+  let period;
+
+  let text;
+
+
+  if(
+    hour >= 6 &&
+    hour < 12
+  ){
+
+    period =
+      "morning";
+
+    text =
+      "🌅 Good Morning";
+
+  }
+
+  else if(
+    hour >= 12 &&
+    hour < 17
+  ){
+
+    period =
+      "day";
+
+    text =
+      "☀️ Good Afternoon";
+
+  }
+
+  else if(
+    hour >= 17 &&
+    hour < 20
+  ){
+
+    period =
+      "evening";
+
+    text =
+      "🌇 Good Evening";
+
+  }
+
+  else{
+
+    period =
+      "night";
+
+    text =
+      "🌙 Good Night";
+
+  }
+
+
+  document.body.classList.add(
+    period
+  );
+
+
+  document.getElementById(
+    "timeMessage"
+  ).textContent =
+    text +
+    " • Welcome to KASTUREE";
 
 }
 
 
+updateTimeBackground();
+
+
+setInterval(
+  updateTimeBackground,
+  60000
+);
+
+
 /* =====================================
-   LOGIN CHECK
+   LOAD PRODUCTS
 ===================================== */
 
-async function checkLogin() {
+async function loadProducts(){
+
+  productsDiv.innerHTML =
+
+    '<div class="message">' +
+
+    'Loading products...' +
+
+    '</div>';
+
 
   const {
     data,
     error
   } =
-    await client.auth.getSession();
+
+    await client
+
+      .from("kastuee")
+
+      .select("*")
+
+      .eq(
+        "active",
+        true
+      )
+
+      .order(
+        "id",
+        {
+          ascending:false
+        }
+      );
 
 
-  if (error) {
+  if(error){
 
-    showLogin();
+    console.error(error);
+
+
+    productsDiv.innerHTML =
+
+      '<div class="error">' +
+
+      '❌ Products load nahi ho rahe.' +
+
+      '<br><br>' +
+
+      escapeHtml(
+        error.message
+      ) +
+
+      '</div>';
 
     return;
 
   }
 
 
-  if (data.session) {
+  products =
+    data || [];
 
-    showAdmin();
 
-  } else {
+  /*
+    Sirf woh products rakho
+    jinke variants available hain.
+  */
 
-    showLogin();
+  products =
+    products.filter(
+      product =>
 
-  }
-
-}
-
-
-/* =====================================
-   SHOW LOGIN
-===================================== */
-
-function showLogin() {
-
-  loginBox.classList.remove(
-    "hidden"
-  );
-
-  adminPanel.classList.add(
-    "hidden"
-  );
-
-  logoutBtn.classList.add(
-    "hidden"
-  );
-
-}
-
-
-/* =====================================
-   SHOW ADMIN
-===================================== */
-
-function showAdmin() {
-
-  loginBox.classList.add(
-    "hidden"
-  );
-
-  adminPanel.classList.remove(
-    "hidden"
-  );
-
-  logoutBtn.classList.remove(
-    "hidden"
-  );
-
-  loadProducts();
-
-}
-
-
-/* =====================================
-   LOGIN
-===================================== */
-
-loginBtn.addEventListener(
-  "click",
-  async function() {
-
-    const email =
-      emailInput.value.trim();
-
-    const password =
-      passwordInput.value;
-
-
-    if (!email || !password) {
-
-      loginMessage.textContent =
-        "Email aur password enter karo.";
-
-      return;
-
-    }
-
-
-    loginMessage.textContent =
-      "Logging in...";
-
-
-    const {
-      error
-    } =
-      await client.auth.signInWithPassword({
-
-        email: email,
-
-        password: password
-
-      });
-
-
-    if (error) {
-
-      loginMessage.textContent =
-        error.message;
-
-      return;
-
-    }
-
-
-    loginMessage.textContent = "";
-
-    showAdmin();
-
-  }
-);
-
-
-/* =====================================
-   LOGOUT
-===================================== */
-
-logoutBtn.addEventListener(
-  "click",
-  async function() {
-
-    await client.auth.signOut();
-
-    showLogin();
-
-  }
-);
-
-
-/* =====================================
-   ADD VARIANT
-===================================== */
-
-function addVariantRow(
-  weight = "",
-  price = ""
-) {
-
-  const row =
-    document.createElement("div");
-
-  row.className =
-    "variant-row";
-
-
-  row.innerHTML = `
-
-    <div>
-
-      <label>Weight</label>
-
-      <input
-        type="text"
-        class="variant-weight"
-        placeholder="Example: 20 KG"
-        value="${escapeAttribute(weight)}"
-      >
-
-    </div>
-
-
-    <div>
-
-      <label>Price (₹)</label>
-
-      <input
-        type="number"
-        class="variant-price"
-        min="0"
-        step="0.01"
-        placeholder="Example: 1500"
-        value="${escapeAttribute(price)}"
-      >
-
-    </div>
-
-
-    <button
-      type="button"
-      class="remove-variant"
-    >
-      Remove
-    </button>
-
-  `;
-
-
-  row
-    .querySelector(".remove-variant")
-    .addEventListener(
-      "click",
-      function() {
-
-        row.remove();
-
-      }
+        getVariants(
+          product
+        ).length > 0
     );
 
 
-  variantsContainer.appendChild(row);
+  if(
+    products.length === 0
+  ){
 
-}
+    productsDiv.innerHTML =
 
+      '<div class="message">' +
 
-/* =====================================
-   ADD VARIANT BUTTON
-===================================== */
+      'No products available.' +
 
-addVariantBtn.addEventListener(
-  "click",
-  function() {
+      '</div>';
 
-    addVariantRow();
+    return;
 
   }
-);
+
+
+  buildCategories();
+
+  displayProducts();
+
+  updateCart();
+
+}
 
 
 /* =====================================
    GET VARIANTS
 ===================================== */
 
-function getVariants() {
+function getVariants(
+  product
+){
 
-  const rows =
-    variantsContainer.querySelectorAll(
-      ".variant-row"
-    );
-
-
-  const variants = [];
+  let variants = [];
 
 
-  rows.forEach(
-    function(row) {
+  /*
+    NEW SYSTEM
+    variants column
+  */
 
-      const weight =
-        row
-          .querySelector(".variant-weight")
-          .value
-          .trim();
+  if(
+    Array.isArray(
+      product.variants
+    )
+  ){
+
+    variants =
+      product.variants
+
+        .filter(
+          variant =>
+
+            variant &&
+            variant.weight &&
+            variant.price !== null &&
+            variant.price !== undefined &&
+            Number(
+              variant.price
+            ) > 0
+        )
+
+        .map(
+          variant => ({
+
+            weight:
+              String(
+                variant.weight
+              ),
+
+            price:
+              Number(
+                variant.price
+              )
+
+          })
+        );
+
+  }
 
 
-      const price =
-        row
-          .querySelector(".variant-price")
-          .value;
+  /*
+    Agar variants JSON string me ho
+  */
+
+  else if(
+    typeof product.variants ===
+    "string"
+  ){
+
+    try{
+
+      const parsed =
+        JSON.parse(
+          product.variants
+        );
 
 
-      /*
-        Empty variant ignore hoga.
-        Weight + price dono hone chahiye.
-      */
+      if(
+        Array.isArray(parsed)
+      ){
 
-      if (
-        weight !== "" &&
-        price !== ""
-      ) {
+        variants =
+          parsed
 
-        const numericPrice =
-          Number(price);
+            .filter(
+              variant =>
 
+                variant &&
+                variant.weight &&
+                Number(
+                  variant.price
+                ) > 0
+            )
 
-        if (
-          !isNaN(numericPrice) &&
-          numericPrice >= 0
-        ) {
+            .map(
+              variant => ({
 
-          variants.push({
+                weight:
+                  String(
+                    variant.weight
+                  ),
 
-            weight: weight,
+                price:
+                  Number(
+                    variant.price
+                  )
 
-            price: numericPrice
-
-          });
-
-        }
+              })
+            );
 
       }
 
     }
-  );
+
+    catch(error){
+
+      console.error(
+        "Variants JSON error:",
+        error
+      );
+
+    }
+
+  }
 
 
   return variants;
@@ -903,357 +1426,154 @@ function getVariants() {
 
 
 /* =====================================
-   IMAGE PREVIEW
+   CATEGORY LIST
 ===================================== */
 
-productImage.addEventListener(
-  "change",
-  function() {
+function getCategories(){
 
-    const file =
-      productImage.files[0];
+  const categories = [];
 
 
-    imagePreview.innerHTML =
-      "";
+  products.forEach(
+    product => {
+
+      const name =
+        (
+          product.category ||
+          "Other"
+        ).trim();
 
 
-    if (!file) {
+      if(
+        !categories.includes(
+          name
+        )
+      ){
 
-      return;
+        categories.push(
+          name
+        );
 
-    }
-
-
-    if (
-      file.type !== "image/jpeg" &&
-      file.type !== "image/png"
-    ) {
-
-      showMessage(
-        "❌ Sirf JPG, JPEG aur PNG allowed hai."
-      );
-
-      productImage.value =
-        "";
-
-      return;
+      }
 
     }
+  );
 
 
-    if (
-      file.size >
-      5 * 1024 * 1024
-    ) {
+  return categories;
 
-      showMessage(
-        "❌ Image 5 MB se kam honi chahiye."
-      );
-
-      productImage.value =
-        "";
-
-      return;
-
-    }
-
-
-    const img =
-      document.createElement("img");
-
-
-    img.src =
-      URL.createObjectURL(file);
-
-
-    imagePreview.appendChild(img);
-
-  }
-);
+}
 
 
 /* =====================================
-   BACKGROUND PREVIEW
+   BUILD CATEGORY BUTTONS
 ===================================== */
 
-catalogBackground.addEventListener(
-  "change",
-  function() {
+function buildCategories(){
 
-    const file =
-      catalogBackground.files[0];
-
-
-    backgroundPreview.innerHTML =
-      "";
-
-
-    if (!file) {
-
-      return;
-
-    }
-
-
-    if (
-      file.type !== "image/jpeg" &&
-      file.type !== "image/png"
-    ) {
-
-      showMessage(
-        "❌ Background ke liye JPG/PNG image use karo."
-      );
-
-      catalogBackground.value =
-        "";
-
-      return;
-
-    }
-
-
-    if (
-      file.size >
-      5 * 1024 * 1024
-    ) {
-
-      showMessage(
-        "❌ Background image 5 MB se kam honi chahiye."
-      );
-
-      catalogBackground.value =
-        "";
-
-      return;
-
-    }
-
-
-    const img =
-      document.createElement("img");
-
-
-    img.src =
-      URL.createObjectURL(file);
-
-
-    backgroundPreview.appendChild(img);
-
-  }
-);
-
-
-/* =====================================
-   LOAD PRODUCTS
-===================================== */
-
-async function loadProducts() {
-
-  productsDiv.innerHTML =
-    "Loading products...";
-
-
-  const {
-    data,
-    error
-  } =
-    await client
-      .from("kastuee")
-      .select("*")
-      .order(
-        "id",
-        {
-          ascending: false
-        }
-      );
-
-
-  if (error) {
-
-    productsDiv.innerHTML =
-      "❌ " +
-      error.message;
-
-    return;
-
-  }
-
-
-  if (
-    !data ||
-    data.length === 0
-  ) {
-
-    productsDiv.innerHTML =
-      "<p>No products yet.</p>";
-
-    return;
-
-  }
-
-
-  productsDiv.innerHTML =
+  categoryNav.innerHTML =
     "";
 
 
-  data.forEach(
-    function(product) {
-
-      const div =
-        document.createElement("div");
+  const categories =
+    getCategories();
 
 
-      div.className =
-        "product";
+  /*
+    ALL button
+  */
+
+  const allBtn =
+    document.createElement(
+      "button"
+    );
 
 
-      let image =
-        "";
+  allBtn.className =
+    "category-btn active";
 
 
-      if (product.image_url) {
-
-        image = `
-
-          <img
-            class="product-image"
-            src="${escapeAttribute(product.image_url)}"
-            alt="Product"
-          >
-
-        `;
-
-      } else {
-
-        image = `
-
-          <div class="product-image">
-            No Image
-          </div>
-
-        `;
-
-      }
+  allBtn.textContent =
+    "All Products";
 
 
-      let variantsText =
-        "No prices";
+  allBtn.onclick =
+    function(){
 
-
-      if (
-        Array.isArray(product.variants) &&
-        product.variants.length > 0
-      ) {
-
-        variantsText =
-          product.variants
-            .map(
-              function(v) {
-
-                return `
-                  <b>${escapeHtml(v.weight)}</b>:
-                  ₹${Number(v.price).toFixed(2)}
-                `;
-
-              }
+      document
+        .querySelectorAll(
+          ".category-btn"
+        )
+        .forEach(
+          btn =>
+            btn.classList.remove(
+              "active"
             )
-            .join("<br>");
-
-      }
+        );
 
 
-      div.innerHTML = `
-
-        ${image}
-
-        <div class="product-info">
-
-          <div class="category">
-
-            ${escapeHtml(
-              product.category ||
-              "Uncategorized"
-            )}
-
-          </div>
-
-          <h3>
-            ${escapeHtml(product.name)}
-          </h3>
-
-          <div class="prices">
-
-            ${variantsText}
-
-            <br>
-
-            <b>GST:</b>
-            ${Number(product.gst_rate || 0)}%
-
-            <br>
-
-            <b>MOQ:</b>
-            ${Number(product.moq || 1)} Bags
-
-          </div>
+      allBtn.classList.add(
+        "active"
+      );
 
 
-          <p>
+      displayProducts();
 
-            Status:
-
-            ${
-              product.active
-                ? "🟢 Active"
-                : "🔴 Inactive"
-            }
-
-          </p>
-
-        </div>
+    };
 
 
-        <div class="actions">
-
-          <button
-            class="btn"
-            onclick="editProduct(${product.id})"
-          >
-            Edit
-          </button>
+  categoryNav.appendChild(
+    allBtn
+  );
 
 
-          <button
-            class="gray"
-            onclick="toggleProduct(
-              ${product.id},
-              ${product.active}
-            )"
-          >
+  categories.forEach(
+    category => {
 
-            ${
-              product.active
-                ? "Deactivate"
-                : "Activate"
-            }
-
-          </button>
+      const btn =
+        document.createElement(
+          "button"
+        );
 
 
-          <button
-            class="danger"
-            onclick="deleteProduct(${product.id})"
-          >
-            Delete
-          </button>
-
-        </div>
-
-      `;
+      btn.className =
+        "category-btn";
 
 
-      productsDiv.appendChild(div);
+      btn.textContent =
+        category;
+
+
+      btn.onclick =
+        function(){
+
+          document
+            .querySelectorAll(
+              ".category-btn"
+            )
+            .forEach(
+              item =>
+                item.classList.remove(
+                  "active"
+                )
+            );
+
+
+          btn.classList.add(
+            "active"
+          );
+
+
+          displayProducts(
+            category
+          );
+
+        };
+
+
+      categoryNav.appendChild(
+        btn
+      );
 
     }
   );
@@ -1262,767 +1582,1245 @@ async function loadProducts() {
 
 
 /* =====================================
-   UPLOAD IMAGE
+   DISPLAY PRODUCTS
 ===================================== */
 
-async function uploadImage(file) {
+function displayProducts(
+  selectedCategory = null
+){
 
-  if (!file) {
+  productsDiv.innerHTML =
+    "";
+
+
+  const categories =
+    getCategories();
+
+
+  /*
+    Selected category only
+  */
+
+  const categoriesToShow =
+    selectedCategory
+      ? [selectedCategory]
+      : categories;
+
+
+  categoriesToShow.forEach(
+    category => {
+
+      const categoryProducts =
+        products.filter(
+          product =>
+
+            (
+              product.category ||
+              "Other"
+            ).trim() ===
+            category
+        );
+
+
+      if(
+        categoryProducts.length === 0
+      ){
+
+        return;
+
+      }
+
+
+      const section =
+        document.createElement(
+          "section"
+        );
+
+
+      section.className =
+        "category-section";
+
+
+      /*
+        Category background
+
+        Admin me uploaded background
+        ka use hoga.
+      */
+
+      const backgroundProduct =
+        categoryProducts.find(
+          product =>
+            product.catalog_background
+        );
+
+
+      if(
+        backgroundProduct &&
+        backgroundProduct.catalog_background
+      ){
+
+        section.style.backgroundImage =
+
+          "url('" +
+
+          escapeCssUrl(
+            backgroundProduct
+              .catalog_background
+          ) +
+
+          "')";
+
+      }
+
+
+      const title =
+        document.createElement(
+          "div"
+        );
+
+
+      title.className =
+        "category-title";
+
+
+      title.innerHTML = `
+
+        <h2>
+          🌾 ${escapeHtml(
+            category
+          )}
+        </h2>
+
+      `;
+
+
+      section.appendChild(
+        title
+      );
+
+
+      const grid =
+        document.createElement(
+          "div"
+        );
+
+
+      grid.className =
+        "products";
+
+
+      categoryProducts.forEach(
+        product => {
+
+          grid.appendChild(
+            createProductCard(
+              product
+            )
+          );
+
+        }
+      );
+
+
+      section.appendChild(
+        grid
+      );
+
+
+      productsDiv.appendChild(
+        section
+      );
+
+    }
+  );
+
+}
+
+
+/* =====================================
+   CREATE PRODUCT CARD
+===================================== */
+
+function createProductCard(
+  product
+){
+
+  const div =
+    document.createElement(
+      "div"
+    );
+
+
+  div.className =
+    "product";
+
+
+  const variants =
+    getVariants(
+      product
+    );
+
+
+  const image =
+    product.image_url;
+
+
+  let variantsHTML =
+    "";
+
+
+  variants.forEach(
+    function(
+      variant,
+      index
+    ){
+
+      const quantity =
+        getQuantity(
+          product.id,
+          index
+        );
+
+
+      variantsHTML += `
+
+        <div class="variant">
+
+          <div class="variant-top">
+
+            <span
+              class="variant-weight"
+            >
+
+              ${escapeHtml(
+                variant.weight
+              )}
+
+            </span>
+
+
+            <span
+              class="variant-price"
+            >
+
+              ₹${Number(
+                variant.price
+              ).toFixed(2)}
+
+            </span>
+
+          </div>
+
+
+          <div class="quantity-area">
+
+            <button
+              class="quantity-btn"
+              onclick="
+                changeQuantity(
+                  ${product.id},
+                  ${index},
+                  -1
+                )
+              "
+            >
+              −
+            </button>
+
+
+            <span
+              class="quantity-number"
+            >
+
+              ${quantity}
+
+            </span>
+
+
+            <button
+              class="quantity-btn"
+              onclick="
+                changeQuantity(
+                  ${product.id},
+                  ${index},
+                  1
+                )
+              "
+            >
+              +
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  const gst =
+    Number(
+      product.gst_rate || 0
+    );
+
+
+  div.innerHTML = `
+
+    ${
+      image
+
+        ? `
+
+          <img
+            class="product-image"
+            src="${escapeAttribute(
+              image
+            )}"
+            alt="${escapeAttribute(
+              product.name
+            )}"
+            onerror="
+              this.style.display='none'
+            "
+          >
+
+        `
+
+        : `
+
+          <div
+            class="no-image"
+          >
+            No Image
+          </div>
+
+        `
+    }
+
+
+    <div
+      class="product-content"
+    >
+
+      <span
+        class="product-category"
+      >
+
+        ${escapeHtml(
+          product.category ||
+          "Other"
+        )}
+
+      </span>
+
+
+      <h3>
+
+        ${escapeHtml(
+          product.name
+        )}
+
+      </h3>
+
+
+      <div
+        class="variant-title"
+      >
+
+        Select Weight & Quantity
+
+      </div>
+
+
+      <div
+        class="variants"
+      >
+
+        ${variantsHTML}
+
+      </div>
+
+
+      <div
+        class="gst-info"
+      >
+
+        GST:
+        ${gst}%
+
+      </div>
+
+
+      <button
+        class="add-cart-btn"
+        onclick="
+          addSelectedToCart(
+            ${product.id}
+          )
+        "
+      >
+
+        ➕ Add Selected to Cart
+
+      </button>
+
+    </div>
+
+  `;
+
+
+  return div;
+
+}
+
+
+/* =====================================
+   GET QUANTITY
+===================================== */
+
+function getQuantity(
+  productId,
+  variantIndex
+){
+
+  const item =
+    cart.find(
+      item =>
+
+        item.productId ===
+        productId &&
+
+        item.variantIndex ===
+        variantIndex
+    );
+
+
+  return item
+    ? item.quantity
+    : 0;
+
+}
+
+
+/* =====================================
+   CHANGE QUANTITY
+===================================== */
+
+function changeQuantity(
+  productId,
+  variantIndex,
+  change
+){
+
+  const product =
+    products.find(
+      product =>
+        product.id ===
+        productId
+    );
+
+
+  if(!product){
+
+    return;
+
+  }
+
+
+  const variants =
+    getVariants(
+      product
+    );
+
+
+  const variant =
+    variants[
+      variantIndex
+    ];
+
+
+  if(!variant){
+
+    return;
+
+  }
+
+
+  let item =
+    cart.find(
+      item =>
+
+        item.productId ===
+        productId &&
+
+        item.variantIndex ===
+        variantIndex
+    );
+
+
+  /*
+    ADD
+  */
+
+  if(
+    !item &&
+    change > 0
+  ){
+
+    item = {
+
+      productId:
+        product.id,
+
+      variantIndex:
+        variantIndex,
+
+      productName:
+        product.name,
+
+      category:
+        product.category ||
+        "Other",
+
+      weight:
+        variant.weight,
+
+      price:
+        variant.price,
+
+      gst:
+        Number(
+          product.gst_rate || 0
+        ),
+
+      quantity:
+        change
+
+    };
+
+
+    cart.push(
+      item
+    );
+
+  }
+
+
+  /*
+    CHANGE
+  */
+
+  else if(item){
+
+    item.quantity +=
+      change;
+
+
+    /*
+      Quantity 0 = remove
+    */
+
+    if(
+      item.quantity <= 0
+    ){
+
+      cart =
+        cart.filter(
+          cartItem =>
+
+            !(
+              cartItem.productId ===
+                productId &&
+
+              cartItem.variantIndex ===
+                variantIndex
+            )
+        );
+
+    }
+
+  }
+
+
+  displayProducts(
+    getCurrentCategory()
+  );
+
+
+  updateCart();
+
+}
+
+
+/* =====================================
+   CURRENT CATEGORY
+===================================== */
+
+function getCurrentCategory(){
+
+  const activeButton =
+    document.querySelector(
+      ".category-btn.active"
+    );
+
+
+  if(
+    !activeButton ||
+    activeButton.textContent ===
+      "All Products"
+  ){
 
     return null;
 
   }
 
 
-  if (
-    file.type !== "image/jpeg" &&
-    file.type !== "image/png"
-  ) {
-
-    throw new Error(
-      "Only JPG, JPEG and PNG images are allowed."
-    );
-
-  }
-
-
-  if (
-    file.size >
-    5 * 1024 * 1024
-  ) {
-
-    throw new Error(
-      "Image size 5 MB se kam honi chahiye."
-    );
-
-  }
-
-
-  let extension =
-    file.name
-      .split(".")
-      .pop()
-      .toLowerCase();
-
-
-  if (
-    extension === "jpeg"
-  ) {
-
-    extension =
-      "jpg";
-
-  }
-
-
-  const fileName =
-    Date.now() +
-    "-" +
-    Math.random()
-      .toString(36)
-      .substring(2) +
-    "." +
-    extension;
-
-
-  const {
-    error
-  } =
-    await client.storage
-      .from("product-images")
-      .upload(
-        fileName,
-        file,
-        {
-          cacheControl: "3600",
-          upsert: false,
-          contentType: file.type
-        }
-      );
-
-
-  if (error) {
-
-    throw error;
-
-  }
-
-
-  return (
-    SUPABASE_URL +
-    "/storage/v1/object/public/product-images/" +
-    encodeURIComponent(fileName)
-  );
+  return activeButton
+    .textContent;
 
 }
 
 
 /* =====================================
-   SAVE PRODUCT
+   ADD SELECTED TO CART
 ===================================== */
 
-saveBtn.addEventListener(
-  "click",
-  async function() {
+function addSelectedToCart(
+  productId
+){
 
-    const name =
-      productName.value.trim();
-
-
-    const categoryValue =
-      category.value.trim();
-
-
-    const gst =
-      gstRate.value || 0;
+  const product =
+    products.find(
+      product =>
+        product.id ===
+        productId
+    );
 
 
-    const minimum =
-      moq.value || 1;
+  if(!product){
+
+    return;
+
+  }
 
 
-    const variants =
-      getVariants();
+  const variants =
+    getVariants(
+      product
+    );
 
 
-    const file =
-      productImage.files[0];
+  let found =
+    false;
 
 
-    const backgroundFile =
-      catalogBackground.files[0];
+  variants.forEach(
+    function(
+      variant,
+      index
+    ){
+
+      const quantity =
+        getQuantity(
+          productId,
+          index
+        );
 
 
-    if (!categoryValue) {
+      if(
+        quantity > 0
+      ){
 
-      showMessage(
-        "❌ Product category enter karo."
-      );
+        found =
+          true;
 
-      return;
-
-    }
-
-
-    if (!name) {
-
-      showMessage(
-        "❌ Product name enter karo."
-      );
-
-      return;
-
-    }
-
-
-    if (variants.length === 0) {
-
-      showMessage(
-        "❌ Kam se kam 1 Weight + Price add karo."
-      );
-
-      return;
+      }
 
     }
+  );
 
 
-    saveBtn.disabled =
+  if(!found){
+
+    alert(
+      "Pehle kisi weight ki quantity + karo."
+    );
+
+    return;
+
+  }
+
+
+  updateCart();
+
+
+  scrollToCart();
+
+}
+
+
+/* =====================================
+   UPDATE CART
+===================================== */
+
+function updateCart(){
+
+  cartCount.textContent =
+    cart.reduce(
+      (
+        total,
+        item
+      ) =>
+        total +
+        item.quantity,
+      0
+    );
+
+
+  if(
+    cart.length === 0
+  ){
+
+    cartItems.innerHTML =
+      "No products selected.";
+
+    grandTotal.textContent =
+      "0.00";
+
+    whatsappBtn.disabled =
       true;
 
+    return;
 
-    showMessage(
-      "⏳ Saving..."
+  }
+
+
+  cartItems.innerHTML =
+    "";
+
+
+  let total =
+    0;
+
+
+  cart.forEach(
+    function(
+      item
+    ){
+
+      const subtotal =
+        item.price *
+        item.quantity;
+
+
+      const gstAmount =
+        subtotal *
+        (
+          item.gst /
+          100
+        );
+
+
+      const itemTotal =
+        subtotal +
+        gstAmount;
+
+
+      total +=
+        itemTotal;
+
+
+      const div =
+        document.createElement(
+          "div"
+        );
+
+
+      div.className =
+        "cart-item";
+
+
+      div.innerHTML = `
+
+        <div
+          class="cart-name"
+        >
+
+          ${escapeHtml(
+            item.category
+          )}
+
+          -
+
+          ${escapeHtml(
+            item.productName
+          )}
+
+          -
+
+          ${escapeHtml(
+            item.weight
+          )}
+
+        </div>
+
+
+        <div
+          class="cart-details"
+        >
+
+          Price:
+          ₹${item.price.toFixed(2)}
+
+          <br>
+
+          Quantity:
+          ${item.quantity}
+          bag(s)
+
+          <br>
+
+          Subtotal:
+          ₹${subtotal.toFixed(2)}
+
+          <br>
+
+          GST:
+          ₹${gstAmount.toFixed(2)}
+
+          <br>
+
+          <b>
+            Total:
+            ₹${itemTotal.toFixed(2)}
+          </b>
+
+        </div>
+
+
+        <button
+          class="cart-remove"
+          onclick="
+            removeFromCart(
+              ${item.productId},
+              ${item.variantIndex}
+            )
+          "
+        >
+
+          Remove
+
+        </button>
+
+      `;
+
+
+      cartItems.appendChild(
+        div
+      );
+
+    }
+  );
+
+
+  grandTotal.textContent =
+    total.toFixed(2);
+
+
+  whatsappBtn.disabled =
+    false;
+
+}
+
+
+/* =====================================
+   REMOVE FROM CART
+===================================== */
+
+function removeFromCart(
+  productId,
+  variantIndex
+){
+
+  cart =
+    cart.filter(
+      item =>
+
+        !(
+          item.productId ===
+            productId &&
+
+          item.variantIndex ===
+            variantIndex
+        )
     );
 
 
-    try {
-
-      /*
-        Existing image ko preserve karo.
-      */
-
-      let imageUrl =
-        editingProduct
-          ? editingProduct.image_url
-          : null;
+  displayProducts(
+    getCurrentCategory()
+  );
 
 
-      /*
-        Existing background ko preserve karo.
-      */
+  updateCart();
 
-      let backgroundUrl =
-        editingProduct
-          ? editingProduct.catalog_background
-          : null;
+}
 
 
-      /*
-        NEW PRODUCT IMAGE
-      */
+/* =====================================
+   SCROLL CART
+===================================== */
 
-      if (file) {
+function scrollToCart(){
 
-        imageUrl =
-          await uploadImage(file);
+  document
+    .getElementById(
+      "customerBox"
+    )
+    .scrollIntoView({
 
-      }
+      behavior:
+        "smooth"
+
+    });
+
+}
 
 
-      /*
-        NEW BACKGROUND IMAGE
-      */
+/* =====================================
+   WHATSAPP ORDER
+===================================== */
 
-      if (backgroundFile) {
+whatsappBtn.addEventListener(
+  "click",
+  function(){
 
-        backgroundUrl =
-          await uploadImage(
-            backgroundFile
+    if(
+      cart.length === 0
+    ){
+
+      alert(
+        "Pehle product select karo."
+      );
+
+      return;
+
+    }
+
+
+    const customerName =
+      document
+        .getElementById(
+          "customerName"
+        )
+        .value
+        .trim();
+
+
+    const shopName =
+      document
+        .getElementById(
+          "shopName"
+        )
+        .value
+        .trim();
+
+
+    if(
+      !customerName
+    ){
+
+      alert(
+        "Please apna name enter karo."
+      );
+
+      return;
+
+    }
+
+
+    let total =
+      0;
+
+
+    let message =
+      "🌿 *KASTUREE WHOLESALE ORDER*%0A";
+
+
+    message +=
+      "━━━━━━━━━━━━━━━━━━%0A";
+
+
+    message +=
+      "*Customer:* " +
+
+      encodeURIComponent(
+        customerName
+      ) +
+
+      "%0A";
+
+
+    if(shopName){
+
+      message +=
+        "*Shop/Company:* " +
+
+        encodeURIComponent(
+          shopName
+        ) +
+
+        "%0A";
+
+    }
+
+
+    message +=
+      "━━━━━━━━━━━━━━━━━━%0A%0A";
+
+
+    message +=
+      "*ORDER DETAILS:*%0A%0A";
+
+
+    cart.forEach(
+      function(
+        item,
+        index
+      ){
+
+        const subtotal =
+          item.price *
+          item.quantity;
+
+
+        const gstAmount =
+          subtotal *
+          (
+            item.gst /
+            100
           );
 
-      }
+
+        const itemTotal =
+          subtotal +
+          gstAmount;
 
 
-      const productData = {
-
-        category:
-          categoryValue,
-
-        name:
-          name,
-
-        image_url:
-          imageUrl,
-
-        variants:
-          variants,
-
-        catalog_background:
-          backgroundUrl,
-
-        gst_rate:
-          Number(gst),
-
-        moq:
-          Number(minimum)
-
-      };
+        total +=
+          itemTotal;
 
 
-      /* =========================
-         EDIT
-      ========================= */
+        message +=
 
-      if (editingProduct) {
+          (
+            index +
+            1
+          ) +
 
-        const {
-          error
-        } =
-          await client
-            .from("kastuee")
-            .update(
-              productData
-            )
-            .eq(
-              "id",
-              editingProduct.id
-            );
+          ". " +
 
+          encodeURIComponent(
+            item.category
+          ) +
 
-        if (error) {
+          " - " +
 
-          throw error;
+          encodeURIComponent(
+            item.productName
+          ) +
 
-        }
+          "%0A";
 
 
-        showMessage(
-          "✅ Product updated successfully."
-        );
+        message +=
 
-      }
+          "   Weight: " +
 
+          encodeURIComponent(
+            item.weight
+          ) +
 
-      /* =========================
-         ADD
-      ========================= */
-
-      else {
-
-        const {
-          error
-        } =
-          await client
-            .from("kastuee")
-            .insert({
-
-              ...productData,
-
-              active:
-                true
-
-            });
+          "%0A";
 
 
-        if (error) {
+        message +=
 
-          throw error;
+          "   Price: ₹" +
 
-        }
+          item.price.toFixed(2) +
+
+          "%0A";
 
 
-        showMessage(
-          "✅ Product added successfully."
-        );
+        message +=
+
+          "   Quantity: " +
+
+          item.quantity +
+
+          " bag(s)%0A";
+
+
+        message +=
+
+          "   GST: ₹" +
+
+          gstAmount.toFixed(2) +
+
+          "%0A";
+
+
+        message +=
+
+          "   Item Total: ₹" +
+
+          itemTotal.toFixed(2) +
+
+          "%0A%0A";
 
       }
+    );
 
 
-      resetForm();
+    message +=
+      "━━━━━━━━━━━━━━━━━━%0A";
 
-      await loadProducts();
 
-    }
+    message +=
+      "*GRAND TOTAL: ₹" +
 
-    catch (error) {
+      total.toFixed(2) +
 
-      console.error(error);
+      "*%0A";
 
-      showMessage(
-        "❌ " +
-        error.message
-      );
 
-    }
+    message +=
+      "━━━━━━━━━━━━━━━━━━%0A%0A";
 
-    finally {
 
-      saveBtn.disabled =
-        false;
+    message +=
+      "Please confirm availability and final order details.";
 
-    }
+
+    const whatsappURL =
+
+      "https://wa.me/" +
+
+      WHATSAPP_NUMBER +
+
+      "?text=" +
+
+      message;
+
+
+    window.open(
+      whatsappURL,
+      "_blank"
+    );
 
   }
 );
-
-
-/* =====================================
-   EDIT PRODUCT
-===================================== */
-
-async function editProduct(id) {
-
-  const {
-    data,
-    error
-  } =
-    await client
-      .from("kastuee")
-      .select("*")
-      .eq(
-        "id",
-        id
-      )
-      .single();
-
-
-  if (error) {
-
-    showMessage(
-      "❌ " +
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  editingProduct =
-    data;
-
-
-  productId.value =
-    data.id;
-
-
-  category.value =
-    data.category || "";
-
-
-  productName.value =
-    data.name || "";
-
-
-  gstRate.value =
-    data.gst_rate ?? 0;
-
-
-  moq.value =
-    data.moq ?? 1;
-
-
-  productImage.value =
-    "";
-
-
-  catalogBackground.value =
-    "";
-
-
-  imagePreview.innerHTML =
-    "";
-
-
-  backgroundPreview.innerHTML =
-    "";
-
-
-  /*
-    Existing PRODUCT IMAGE
-  */
-
-  if (data.image_url) {
-
-    const img =
-      document.createElement("img");
-
-
-    img.src =
-      data.image_url;
-
-    img.alt =
-      "Current product image";
-
-
-    imagePreview.appendChild(img);
-
-  }
-
-
-  /*
-    Existing BACKGROUND
-  */
-
-  if (
-    data.catalog_background
-  ) {
-
-    const img =
-      document.createElement("img");
-
-
-    img.src =
-      data.catalog_background;
-
-    img.alt =
-      "Current catalog background";
-
-
-    backgroundPreview.appendChild(img);
-
-  }
-
-
-  /*
-    Existing VARIANTS
-  */
-
-  variantsContainer.innerHTML =
-    "";
-
-
-  if (
-    Array.isArray(data.variants) &&
-    data.variants.length > 0
-  ) {
-
-    data.variants.forEach(
-      function(variant) {
-
-        addVariantRow(
-          variant.weight || "",
-          variant.price ?? ""
-        );
-
-      }
-    );
-
-  } else {
-
-    /*
-      Agar old product me variants nahi hain
-      to ek empty row.
-    */
-
-    addVariantRow();
-
-  }
-
-
-  saveBtn.textContent =
-    "Update Product";
-
-
-  cancelBtn.classList.remove(
-    "hidden"
-  );
-
-
-  window.scrollTo({
-
-    top: 0,
-
-    behavior: "smooth"
-
-  });
-
-}
-
-
-/* =====================================
-   ACTIVATE / DEACTIVATE
-===================================== */
-
-async function toggleProduct(
-  id,
-  currentStatus
-) {
-
-  const {
-    error
-  } =
-    await client
-      .from("kastuee")
-      .update({
-
-        active:
-          !currentStatus
-
-      })
-      .eq(
-        "id",
-        id
-      );
-
-
-  if (error) {
-
-    showMessage(
-      "❌ " +
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  showMessage(
-    "✅ Product status updated."
-  );
-
-
-  await loadProducts();
-
-}
-
-
-/* =====================================
-   DELETE PRODUCT
-===================================== */
-
-async function deleteProduct(id) {
-
-  const confirmDelete =
-    confirm(
-      "Kya aap ye product delete karna chahte ho?"
-    );
-
-
-  if (!confirmDelete) {
-
-    return;
-
-  }
-
-
-  const {
-    error
-  } =
-    await client
-      .from("kastuee")
-      .delete()
-      .eq(
-        "id",
-        id
-      );
-
-
-  if (error) {
-
-    showMessage(
-      "❌ " +
-      error.message
-    );
-
-    return;
-
-  }
-
-
-  showMessage(
-    "✅ Product deleted."
-  );
-
-
-  await loadProducts();
-
-}
-
-
-/* =====================================
-   CANCEL EDIT
-===================================== */
-
-cancelBtn.addEventListener(
-  "click",
-  function() {
-
-    resetForm();
-
-  }
-);
-
-
-/* =====================================
-   RESET FORM
-===================================== */
-
-function resetForm() {
-
-  editingProduct =
-    null;
-
-
-  productId.value =
-    "";
-
-
-  category.value =
-    "";
-
-
-  productName.value =
-    "";
-
-
-  gstRate.value =
-    "";
-
-
-  moq.value =
-    "1";
-
-
-  productImage.value =
-    "";
-
-
-  catalogBackground.value =
-    "";
-
-
-  imagePreview.innerHTML =
-    "";
-
-
-  backgroundPreview.innerHTML =
-    "";
-
-
-  variantsContainer.innerHTML =
-    "";
-
-
-  /*
-    New product ke liye
-    ek default variant row.
-  */
-
-  addVariantRow();
-
-
-  saveBtn.textContent =
-    "Add Product";
-
-
-  cancelBtn.classList.add(
-    "hidden"
-  );
-
-}
 
 
 /* =====================================
    ESCAPE HTML
 ===================================== */
 
-function escapeHtml(text) {
+function escapeHtml(
+  text
+){
 
-  return String(text || "")
+  return String(
+    text || ""
+  )
 
-    .replace(
-      /&/g,
-      "&amp;"
-    )
+  .replace(
+    /&/g,
+    "&amp;"
+  )
 
-    .replace(
-      /</g,
-      "&lt;"
-    )
+  .replace(
+    /</g,
+    "&lt;"
+  )
 
-    .replace(
-      />/g,
-      "&gt;"
-    )
+  .replace(
+    />/g,
+    "&gt;"
+  )
 
-    .replace(
-      /"/g,
-      "&quot;"
-    )
+  .replace(
+    /"/g,
+    "&quot;"
+  )
 
-    .replace(
-      /'/g,
-      "&#039;"
-    );
+  .replace(
+    /'/g,
+    "&#039;"
+  );
 
 }
 
 
-function escapeAttribute(text) {
+/* =====================================
+   ESCAPE ATTRIBUTE
+===================================== */
 
-  return String(text || "")
+function escapeAttribute(
+  text
+){
 
-    .replace(
-      /&/g,
-      "&amp;"
-    )
+  return String(
+    text || ""
+  )
 
-    .replace(
-      /"/g,
-      "&quot;"
-    )
+  .replace(
+    /&/g,
+    "&amp;"
+  )
 
-    .replace(
-      /</g,
-      "&lt;"
-    )
+  .replace(
+    /"/g,
+    "&quot;"
+  )
 
-    .replace(
-      />/g,
-      "&gt;"
-    );
+  .replace(
+    /</g,
+    "&lt;"
+  )
+
+  .replace(
+    />/g,
+    "&gt;"
+  );
+
+}
+
+
+/* =====================================
+   ESCAPE CSS URL
+===================================== */
+
+function escapeCssUrl(
+  text
+){
+
+  return String(
+    text || ""
+  )
+
+  .replace(
+    /\\/g,
+    "\\\\"
+  )
+
+  .replace(
+    /'/g,
+    "\\'"
+  );
 
 }
 
@@ -2031,12 +2829,11 @@ function escapeAttribute(text) {
    START
 ===================================== */
 
-resetForm();
-
-checkLogin();
+loadProducts();
 
 </script>
 
 </body>
+
 </html>
 ```
